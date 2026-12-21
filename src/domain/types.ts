@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'si' | 'ta'
 export type Path = 'study' | 'ausbildung' | 'job' | 'seasonal'
-export type Field = 'engineering' | 'it' | 'health' | 'business' | 'hospitality' | 'trades' | 'agri' | 'other'
+export type Field = 'health' | 'engineering' | 'it' | 'science' | 'trades' | 'transport' | 'hospitality' | 'education' | 'business' | 'agri' | 'other'
 export type EduLevel = 'ol' | 'al' | 'diploma' | 'bachelor' | 'master'
 export type CEFR = 'none' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
 export type Funds = 'none' | 'partial' | 'full'
@@ -30,6 +30,11 @@ export interface Profile {
   german: CEFR | null
   english: CEFR | null
   expYears: number | null
+  /** Skilled job route: the specific profession, its qualification, licences and skills. */
+  profession?: string | null
+  qual?: string | null
+  certs?: string[]
+  skills?: string[]
   availableFrom: string | null // YYYY-MM
   funds: Funds | null
 }

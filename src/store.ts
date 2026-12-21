@@ -119,7 +119,7 @@ export const useApp = create<State>()(persist((set) => ({
       ...{
         study: { name: 'Tharushi', field: 'it', edu: 'al', school: 'local', german: 'none', english: 'B2', funds: 'partial' },
         ausbildung: { name: 'Kavindu', field: 'trades', edu: 'ol', german: 'A2', english: 'B1', funds: 'none' },
-        job: { name: 'Nimal', field: 'engineering', edu: 'bachelor', expYears: 4, german: 'A2', english: 'B2' },
+        job: { name: 'Nimal', field: 'engineering', profession: 'automation', qual: 'bachelor', certs: ['iesl'], skills: ['e1', 'e4'], edu: 'bachelor', expYears: 4, german: 'A2', english: 'B2' },
         seasonal: { name: 'Suresh', field: 'agri', edu: 'ol', expYears: 3, german: 'none', english: 'A2' },
       }[path] as Partial<Profile>,
     }

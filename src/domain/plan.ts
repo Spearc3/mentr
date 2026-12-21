@@ -1,3 +1,4 @@
+import { professionOf } from './professions'
 import type { CEFR, Candidate, Lang, Path, Profile } from './types'
 import { CEFR_ORDER } from './types'
 
@@ -300,14 +301,38 @@ const ausbildungSteps = (p: Profile): StepDef[] => [
   permit,
 ]
 
-const jobSteps = (p: Profile): StepDef[] => [
-  s('recognition', 'profile', 'you', 36, 12,
+/** Recognition depends on the profession: regulated jobs need a licence to practise. */
+function recognitionFor(p: Profile): StepDef {
+  const pro = professionOf(p.profession)
+  if (pro && pro.field === 'transport') {
+    return s('recognition', 'profile', 'you', 36, 16,
+      { en: 'Get an EU licence and driver qualification', si: 'EU බලපත්‍රයක් සහ රියදුරු සුදුසුකම ලබාගන්න', ta: 'EU உரிமமும் ஓட்டுநர் தகுதியும் பெறுங்கள்' },
+      {
+        en: `As a ${pro.title.en.toLowerCase()} you need an EU driving licence for your vehicle class and the professional driver qualification. Your employer usually arranges both after you arrive.`,
+        si: `${pro.title.si} ලෙස ඔබේ වාහන පන්තිය සඳහා EU රියදුරු බලපත්‍රයක් සහ වෘත්තීය රියදුරු සුදුසුකම අවශ්‍යයි. සාමාන්‍යයෙන් ඔබ පැමිණි පසු සේවායෝජකයා දෙකම සංවිධානය කරයි.`,
+        ta: `${pro.title.ta} ஆக உங்கள் வாகன வகைக்கான EU ஓட்டுநர் உரிமமும் தொழில்முறை ஓட்டுநர் தகுதியும் தேவை. பொதுவாக நீங்கள் வந்த பிறகு முதலாளி இரண்டையும் ஏற்பாடு செய்வார்.`,
+      }, SRC.recog)
+  }
+  if (pro?.regulated) {
+    return s('recognition', 'profile', 'you', 40, 24,
+      { en: 'Get your licence to practise', si: 'වෘත්තියේ යෙදීමට බලපත්‍රය ලබාගන්න', ta: 'தொழில் செய்வதற்கான உரிமம் பெறுங்கள்' },
+      {
+        en: `${pro.title.en} is a regulated profession in Germany. Apply to the responsible state authority for recognition before you can work. Allow several months, and expect German at B1 or B2.`,
+        si: `${pro.title.si} ජර්මනියේ නියාමිත වෘත්තියකි. වැඩ කිරීමට පෙර අදාළ ප්‍රාන්ත අධිකාරියෙන් පිළිගැනීම ඉල්ලන්න. මාස කිහිපයක් ගතවන අතර ජර්මන් B1 හෝ B2 අපේක්ෂා කරන්න.`,
+        ta: `${pro.title.ta} ஜெர்மனியில் ஒழுங்குபடுத்தப்பட்ட தொழில். வேலை செய்வதற்கு முன் பொறுப்பான மாநில அதிகாரியிடம் அங்கீகாரம் கோருங்கள். பல மாதங்கள் ஆகலாம்; ஜெர்மன் B1 அல்லது B2 எதிர்பார்க்கப்படும்.`,
+      }, SRC.recog)
+  }
+  return s('recognition', 'profile', 'you', 36, 12,
     { en: 'Get your qualification recognised', si: 'ඔබේ සුදුසුකම පිළිගැනීමට ලක් කරන්න', ta: 'உங்கள் தகுதிக்கு அங்கீகாரம் பெறுங்கள்' },
     {
-      en: 'For a degree, check anabin or ask ZAB for a Statement of Comparability. Vocational qualifications and regulated jobs such as nursing need a formal recognition procedure.',
-      si: 'උපාධියක් නම් anabin පරීක්ෂා කරන්න, නැතහොත් ZAB වෙතින් සංසන්දනාත්මක ප්‍රකාශයක් ඉල්ලන්න. වෘත්තීය සුදුසුකම් සහ හෙද සේවය වැනි නියාමිත රැකියා සඳහා විධිමත් පිළිගැනීමේ ක්‍රියාපටිපාටියක් අවශ්‍යයි.',
-      ta: 'பட்டத்திற்கு anabin-ஐச் சரிபாருங்கள் அல்லது ZAB-இடம் ஒப்பீட்டு அறிக்கை கேளுங்கள். தொழில்சார் தகுதிகளுக்கும் தாதியர் போன்ற ஒழுங்குபடுத்தப்பட்ட பணிகளுக்கும் முறையான அங்கீகார நடைமுறை தேவை.',
-    }, SRC.recog),
+      en: 'For a degree, check anabin or ask ZAB for a Statement of Comparability. Vocational qualifications need a formal recognition procedure.',
+      si: 'උපාධියක් නම් anabin පරීක්ෂා කරන්න, නැතහොත් ZAB වෙතින් සංසන්දනාත්මක ප්‍රකාශයක් ඉල්ලන්න. වෘත්තීය සුදුසුකම් සඳහා විධිමත් පිළිගැනීමේ ක්‍රියාපටිපාටියක් අවශ්‍යයි.',
+      ta: 'பட்டத்திற்கு anabin-ஐச் சரிபாருங்கள் அல்லது ZAB-இடம் ஒப்பீட்டு அறிக்கை கேளுங்கள். தொழில்சார் தகுதிகளுக்கு முறையான அங்கீகார நடைமுறை தேவை.',
+    }, SRC.recog)
+}
+
+const jobSteps = (p: Profile): StepDef[] => [
+  recognitionFor(p),
   s('lang', 'profile', 'you', 30, langWeeks(p.german, 'B1'),
     { en: 'Get a language certificate', si: 'භාෂා සහතිකයක් ලබාගන්න', ta: 'மொழிச் சான்றிதழைப் பெறுங்கள்' },
     {

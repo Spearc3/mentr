@@ -80,6 +80,7 @@ const ALIAS: Record<string, string> = {
   'own-you': 'user', 'own-employer': 'building', 'own-university': 'cap', 'own-embassy': 'stamp',
   'field-engineering': 'wrench', 'field-it': 'layers', 'field-health': 'heart', 'field-business': 'briefcase',
   'field-hospitality': 'building', 'field-trades': 'wrench', 'field-agri': 'leaf', 'field-other': 'spark',
+  'field-science': 'search', 'field-transport': 'send', 'field-education': 'book',
 }
 
 export function Icon({ name, size = 20, stroke = 1.6, className = '' }: { name: string; size?: number; stroke?: number; className?: string }) {
@@ -102,6 +103,7 @@ const HUE: Record<string, Hue> = {
   'path-study': 'indigo', 'path-ausbildung': 'amber', 'path-job': 'teal', 'path-seasonal': 'coral',
   'field-engineering': 'blue', 'field-it': 'indigo', 'field-health': 'rose', 'field-business': 'violet',
   'field-hospitality': 'coral', 'field-trades': 'amber', 'field-agri': 'green', 'field-other': 'slate',
+  'field-science': 'teal', 'field-transport': 'blue', 'field-education': 'violet',
   'doc-passport': 'blue', 'doc-schoolCert': 'indigo', 'doc-degreeCert': 'violet', 'doc-langCert': 'teal',
   'doc-cv': 'amber', 'doc-motivation': 'rose', 'doc-expLetters': 'green',
   's-profile': 'violet', 's-matches': 'amber', 's-apply': 'blue', 's-visa': 'coral', 's-prepare': 'teal',

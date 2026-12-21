@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { useApp, useT } from '../store'
+import { useApp, useT, useL } from '../store'
 import { Btn, Check, DemoNote, IconBtn, Rise, Screen, list, spring } from '../ui/kit'
 import { Scene } from '../ui/art'
 import { Icon, Tile } from '../ui/icons'
 import { EASE, haptic } from '../ui/motion'
 import type { CEFR, EduLevel, Field, Funds, Lang, Path, School } from '../domain/types'
+import { PROFESSIONS, professionOf, professionsIn } from '../domain/professions'
 import { CEFR_ORDER, EDU_ORDER } from '../domain/types'
 
 const LANGS: { id: Lang; label: string }[] = [
@@ -91,17 +92,22 @@ export function PathPick() {
   )
 }
 
+type Opt = { v: string; label: string; icon?: string }
 type Q =
   | { id: 'name' }
-  | { id: 'field' | 'edu' | 'school' | 'german' | 'english' | 'funds'; opts: { v: string; label: string }[] }
+  | { id: 'field' | 'edu' | 'school' | 'german' | 'english' | 'funds' | 'profession' | 'qual'; opts: Opt[] }
+  | { id: 'certs' | 'skills'; opts: Opt[]; multi: true }
   | { id: 'exp' }
 
-const FIELDS: Field[] = ['engineering', 'it', 'health', 'business', 'hospitality', 'trades', 'agri', 'other']
+// In-demand fields first (Make it in Germany), then the rest.
+const FIELDS: Field[] = ['health', 'engineering', 'it', 'science', 'trades', 'transport', 'hospitality', 'education', 'business', 'agri', 'other']
+const DEMAND_FIELDS = new Set(PROFESSIONS.filter(x => x.demand).map(x => x.field))
 const FUNDS: Funds[] = ['full', 'partial', 'none']
 const SCHOOLS: School[] = ['local', 'edexcel', 'cambridge', 'other']
 
 export function Wizard() {
   const t = useT()
+  const l = useL()
   const { me, patch, go, sampleProfile, submit } = useApp()
   const p = me.profile
   const [i, setI] = useState(0)
@@ -113,8 +119,23 @@ export function Wizard() {
   // Each route asks only what matters for that kind of applicant.
   // Fields that make sense for the route: no trades at university, and seasonal work is farms and hospitality.
   const fieldsFor = (path: string | null): Field[] =>
-    path === 'study' ? FIELDS.filter(f => f !== 'trades') : path === 'seasonal' ? ['agri', 'hospitality', 'other'] : FIELDS
-  const field: Q = { id: 'field', opts: fieldsFor(p.path).map(v => ({ v, label: t(`field.${v}`) })) }
+    path === 'study' ? FIELDS.filter(f => f !== 'trades' && f !== 'transport')
+      : path === 'seasonal' ? ['agri', 'hospitality', 'other']
+        : path === 'ausbildung' ? FIELDS.filter(f => f !== 'science')
+          : FIELDS
+  const tag = (on: boolean, key: string) => (on ? ` · ${t(key)}` : '')
+  const field: Q = { id: 'field', opts: fieldsFor(p.path).map(v => ({ v, label: t(`field.${v}`) + tag(p.path === 'job' && DEMAND_FIELDS.has(v), 'opt.demand') })) }
+  // Skilled job: the exact profession, then what that profession asks for.
+  const prof = professionOf(p.profession)
+  const profession: Q = {
+    id: 'profession',
+    opts: professionsIn(p.field).map(x => ({ v: x.id, label: l(x.title) + (x.demand ? ` · ${t('opt.demand')}${x.regulated ? `, ${t('opt.licence')}` : ''}` : tag(x.regulated, 'opt.licence')) })),
+  }
+  const qual: Q = { id: 'qual', opts: (prof?.quals ?? []).map(x => ({ v: x.id, label: l(x.label) })) }
+  const certs: Q = { id: 'certs', multi: true, opts: (prof?.certs ?? []).map(x => ({ v: x.id, label: l(x.label) })) }
+  const skills: Q = { id: 'skills', multi: true, opts: (prof?.skills ?? []).map(x => ({ v: x.id, label: l(x.label) })) }
+  // Until a profession is picked, count its licence and skill questions so the step count holds still.
+  const jobQs: Q[] = [field, profession, qual, ...(!prof || prof.certs.length ? [certs] : []), ...(!prof || prof.skills.length ? [skills] : [])]
   const edu: Q = { id: 'edu', opts: [...EDU_ORDER].map(v => ({ v, label: t(`edu.${v}`) })) }
   const school: Q = { id: 'school', opts: SCHOOLS.map(v => ({ v, label: t(`school.${v}`) })) }
   const german: Q = { id: 'german', opts: CEFR_ORDER.map(v => ({ v, label: t(`cefr.${v}`) })) }
@@ -127,7 +148,7 @@ export function Wizard() {
     // School leaver into paid training: the trade, school level, and German above all.
     ausbildung: [field, edu, german, english],
     // Qualified worker: profession, qualification, experience, then languages.
-    job: [field, edu, exp, german, english],
+    job: [...jobQs, exp, german, english],
     // Seasonal worker: the kind of work and experience; no school or money questions.
     seasonal: [field, exp, german, english],
   }[p.path ?? 'study']]
@@ -135,9 +156,11 @@ export function Wizard() {
 
   const value: unknown = {
     name: p.name.trim() || null, field: p.field, edu: p.edu, school: p.school ?? null, german: p.german, english: p.english,
-    funds: p.funds, exp: p.expYears,
+    funds: p.funds, exp: p.expYears, profession: p.profession ?? null, qual: p.qual ?? null,
+    certs: p.certs ?? [], skills: p.skills ?? [],
   }[q.id]
-  const canNext = value !== null && value !== undefined
+  const multi = 'multi' in q
+  const canNext = multi || (value !== null && value !== undefined)
 
   const step = (d: number) => {
     setDir(d); setWhy(false)
@@ -148,9 +171,16 @@ export function Wizard() {
   }
   const pick = (v: string) => {
     haptic()
+    if (q.id === 'certs' || q.id === 'skills') {
+      const cur = (q.id === 'certs' ? p.certs : p.skills) ?? []
+      const next = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]
+      return patch(q.id === 'certs' ? { certs: next } : { skills: next })
+    }
     // A single answer moves on by itself; Continue stays for going forward again after Back.
     window.setTimeout(() => step(1), 260)
-    if (q.id === 'field') patch({ field: v as Field })
+    if (q.id === 'field' && v !== p.field) patch({ field: v as Field, profession: null, qual: null, certs: [], skills: [] })
+    if (q.id === 'profession' && v !== p.profession) patch({ profession: v, qual: null, certs: [], skills: [] })
+    if (q.id === 'qual') patch({ qual: v, edu: prof?.quals.find(x => x.id === v)?.edu ?? null })
     if (q.id === 'edu') patch({ edu: v as EduLevel, ...(v !== 'al' ? { school: null } : {}) })
     if (q.id === 'school') patch({ school: v as School })
     if (q.id === 'german') patch({ german: v as CEFR })
@@ -178,6 +208,7 @@ export function Wizard() {
             }}
             initial="hidden" animate="show" exit="exit">
             <h1 className="title" id="q-title">{t(q.id === 'field' || q.id === 'edu' ? `q.${q.id}.${p.path ?? 'study'}` : `q.${q.id}`)}</h1>
+            {multi && <p className="muted small">{t('q.multi')}</p>}
 
             {q.id === 'name'
               ? <p className="muted">{t('q.name.w')}</p>
@@ -196,12 +227,12 @@ export function Wizard() {
             )}
 
             {'opts' in q && (
-              <div className={`opts ${q.id === 'field' ? 'opts-grid' : ''}`} role="radiogroup" aria-labelledby="q-title">
+              <div className={`opts ${q.id === 'field' || multi ? 'opts-grid' : ''}`} role={multi ? 'group' : 'radiogroup'} aria-labelledby="q-title">
                 {q.opts.map(o => {
                   const [head, tail] = o.label.split(' · ')
-                  const on = value === o.v
+                  const on = multi ? (value as string[]).includes(o.v) : value === o.v
                   return (
-                    <button key={o.v} id={`opt-${o.v}`} type="button" role="radio" aria-checked={on} className={`opt ${on ? 'on' : ''}`} onClick={() => pick(o.v)}>
+                    <button key={o.v} id={`opt-${o.v}`} type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={on} className={`opt ${on ? 'on' : ''}`} onClick={() => pick(o.v)}>
                       {q.id === 'field' && <Tile icon={`field-${o.v}`} size={36} />}
                       <span className="opt-t"><b>{head}</b>{tail && <small>{tail}</small>}</span>
                       <Check on={on} size={22} />
