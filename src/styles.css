@@ -904,3 +904,9 @@ body {
   .offline { background: var(--accent); }
 }
 @media (prefers-color-scheme: light) { .tl-today::before { background: var(--accent); } }
+/* Light mode: no ink-black rules; lines are soft teal or the hairline colour */
+@media (prefers-color-scheme: light) {
+  .tl-today::before { height: 1px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .wiz-progress i.on { background: var(--accent); }
+  .tl-item.st-done .tl-rail::before { background: var(--line); }
+}
