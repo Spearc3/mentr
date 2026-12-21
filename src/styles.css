@@ -900,3 +900,31 @@ input { font: inherit; color: inherit; }
 /* ---------- Page background ----------
    One plain colour: no gradient, no wash. */
 body { background: var(--bg); }
+
+/* ---------- Application forms ---------- */
+.forms .form-card { padding: 18px 0 8px; border-bottom: 1px solid var(--line); }
+.form-head { display: flex; gap: 14px; align-items: flex-start; }
+.form-head > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.form-head b { font-size: 17px; }
+.form-head small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+.form-actions .btn { flex: 1 1 200px; }
+.left-note, .local-note { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0 4px; }
+.left-note svg, .local-note svg { flex: none; margin-top: 2px; }
+.answers { list-style: none; margin: 12px 0 0; padding: 0; }
+.answers li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line-2); }
+.answers .ans-no { flex: none; width: 26px; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.answers .ans-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.answers .ans-t small { font-size: 12px; color: var(--muted); }
+.answers .ans-t b { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.answers li.empty .ans-t b { color: var(--muted); font-weight: 400; font-style: italic; }
+.answers .copy { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+@media (max-width: 420px) { .answers .copy span { display: none; } .answers .copy { padding: 0 9px; } }
+.my-details { margin-top: 26px; }
+.details { display: flex; flex-direction: column; gap: 22px; margin-top: 8px; }
+.dgroup { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.dgroup legend { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 4px; }
+.dgroup .seg { align-self: flex-start; flex-wrap: wrap; border-radius: 18px; }
+.dgroup .seg button.on { background: var(--accent); color: var(--on-accent); }
+.answers, .answers li, .form-head, .answers-toggle { text-align: left; }
+.answers-toggle { display: inline-flex; align-items: center; gap: 4px; margin: 14px 0 2px; font-weight: 600; color: var(--accent); }

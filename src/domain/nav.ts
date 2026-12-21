@@ -6,11 +6,11 @@ export type NavKind = 'push' | 'pop' | 'side' | 'rise' | 'fade'
 export interface Nav { kind: NavKind; dir: 1 | -1 }
 
 const DEPTH: Record<string, number> = {
-  welcome: 0, path: 1, wizard: 2, home: 3, matches: 3, journey: 3, course: 3, guide: 3, docs: 4, ready: 5,
+  welcome: 0, path: 1, wizard: 2, home: 3, matches: 3, journey: 3, course: 3, guide: 3, docs: 4, forms: 4, ready: 5,
 }
 
 /** Left-to-right order of the main sections. Documents lives inside Home. */
-const SECTION: Record<string, number> = { home: 0, docs: 0, journey: 1, course: 2, matches: 3, guide: 4 }
+const SECTION: Record<string, number> = { home: 0, docs: 0, forms: 0, journey: 1, course: 2, matches: 3, guide: 4 }
 
 export function navKind(from: string, to: string): Nav {
   if (to === 'ready') return { kind: 'rise', dir: 1 }

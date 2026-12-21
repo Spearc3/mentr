@@ -51,6 +51,7 @@ interface State {
   setLang(l: Lang): void
   go(screen: string): void
   patch(p: Partial<Profile>): void
+  setDetails(d: Partial<import('./domain/details').Details>): void
   setDoc(id: DocId, fileName: string): void
   submit(): void
   decide(listingId: string, d: 'interested' | 'passed'): void
@@ -83,6 +84,7 @@ export const useApp = create<State>()(persist((set) => ({
   setLang: lang => set({ lang }),
   go: screen => set(s => (s.screen === screen ? s : { screen, nav: navKind(s.screen, screen) })),
   patch: p => set(s => ({ me: { ...s.me, profile: { ...s.me.profile, ...p } } })),
+  setDetails: d => set(s => ({ me: { ...s.me, details: { ...(s.me.details ?? {}), ...d } } })),
   setDoc: (id, fileName) => set(s => ({
     me: { ...s.me, docs: { ...s.me.docs, [id]: { status: 'uploaded', fileName } } },
   })),

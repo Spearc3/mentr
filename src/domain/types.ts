@@ -89,6 +89,8 @@ export interface Candidate {
   custom?: CustomStep[]
   /** German course: best score per finished lesson, as a percentage. */
   course?: Record<string, number>
+  /** Personal details for application forms; kept on this device only. */
+  details?: Partial<import('./details').Details>
   messages: Message[]
   sample?: boolean
 }

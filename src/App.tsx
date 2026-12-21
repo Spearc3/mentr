@@ -8,10 +8,10 @@ import { PathPick, Welcome, Wizard } from './screens/Onboarding'
 import type { Nav } from './domain/nav'
 
 const candidate = () => import('./screens/candidate')
-type Name = 'Documents' | 'Guide' | 'Home' | 'Journey' | 'Matches' | 'Ready' | 'Gate' | 'Course'
+type Name = 'Documents' | 'Guide' | 'Home' | 'Journey' | 'Matches' | 'Ready' | 'Gate' | 'Course' | 'Forms'
 const pick = (name: Name) => lazy(() => candidate().then(m => ({ default: m[name] })))
 const Home = pick('Home'), Documents = pick('Documents'), Matches = pick('Matches'), Journey = pick('Journey')
-const Guide = pick('Guide'), Ready = pick('Ready'), Gate = pick('Gate'), Course = pick('Course')
+const Guide = pick('Guide'), Ready = pick('Ready'), Gate = pick('Gate'), Course = pick('Course'), Forms = pick('Forms')
 
 const TABS = [
   { id: 'home', icon: 'home', label: 'nav.home' },
@@ -23,9 +23,9 @@ const TABS = [
 
 const VIEWS: Record<string, ComponentType> = {
   welcome: Welcome, path: PathPick, wizard: Wizard, home: Home, docs: Documents, matches: Matches,
-  journey: Journey, guide: Guide, ready: Ready, course: Course,
+  journey: Journey, guide: Guide, ready: Ready, course: Course, forms: Forms,
 }
-const SECTIONS = ['home', 'matches', 'journey', 'guide', 'docs', 'course']
+const SECTIONS = ['home', 'matches', 'journey', 'guide', 'docs', 'course', 'forms']
 const ALLOWED_HASH = new Set(Object.keys(VIEWS))
 
 /* Screen changes are short and flat: a small slide in the direction of travel, and a fade. */
@@ -64,7 +64,7 @@ function Tabs() {
     <nav className="tabs" aria-label="Main">
       <div className="nav-brand"><span className="wordmark">Mentr</span><small>{t('brand.tag')}</small></div>
       {TABS.filter(tab => tab.id !== 'matches' || hasOptions(me.profile.path)).map(tab => {
-        const on = screen === tab.id || (screen === 'docs' && tab.id === 'home')
+        const on = screen === tab.id || ((screen === 'docs' || screen === 'forms') && tab.id === 'home')
         return (
           <button key={tab.id} id={`tab-${tab.id}`} aria-current={on ? 'page' : undefined} className={on ? 'on' : ''} onClick={() => go(tab.id)}>
             {on && <motion.i className="tab-pill" layoutId="tab-pill" transition={spring} />}

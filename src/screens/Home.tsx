@@ -11,6 +11,7 @@ import { match } from '../domain/match'
 import { PATHWAYS, type Pathway } from '../domain/pathways'
 import { currentStage, hasOptions, stagesFor } from '../domain/journey'
 import { WEATHER, WEATHER_ICON, climateOf } from '../domain/climate'
+import { detailsDone } from '../domain/details'
 import { buildPlan, withStart, ymd, type Scheduled } from '../domain/plan'
 import { LESSONS, nextLesson } from '../domain/course'
 
@@ -40,6 +41,7 @@ export function Home() {
   const mine = scored.filter(x => x.p.path === me.profile.path).sort((a, b) => b.r.factor - a.r.factor)[0] ?? scored[0]
   const others = scored.filter(x => x.p.id !== mine.p.id).sort((a, b) => b.r.factor - a.r.factor)
   const { need, done } = docsDone(me)
+  const formsDone = detailsDone(me)
   const waiting = me.releases.filter(r => !me.decisions[r.listingId]).length
 
   const today = new Date()
@@ -159,6 +161,11 @@ export function Home() {
             <button id="side-course" className="side-link" onClick={() => go('course')}>
               <Tile icon="course" size={40} />
               <span><b>{t('course.h')}</b><small>{lessonsDone === 0 ? t('course.home.start', { x: l(nextLesson(me.course).title) }) : t('course.home.d', { n: lessonsDone, x: l(nextLesson(me.course).title) })}</small></span>
+              <Icon name="chevron-right" size={16} />
+            </button>
+            <button id="side-forms" className="side-link" onClick={() => go('forms')}>
+              <Tile icon="form" size={40} />
+              <span><b>{t('forms.h')}</b><small>{formsDone.done === formsDone.total ? t('forms.ready') : t('forms.home.d', { n: formsDone.done, m: formsDone.total })}</small></span>
               <Icon name="chevron-right" size={16} />
             </button>
             <button id="side-docs" className="side-link" onClick={() => go('docs')}>

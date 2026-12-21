@@ -20,6 +20,8 @@ const STEP_ICON: Record<string, string> = {
   uniassist: 'send',
   civil: 'cert', sponsor: 'family', docs: 'file', host: 'family', itinerary: 'globe', pack: 'bag', return: 'home',
 }
+/** Steps where the applicant fills in a visa application. */
+const FORM_STEPS = new Set(['portal', 'booking', 'appointment'])
 export const stepIcon = (it: { id: string; stage: Scheduled['stage'] }) => STEP_ICON[it.id] ?? STAGE_ICON[it.stage]
 
 const TONE: Record<StepState, 'ok' | 'bad' | 'info' | 'warn' | 'plain'> = {
@@ -87,6 +89,9 @@ export function StepSheet({ it, onClose }: { it: Scheduled | null; onClose: () =
           <p className="source"><Icon name="check" size={16} /><span><small>{t('plan.source')}</small>{it.src.name}</span></p>
         )}
         {!it.custom && <p className="muted small">{t('plan.estimate', { x: PLAN_CHECKED })}</p>}
+        {FORM_STEPS.has(it.id) && (
+          <Btn kind="ghost" id="open-forms" onClick={() => { onClose(); go('forms') }}><Icon name="form" size={18} /> {t('forms.open')}</Btn>
+        )}
         {(it.id === 'german' || it.id === 'lang') && (
           <Btn kind="ghost" id="open-course" onClick={() => { onClose(); go('course') }}><Icon name="course" size={18} /> {t('course.open')}</Btn>
         )}
