@@ -95,7 +95,6 @@ input { font: inherit; color: inherit; }
 .wordmark { font-weight: 720; letter-spacing: -.035em; font-size: 20px; }
 .wordmark::after { content: '.'; color: var(--gold); }
 .link { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
-.link:hover { opacity: .7; }
 
 /* ---------- Shell ---------- */
 .shell { position: relative; height: 100dvh; }
@@ -129,14 +128,13 @@ input { font: inherit; color: inherit; }
 .btn-quiet { background: transparent; color: var(--muted); }
 .btn-light { background: #fff; color: #111; }
 .btn:disabled { background: var(--line-2); color: var(--muted); box-shadow: none; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .btn-primary:not(:disabled):hover { opacity: .9; }
   .btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
   .btn-quiet:hover { color: var(--ink); }
 }
 
 .iconbtn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-.iconbtn:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
 
 .input { width: 100%; height: 52px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); padding: 0 16px; font-size: 16px; outline: none; transition: border-color .2s; }
 .input:focus { border-color: var(--ink); }
@@ -226,7 +224,7 @@ input { font: inherit; color: inherit; }
 /* ---------- Route choice ---------- */
 .cards { display: flex; flex-direction: column; gap: 10px; }
 .route { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transition: box-shadow .2s; }
-.route:hover, .route.on { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
+.route.on { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
 .route-t { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .route-t b { font-size: 16px; font-weight: 620; }
 .route-t small { font-size: 14px; color: var(--muted); }
@@ -242,14 +240,12 @@ input { font: inherit; color: inherit; }
 .wiz-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wiz-q { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
 .why { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); align-self: flex-start; }
-.why:hover { color: var(--ink); }
 .why-body { overflow: hidden; font-size: 14px; color: var(--ink-2); background: var(--surface); border-radius: var(--r-sm); padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--line-2); }
 .opts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .opts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .opts-grid .opt { min-width: 0; }
 @media (max-width: 440px) { .opts-grid { grid-template-columns: minmax(0, 1fr); } }
 .opt { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; min-height: 60px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); transition: box-shadow .2s; }
-.opt:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
 .opt.on { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .opts-grid .opt { flex-direction: row; }
 .opt-t { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -257,7 +253,6 @@ input { font: inherit; color: inherit; }
 .opt-t small { font-size: 13px; color: var(--muted); }
 .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
 .month { height: 48px; border-radius: var(--r-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; font-weight: 600; transition: background .2s, color .2s; }
-.month:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
 .month.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .stepper { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 10px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); }
 .stepper button { width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); font-size: 22px; }
@@ -282,7 +277,7 @@ input { font: inherit; color: inherit; }
 
 .hero-card { position: relative; display: block; width: 100%; height: 268px; border-radius: var(--r-lg); overflow: hidden; color: #fff; background: var(--hero); box-shadow: var(--shadow-lg); isolation: isolate; }
 .hero-card .scene img { transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
-@media (hover: hover) { .hero-card:hover .scene img { transform: scale(1.03); } }
+@media (hover: hover) and (pointer: fine) { .hero-card:hover .scene img { transform: scale(1.03); } }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .28), rgb(0 0 0 / .1) 35%, rgb(9 11 10 / .9)); }
 .hero-chips { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
 .hero-text { position: absolute; left: 20px; right: 20px; bottom: 36px; display: flex; flex-direction: column; }
@@ -295,7 +290,6 @@ input { font: inherit; color: inherit; }
 @media (min-width: 900px) { .hero-card { height: 320px; } .hero-text b { font-size: 36px; } .hero-sub { font-size: 26px; } }
 
 .nextcard { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transition: box-shadow .2s; }
-.nextcard:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--ink-2), var(--shadow); }
 .next-t { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .next-t small { font-size: 12px; font-weight: 600; color: var(--muted); }
 .next-t b { font-size: 16px; font-weight: 620; letter-spacing: -.01em; }
@@ -362,7 +356,6 @@ input { font: inherit; color: inherit; }
 .notice .btn { height: 40px; padding: 0 16px; font-size: 14px; box-shadow: inset 0 0 0 1px var(--line); }
 
 .fchip { height: 36px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 500; white-space: nowrap; flex: none; transition: background .2s, color .2s; }
-.fchip:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
 .fchip.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 
 .timeline { display: flex; flex-direction: column; gap: 4px; }
@@ -379,7 +372,6 @@ input { font: inherit; color: inherit; }
 .tl-item.st-done .tl-rail::before { background: color-mix(in srgb, var(--ink) 30%, transparent); }
 .tl-rail i { position: absolute; left: 50%; top: 24px; width: 9px; height: 9px; border-radius: 50%; transform: translateX(-50%); background: var(--ph); box-shadow: 0 0 0 3px var(--bg); }
 .tl-card { margin: 4px 0; display: flex; align-items: center; gap: 2px; padding: 2px 8px 2px 2px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transition: box-shadow .2s; }
-.tl-card:hover { box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
 .tl-item.st-overdue .tl-card { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 45%, transparent), var(--shadow); }
 .tl-item.st-done .tl-card { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
 .tl-today { grid-column: 1 / -1; position: relative; display: flex; align-items: center; height: 26px; margin: 4px 0; }
@@ -451,7 +443,6 @@ input { font: inherit; color: inherit; }
 .doc-t b { font-size: 15px; font-weight: 600; }
 .doc-t small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .doc-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; flex: none; }
-.doc-btn:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
 .doc-btn.has { background: var(--ok-bg); color: var(--ok); box-shadow: none; }
 .docs-send { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .docs-send .btn { width: 100%; }
@@ -461,7 +452,7 @@ input { font: inherit; color: inherit; }
 @media (min-width: 900px) { .guide-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: start; } .guide-detail { position: sticky; top: 24px; } }
 .flist { display: flex; flex-direction: column; gap: 8px; }
 .fact { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px 12px 12px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); transition: box-shadow .2s; }
-.fact:hover, .fact.on { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
+.fact.on { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
 .fact b { flex: 1; font-size: 15px; font-weight: 600; }
 .fact-go { color: var(--muted); }
 .fact-body { display: flex; flex-direction: column; gap: 12px; }
@@ -519,7 +510,6 @@ input { font: inherit; color: inherit; }
 .offline small { color: rgb(255 255 255 / .65); }
 .demo { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font-size: 12px; color: var(--muted); }
 .demo button { text-decoration: underline; text-underline-offset: 2px; }
-.demo button:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
@@ -623,7 +613,6 @@ body {
 .course-progress { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); font-size: 14px; font-weight: 600; }
 .lessons { display: flex; flex-direction: column; gap: 8px; }
 .lesson-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); text-align: left; transition: box-shadow .2s; }
-.lesson-row:hover { box-shadow: inset 0 0 0 1px var(--ink-2), var(--shadow); }
 .lesson-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 14px; font-weight: 650; color: #7458CF; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #7458CF 40%, transparent); }
 .lesson-row.is-done .lesson-n { color: var(--ok); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 45%, transparent); }
 .lesson-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -650,7 +639,6 @@ body {
 .answers { display: grid; gap: 8px; }
 @media (min-width: 520px) { .answers { grid-template-columns: 1fr 1fr; } }
 .answer { min-height: 56px; padding: 12px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; font-weight: 550; text-align: left; transition: box-shadow .15s, background .15s, opacity .15s; }
-.answer:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
 .answer.is-right { background: var(--ok-bg); color: var(--ok); box-shadow: inset 0 0 0 1.5px var(--ok); }
 .answer.is-wrong { background: var(--bad-bg); color: var(--bad); box-shadow: inset 0 0 0 1.5px var(--bad); }
 .answer.is-dim { opacity: .45; }
@@ -756,7 +744,6 @@ body {
 .gate-steps button.past i { background: rgb(255 255 255 / .6); }
 .gate-steps button.here i { background: #C7B8FF; }
 .gate-steps button.now i { background: #fff; height: 5px; }
-.gate-steps button:hover i { background: rgb(255 255 255 / .8); }
 .gate-steps { gap: 4px; margin-bottom: 4px; }
 .gate-copy { display: flex; flex-direction: column; gap: 10px; }
 .gate-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 560; color: rgb(255 255 255 / .9); }
@@ -764,7 +751,6 @@ body {
 .gate-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .gate-actions .btn { margin-top: 0; }
 .gate-arrow { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgb(10 12 11 / .45); border: 1px solid rgb(255 255 255 / .22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, opacity .2s; }
-.gate-arrow:hover:not(:disabled) { background: rgb(255 255 255 / .16); }
 .gate-arrow:disabled { opacity: .3; cursor: default; }
 .gate-hint { font-size: 12.5px; color: rgb(255 255 255 / .7); }
 .hero-stats { display: inline-flex; align-items: center; gap: 4px; }
@@ -786,8 +772,6 @@ body {
 .tl-card { margin: 0; border-radius: 0; padding: 4px 4px 4px 0; }
 .fact { border-radius: 0; padding: 14px 4px 14px 0; }
 .lesson-row { border-radius: 0; padding: 14px 4px 14px 0; }
-.prow:hover, .tl-card:hover, .fact:hover, .lesson-row:hover { box-shadow: none; background: transparent; }
-.prow-main:hover b, .tl-main:hover b, .fact:hover b, .lesson-row:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .fact.on { box-shadow: none; background: transparent; }
 .fact.on b { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .tl-item.st-done .tl-card { box-shadow: none; }
@@ -814,7 +798,6 @@ body {
 
 /* Filters: text tabs, only the selected one is filled */
 .fchip { box-shadow: none; background: transparent; color: var(--muted); padding: 0 12px; }
-.fchip:hover { box-shadow: none; color: var(--ink); }
 .fchip.on { background: var(--accent); color: var(--on-accent); }
 .plist, .flist { gap: 0; }
 /* Status inside a row is coloured text, not a filled pill */
@@ -847,3 +830,27 @@ body {
 .gate-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .gate-nav .gate-steps { flex: 1; margin: 0; }
 .gate-nav .gate-arrow { width: 36px; height: 36px; }
+
+/* Hover effects only where there is a real pointer: on touch screens they stick
+   after a tap and draw a box around the element (the ghost square). */
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { opacity: .7; }
+  .iconbtn:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .route:hover { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
+  .why:hover { color: var(--ink); }
+  .opt:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .month:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .nextcard:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--ink-2), var(--shadow); }
+  .fchip:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .tl-card:hover { box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
+  .doc-btn:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .fact:hover { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
+  .demo button:hover { color: var(--ink); }
+  .lesson-row:hover { box-shadow: inset 0 0 0 1px var(--ink-2), var(--shadow); }
+  .answer:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+  .gate-steps button:hover i { background: rgb(255 255 255 / .8); }
+  .gate-arrow:hover:not(:disabled) { background: rgb(255 255 255 / .16); }
+  .prow:hover, .tl-card:hover, .fact:hover, .lesson-row:hover { box-shadow: none; background: transparent; }
+  .prow-main:hover b, .tl-main:hover b, .fact:hover b, .lesson-row:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+  .fchip:hover { box-shadow: none; color: var(--ink); }
+}
