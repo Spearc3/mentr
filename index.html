@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mentr</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#EAF2ED" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#061C18" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="From Sri Lanka to Germany, with one advisor all the way." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="./icon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <!-- The first painting most people see. Fetched alongside the code, not after it. -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 899px) and (orientation: portrait)"
+    imagesrcset="./art/sc/welcome-l480.webp 480w, ./art/sc/welcome-l960.webp 960w, ./art/sc/welcome-l1440.webp 1440w" imagesizes="(max-width: 600px) 80vw, 100vw" />
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 900px), (orientation: landscape) and (max-height: 560px)"
+    imagesrcset="./art/sc/welcome-p600.webp 600w, ./art/sc/welcome-p941.webp 941w" imagesizes="46vw" />
+  <style>html{background:#EAF2ED}@media (prefers-color-scheme:dark){html{background:#061C18}}</style>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

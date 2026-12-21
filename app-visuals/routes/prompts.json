@@ -1,0 +1,58 @@
+{
+  "tool": "built-in image_gen",
+  "requestedSize": [
+    512,
+    512
+  ],
+  "actualSize": [
+    1254,
+    1254
+  ],
+  "background": "mist #E8F1EC",
+  "assets": [
+    {
+      "id": "study",
+      "file": "study.png",
+      "prompt": "Use case: stylized-concept\nAsset type: square route illustration for a Germany opportunity app, Study route. Single asset, 1:1 square, target 512 by 512 pixels.\nPrimary request: A German university lecture hall with rising rows of empty seats and tall windows, the gold line running along the steps to the front.\nStyle/medium: Editorial digital illustration, layered paper-cut depth with soft atmospheric gradients, gentle grain, calm and hopeful dusk light. Refined cut-paper planes, simple silhouettes, subtle layered shadows, restrained detail readable at small size.\nComposition/framing: One single centered miniature place vignette, generous empty space on all sides, about 65% canvas width, entire place visible, balanced square composition, solid mist #E8F1EC background.\nColor palette: ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and their subtle blends. One thin glowing gold line runs through the scene.\nConstraints: No people. No text, no letters, no numbers, no logos, no flags, no religious symbols, no watermark. Empty seats. No purple. Not photorealistic, not 3D plastic. No decorative border.",
+      "output_hint": "Generated images are saved to /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039 as /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039/exec-4fec9800-4a4b-46d2-be63-09b33d80d417.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "qa": "Inspected: empty lecture hall, mist background, single gold line along steps, no text/people. Layered paper composition."
+    },
+    {
+      "id": "ausbildung",
+      "file": "ausbildung-v2.png",
+      "prompt": "Use case: stylized-concept\nAsset type: square route illustration for a Germany opportunity app, Ausbildung vocational training route. Single asset, 1:1 square, target 512 by 512 pixels.\nPrimary request: A bright training workshop with a workbench, tools on the wall and a small industrial robot arm, the gold line running along a cable.\nStyle/medium: Visibly TWO-DIMENSIONAL editorial illustration built from overlapping flat hand-cut paper silhouettes, broad simple shapes, matte gentle grain. Depth from a few paper layers only; flat green silhouettes of tools and robot arm rather than modeled 3D surfaces. Soft atmospheric gradients, calm hopeful light. No photography, no camera depth of field, no realistic material textures, no dimensional industrial product rendering. Restrained detail readable at small size.\nComposition/framing: One single centered miniature workshop vignette, generous empty space on all sides, about 65% canvas width, entire place visible, balanced square composition, solid mist #E8F1EC background.\nColor palette: ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and their subtle blends. One thin glowing gold line runs through the scene as a cable.\nConstraints: No people. No text, no letters, no numbers, no logos, no flags, no religious symbols, no watermark. No purple. Not photorealistic, not 3D plastic. No decorative border.",
+      "output_hint": "Generated images are saved to /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039 as /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039/exec-fbec7b98-515d-43d0-9297-f08907334d75.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "qa": "Inspected: flatter second variant, simplified workshop tools and robot, no text/people. Supersedes ausbildung.png draft."
+    },
+    {
+      "id": "skilled-job",
+      "file": "skilled-job.png",
+      "prompt": "Use case: stylized-concept\nAsset type: square route illustration for a Germany opportunity app, Skilled job route. Single asset, 1:1 square, target 512 by 512 pixels.\nPrimary request: A modern German workplace with a desk, a screen and a view of an engineering hall, the gold line linking the two.\nStyle/medium: Visibly TWO-DIMENSIONAL editorial digital illustration. Overlapping hand-cut paper silhouettes, broad simple flat shapes, matte gentle paper grain, layered paper-cut depth made only with minimal soft drop shadows between planes. Soft atmospheric gradients in the light. Calm and hopeful dusk light. No photographic rendering, no depth of field, no realistic material texture, no 3D modeling. Restrained detail readable at small size.\nComposition/framing: One single centered miniature place vignette, generous empty mist space on all sides, about 65% canvas width, balanced square composition, solid mist #E8F1EC background. Empty foreground desk and a blank screen; broad window opening shows simplified engineering hall silhouettes. Only one thin glowing gold line links desk and engineering hall.\nColor palette: ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and their subtle blends.\nConstraints: No people. No text, no letters, no numbers, no logos, no flags, no religious symbols, no watermark. No purple. Not photorealistic, not 3D plastic. No decorative border.",
+      "output_hint": "Generated images are saved to /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039 as /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039/exec-b71b0eb6-88c9-4cfa-8fb6-a7107ee9e42a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "qa": "Inspected: blank monitor foreground and engineering hall, mist background, single linking gold thread, no text/people."
+    },
+    {
+      "id": "short-term-work",
+      "file": "short-term-work.png",
+      "prompt": "Use case: stylized-concept\nAsset type: square route illustration for a Germany opportunity app, Short-term work route. Single asset, 1:1 square, target 512 by 512 pixels.\nPrimary request: An orchard in rows under a low sun with a ladder and full apple crates, a small alpine hotel on the hill behind, the gold line curving around the sun.\nStyle/medium: Visibly TWO-DIMENSIONAL editorial digital illustration. Overlapping hand-cut paper silhouettes, broad simple flat shapes, matte gentle paper grain, layered paper-cut depth made only with minimal soft drop shadows between planes. Soft atmospheric gradients in the light. Calm and hopeful dusk light. No photographic rendering, no depth of field, no realistic material texture, no 3D modeling. Restrained detail readable at small size.\nComposition/framing: One single centered miniature landscape vignette with an organic cut-paper outline, generous empty mist space on all sides, about 65% canvas width, entire place visible, balanced square composition, solid mist #E8F1EC background. Empty orchard with repeating tree rows, gold apples in crates, ladder against one tree, small alpine hotel silhouetted on hill behind. Only one thin glowing gold line gently curves around the low sun.\nColor palette: ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and their subtle blends.\nConstraints: No people. No text, no letters, no numbers, no logos, no flags, no religious symbols, no watermark. No red apples; fruit remains sunlit gold within palette. No purple. Not photorealistic, not 3D plastic. No decorative border.",
+      "output_hint": "Generated images are saved to /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039 as /Users/arshad/.codex/generated_images/01a192dc-3698-7370-8844-65d1b3a1e039/exec-a5cf39e3-a23b-4660-8f3e-62b39d645b1e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "qa": "Inspected: orchard rows, ladder, full apple crates, alpine hotel, gold line curves above sun, mist background, no text/people."
+    }
+  ]
+}

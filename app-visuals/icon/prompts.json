@@ -1,0 +1,17 @@
+{
+  "assets": [
+    {
+      "name": "app-icon",
+      "file": "app-icon.png",
+      "mode": "built-in image_gen",
+      "prompt": "Use case: logo-brand\nAsset type: flat maskable mobile app icon, exact square 1024 by 1024 pixels, full bleed opaque background.\nPrimary request: Deep leaf green #083B33 background, one bold gold #F4A62A arc rising left to right like a rising path, a pale gold #FFD98A sun above its right end, a single darker green ridgeline at the bottom. No text.\nStyle: clean, flat, minimal graphic shapes, crisp smooth edges, restrained editorial identity. Background is a uniform square with NO rounded-corner frame, since system supplies the app mask. Gold arc is one graceful ascending curve with rounded ends, visually distinct from the sun. Sun is a simple small filled circle. Ridge is one simple low dark green silhouette.\nComposition: all meaningful arc, sun and ridge shapes entirely inside the central 80% safe area with generous inset from all edges, balanced and legible as a small launcher icon. Background extends to every edge.\nColor: ONLY #083B33 background, #F4A62A arc, #FFD98A sun, darker green ridge.\nConstraints: absolutely no words, letters, numbers, logos, UI, border, labels, watermark, extra symbols, people, gradients, reflections, texture, purple, or 3D. Single arc only, single sun only, single ridge only.",
+      "refinement": "Edit only the ridgeline in this flat app icon: change its color to a darker green than background, approximately #052C26, and shorten its horizontal extent so its leftmost and rightmost points sit at 15% and 85% of the canvas width. Keep the arc, sun, background, geometry, scale, spacing and all other elements exactly unchanged. Preserve one ridge only. Flat uniform colors, no texture, no gradients. Square 1024x1024 pixels. No text, letters, numbers, logos, borders, people or added elements.",
+      "source": "/Users/arshad/.codex/generated_images/01a192dc-4e79-74b2-bc4b-78836e4c5fa4/exec-31c4a1a8-d1ad-4095-affe-51b90aab0c77.png",
+      "width": 1254,
+      "height": 1254,
+      "background": "opaque",
+      "qa": "Reviewed image: no text, people, logos, flags, religious symbols, or purple. Requested restricted green/gold/mist palette retained visually."
+    }
+  ],
+  "notes": "Requested 1024x1024; built-in output is 1254x1254. Original retained without resampling. Meaningful artwork is within central80% visually."
+}

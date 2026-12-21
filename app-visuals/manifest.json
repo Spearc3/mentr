@@ -1,0 +1,188 @@
+{
+  "generation_mode": "built-in image_gen",
+  "asset_count": 26,
+  "assets": [
+    {
+      "file": "icon/app-icon.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 1449486
+    },
+    {
+      "file": "journey/01-welcome-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2531011
+    },
+    {
+      "file": "journey/01-welcome-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2539701
+    },
+    {
+      "file": "journey/02-profile-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2286924
+    },
+    {
+      "file": "journey/02-profile-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2321828
+    },
+    {
+      "file": "journey/03-advisor-review-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2255611
+    },
+    {
+      "file": "journey/03-advisor-review-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2348514
+    },
+    {
+      "file": "journey/04-matches-unlocked-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2368602
+    },
+    {
+      "file": "journey/04-matches-unlocked-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2209177
+    },
+    {
+      "file": "journey/05-application-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2636273
+    },
+    {
+      "file": "journey/05-application-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2599200
+    },
+    {
+      "file": "journey/06-visa-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2155711
+    },
+    {
+      "file": "journey/06-visa-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2221415
+    },
+    {
+      "file": "journey/07-getting-ready-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2038087
+    },
+    {
+      "file": "journey/07-getting-ready-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2115751
+    },
+    {
+      "file": "journey/08-arrival-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 2485581
+    },
+    {
+      "file": "journey/08-arrival-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 2413042
+    },
+    {
+      "file": "journey/09-fully-ready-landscape.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "bytes": 1767006
+    },
+    {
+      "file": "journey/09-fully-ready-portrait.png",
+      "width": 941,
+      "height": 1672,
+      "format": "PNG",
+      "bytes": 1719136
+    },
+    {
+      "file": "routes/ausbildung-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 1840793
+    },
+    {
+      "file": "routes/short-term-work-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 2014968
+    },
+    {
+      "file": "routes/skilled-job.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 1924562
+    },
+    {
+      "file": "routes/study-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 1839679
+    },
+    {
+      "file": "states/all-passed.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 2266427
+    },
+    {
+      "file": "states/matches-locked.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 1980978
+    },
+    {
+      "file": "states/no-internet.png",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "bytes": 1967388
+    }
+  ]
+}

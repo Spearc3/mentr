@@ -1,0 +1,55 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "slug": "01-welcome",
+      "variant": "portrait",
+      "prompt": "Use case: illustration-story\nAsset type: app onboarding journey illustration; standalone artwork, no device or UI mockup.\nPrimary request: A German town at golden hour seen from a hillside, half-timbered houses, a secular university tower, a tram line and vineyards. The single glowing gold line rises from the foreground and runs through the town to the horizon. No people.\nStyle/medium: Editorial digital illustration visibly made from two-dimensional overlapping cut-paper shapes. Broad simplified geometric silhouettes, layered paper-cut depth with soft atmospheric gradients, very gentle matte paper grain, restrained soft shadows between paper layers, calm hopeful light. Keep the illustration graphically simplified with crisp designed edges and sparse tiny details. Palette only: deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A. One thin glowing gold line runs through the scene. No people, text, letters or numerals, logos, flags, religious symbols or crosses, or watermark. No photographic detail or depth of field, no realistic material rendering, no physical miniature or diorama, no 3D plastic, no purple. Show the destination and the goal, never an applicant.\nComposition: full-bleed portrait 9:16 canvas. Refined spacious composition. Illustrate an imagined German university town from simple paper silhouettes, not a realistic photograph of a real city.",
+      "path": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/01-welcome-portrait.png",
+      "source": "/Users/arshad/.codex/generated_images/01a192db-83c4-7463-b66e-a65ca181bc8e/exec-81fb1ae4-098a-4b88-9a59-0009457a67b4.png"
+    },
+    {
+      "slug": "01-welcome",
+      "variant": "landscape",
+      "prompt": "Use case: precise-object-edit\nInput image: edit target; the attached welcome illustration.\nPrimary request: Deliver a 16:9 landscape crop/reframing of this exact illustration for the same app, landscape 1920 by1080. Preserve the visual design, green/gold/mist palette, two-dimensional paper-cut style, town, secular university tower, tram, vineyards, and one glowing gold path toward the horizon. Keep the sun and horizon in view with foreground vineyard and tram at bottom, cropping excess portrait top and bottom. Crop without stretching; if the canvas must expand at the sides to retain the defining elements, extend only existing landscape naturally with matching paper shapes.\nConstraints: no people or text, no letters/numerals/logos/flags/religious symbols/watermarks. No frame, no UI, no new objects.",
+      "path": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/01-welcome-landscape.png",
+      "source": "/Users/arshad/.codex/generated_images/01a192db-83c4-7463-b66e-a65ca181bc8e/exec-6e0b78db-1503-4be7-9aac-99ea28f4dd39.png",
+      "reference": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/01-welcome-portrait.png",
+      "note": "Generated landscape reframing of portrait, not a pixel-identical crop."
+    },
+    {
+      "slug": "02-profile",
+      "variant": "portrait",
+      "prompt": "Use case: illustration-story\nAsset type: app journey profile illustration; standalone artwork.\nInput image: style reference only. Create a completely new scene, using this reference's simplified paper-cut shapes, palette, fine matte grain and thin glowing line.\nPrimary request: A clean empty desk by a window overlooking a German town, an open notebook, a neat stack of blank pages, the single gold line leading from the notebook out of the window. No people.\nStyle/medium: Editorial digital illustration visibly made from two-dimensional overlapping cut-paper shapes. Broad simplified geometric silhouettes, layered paper-cut depth with soft atmospheric gradients, very gentle matte paper grain, restrained soft shadows between paper layers, calm hopeful light. Keep the illustration graphically simplified with crisp designed edges and sparse tiny details. Palette only: deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A. One thin glowing gold line runs through the scene. No people, text, letters or numerals, logos, flags, religious symbols or crosses, or watermark. No photographic detail or depth of field, no realistic material rendering, no physical miniature or diorama, no 3D plastic, no purple. Show the destination and the goal, never an applicant.\nComposition: portrait 9:16 full-bleed, calm uncluttered scene, focus on notebook and desk with the town visible through window. All pages blank.",
+      "path": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/02-profile-portrait.png",
+      "source": "/Users/arshad/.codex/generated_images/01a192db-83c4-7463-b66e-a65ca181bc8e/exec-3f81269b-36cb-43b6-82dd-c517f34e6d23.png",
+      "reference": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/01-welcome-portrait.png"
+    },
+    {
+      "slug": "02-profile",
+      "variant": "landscape",
+      "prompt": "Use case: precise-object-edit\nInput image: edit target, portrait profile illustration.\nPrimary request: Deliver a 16:9 landscape crop/reframing of this exact artwork for the same app. Preserve notebook, neat blank paper stack, empty desk and window overlooking German town. One thin gold line leads from notebook outside. Crop excess portrait top and bottom; extend sides only as needed to retain defining elements, preserving every object's identity, paper-cut design, green/gold/mist palette and fine matte grain. No distortion or stretching. Keep pages completely blank. No people, text, letters or numerals, logos, flags, religious symbols or watermark. Landscape canvas 16:9.",
+      "path": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/02-profile-landscape.png",
+      "source": "/Users/arshad/.codex/generated_images/01a192db-83c4-7463-b66e-a65ca181bc8e/exec-09f517e5-ee1c-4709-af57-a3374d5e4581.png",
+      "reference": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/02-profile-portrait.png",
+      "note": "Generated landscape reframe, not a pixel-identical crop."
+    },
+    {
+      "slug": "05-application",
+      "variant": "portrait",
+      "prompt": "Use case: illustration-story\nAsset type: app journey application illustration; standalone artwork.\nInput image: style reference only. Create a completely new scene matching its matte paper-cut edge treatment, simple shapes, green/gold palette and gentle grain.\nPrimary request: A letterbox on a German house at morning, one blank envelope arriving, the single gold line trailing behind it. No people.\nStyle/medium: Editorial digital illustration visibly made from two-dimensional overlapping cut-paper shapes. Broad simplified geometric silhouettes, layered paper-cut depth with soft atmospheric gradients, very gentle matte paper grain, restrained soft shadows between paper layers, calm hopeful light. Keep the illustration graphically simplified with crisp designed edges and sparse tiny details. Palette only: deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A. One thin glowing gold line runs through the scene. No people, text, letters or numerals, logos, flags, religious symbols or crosses, or watermark. No photographic detail or depth of field, no realistic material rendering, no physical miniature or diorama, no 3D plastic, no purple. Show the destination and the goal, never an applicant.\nComposition: full-bleed portrait9:16. One simple German house entrance and wall-mounted letterbox as the focal point, one blank envelope arriving at slot. Quiet soft morning light with mist and pale gold; no address, no numbers, no plaque, no post office emblem, no stamp or writing.",
+      "path": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/05-application-portrait.png",
+      "source": "/Users/arshad/.codex/generated_images/01a192db-83c4-7463-b66e-a65ca181bc8e/exec-830267ad-8694-4d47-a403-5c6cee8af183.png",
+      "reference": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/01-welcome-portrait.png"
+    },
+    {
+      "slug": "05-application",
+      "variant": "landscape",
+      "prompt": "Use case: precise-object-edit\nInput image: edit target, application portrait illustration.\nPrimary request: Deliver a 16:9 landscape crop/reframing of this exact artwork for the app. Preserve the German half-timbered house wall, green letterbox, one arriving blank envelope, and a single thin glowing gold line trailing into town. Match existing editorial cut-paper style and matte grain, green/gold/mist colors, soft morning light. Crop excess portrait top and bottom; extend the existing scenery to the sides only when necessary to keep house entrance and town together. Keep subject identities and key visual elements, no stretching. No people or text, no letters/numerals/addresses/logos/flags/religious symbols/watermark. Full-bleed16:9 landscape.",
+      "path": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/05-application-landscape.png",
+      "source": "/Users/arshad/.codex/generated_images/01a192db-83c4-7463-b66e-a65ca181bc8e/exec-8435c3c1-b78b-4084-b85f-c5b646f7109c.png",
+      "reference": "/Users/arshad/Documents/Codex/2026-10-31/i-w/outputs/app-visuals/journey/05-application-portrait.png",
+      "note": "Generated landscape reframe, not a pixel-identical crop."
+    }
+  ]
+}

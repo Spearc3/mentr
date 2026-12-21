@@ -1,0 +1,36 @@
+{
+  "name": "mentr",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && vite preview",
+    "visuals": "python3 scripts/optimize-visuals.py",
+    "test": "vitest run",
+    "test:rls": "bash supabase/test-rls.sh",
+    "check:screens": "node e2e/matrix.mjs en,si,ta",
+    "check:journey": "node e2e/flow.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/noto-sans-sinhala": "^5.3.0",
+    "@fontsource-variable/noto-sans-tamil": "^5.3.0",
+    "motion": "^14.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "playwright": "1.64.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^3.2.7"
+  }
+}

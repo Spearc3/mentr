@@ -1,0 +1,595 @@
+{
+  "count": 42,
+  "allPass": true,
+  "totalBytes": 168150,
+  "assets": [
+    {
+      "file": "act-add.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2758,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-back.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3174,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-check.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3288,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-close.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4022,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-external.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4692,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-interested.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 5494,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-locked.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3502,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-next.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2968,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "act-replace.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 5472,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-cv.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2912,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-degree.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 5468,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-experience.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3260,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-language.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 5602,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-motivation.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2368,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-passport.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2216,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "d-school.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3720,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-agri.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4408,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-business.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2892,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-engineering.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 5476,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-health.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4256,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-hospitality.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3588,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-it.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4196,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-other.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4772,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "f-trades.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4296,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "g-ausbildung.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3718,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "g-blocked.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4796,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "g-fees.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4862,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "g-recognition.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4338,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "g-shortterm.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 5990,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "nav-advisor.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3548,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "nav-guide.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3260,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "nav-home.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3412,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "nav-journey.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4914,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "nav-matches.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2774,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-apply.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4376,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-arrive.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3656,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-matches.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 4134,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-prepare.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3380,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-profile.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3656,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-ready.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 3706,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-review.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 6008,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    },
+    {
+      "file": "s-visa.webp",
+      "size": [
+        144,
+        144
+      ],
+      "mode": "RGBA",
+      "bytes": 2822,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pass": true
+    }
+  ]
+}

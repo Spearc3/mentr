@@ -1,0 +1,175 @@
+import { motion } from 'motion/react'
+import { useMemo, useState } from 'react'
+import { docsDone, useApp, useL, useT } from '../store'
+import { Bar, Btn, Ring, Rise, Screen, Sheet } from '../ui/kit'
+import { Scene } from '../ui/art'
+import { Icon, Tile, benchHue } from '../ui/icons'
+import { LangSwitch } from './Onboarding'
+import { Breakdown, LANG_NAME, useDates } from './shared'
+import { PlanRow, StepSheet } from './planui'
+import { match } from '../domain/match'
+import { PATHWAYS, type Pathway } from '../domain/pathways'
+import { currentStage } from '../domain/journey'
+import { buildPlan, withStart, type Scheduled } from '../domain/plan'
+import { LESSONS, nextLesson } from '../domain/course'
+
+const greeting = () => {
+  const h = new Date().getHours()
+  return h < 12 ? 'home.morning' : h < 18 ? 'home.afternoon' : 'home.evening'
+}
+
+export function Home() {
+  const t = useT()
+  const l = useL()
+  const { me, go, lang } = useApp()
+  const lessonsDone = LESSONS.filter(x => x.id in (me.course ?? {})).length
+  const { monthOf } = useDates()
+  const [open, setOpen] = useState<Pathway | null>(null)
+  const [step, setStep] = useState<Scheduled | null>(null)
+  const [langOpen, setLangOpen] = useState(false)
+  const [cmp, setCmp] = useState(false)
+  const stage = currentStage(me)
+
+  const plan = useMemo(() => buildPlan(me), [me])
+  const shown = step ? plan.items.find(x => x.id === step.id) ?? null : null
+  const scored = useMemo(() => PATHWAYS.map(p => ({ p, r: match(p.reqs, withStart(me), me.docs) })), [me.profile, me.docs])
+  const mine = scored.filter(x => x.p.path === me.profile.path).sort((a, b) => b.r.factor - a.r.factor)[0] ?? scored[0]
+  const others = scored.filter(x => x.p.id !== mine.p.id).sort((a, b) => b.r.factor - a.r.factor)
+  const { need, done } = docsDone(me)
+  const waiting = me.releases.filter(r => !me.decisions[r.listingId]).length
+
+  const today = new Date()
+  const days = Math.max(0, Math.ceil((plan.target.getTime() - today.getTime()) / 86_400_000))
+  const pct = plan.total ? Math.round((plan.done / plan.total) * 100) : 0
+  const thisMonth = plan.items.filter(x => x.state !== 'done' && x.due.getUTCFullYear() === today.getFullYear() && x.due.getUTCMonth() === today.getMonth()).length
+  const upNext = plan.items.filter(x => x.state !== 'done').slice(0, 4)
+
+  const nx: { h: string; d: string; to?: string; icon: string } =
+    stage === 'profile' ? me.status === 'changes'
+      ? { h: t('next.changes'), d: t('next.changes.d'), to: 'docs', icon: 'file' }
+      : { h: t('next.finish'), d: t('next.finish.d'), to: 'wizard', icon: 'user' }
+    : stage === 'matches' ? { h: t('next.matches'), d: t('next.matches.d', { n: me.releases.length }), to: 'matches', icon: 'spark' }
+    : stage === 'ready' ? { h: t('stage.ready'), d: t('ready.q'), to: 'ready', icon: 'flag' }
+    : { h: t(`stage.${stage}`), d: t(`stage.d.${stage}`), to: 'journey', icon: `s-${stage}` }
+
+  const initial = (me.profile.name || 'M').trim().charAt(0).toUpperCase()
+
+  return (
+    <Screen className="home">
+      <Rise as="header" className="home-head">
+        <div className="hello">
+          <span className="light">{t(greeting())}</span>
+          <h1>{me.profile.name || 'Mentr'}</h1>
+          <p className="muted">{t('home.sub')}</p>
+        </div>
+        <div className="head-actions">
+          <button id="lang-pill" className="pill-btn" onClick={() => setLangOpen(true)} aria-label={t('lang')}><Icon name="globe" size={16} /> {LANG_NAME[lang ?? 'en']}</button>
+          <span className="avatar" aria-hidden="true">{initial}</span>
+        </div>
+      </Rise>
+
+      <div className="home-grid">
+        <div className="home-main">
+          <Rise>
+            <button className="hero-card" onClick={() => go('journey')} id="hero-card">
+              <Scene id={stage === 'ready' ? 'ready' : stage} className="toned" sizes="(max-width: 600px) 100vw, 720px" eager />
+              <span className="hero-shade" />
+              <span className="hero-chips">
+                <span className="chip-glass"><Icon name="calendar" size={14} /> {monthOf(plan.target)}</span>
+                <span className="chip-glass"><i className="dot-live" /> {t('home.days', { n: days })}</span>
+              </span>
+              <span className="hero-text">
+                <b>{t(`path.${me.profile.path ?? 'study'}`)}</b>
+                <span className="hero-sub">{t('home.stepsdone', { n: plan.done, m: plan.total })}</span>
+                <small className="hero-stats">{t('home.month', { n: thisMonth })}</small>
+              </span>
+              <span className="hero-bar"><motion.i initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></span>
+            </button>
+          </Rise>
+
+          <Rise>
+            <button id="next-step" className="nextcard" disabled={!nx.to} onClick={() => nx.to && go(nx.to)}>
+              <Tile icon={nx.icon} size={48} />
+              <span className="next-t">
+                <small>{t('home.next')}{waiting > 0 && stage === 'matches' ? ` · ${waiting}` : ''}</small>
+                <b>{nx.h}</b>
+                <span>{nx.d}</span>
+              </span>
+              {nx.to && <span className="next-go"><Icon name="arrow-right" size={18} /></span>}
+            </button>
+          </Rise>
+
+          <Rise as="section" className="block">
+            <div className="block-h">
+              <h2>{t('home.upnext')}</h2>
+              <button className="link" onClick={() => go('journey')}>{t('home.seeall')} <Icon name="chevron-right" size={14} /></button>
+            </div>
+            <ul className="plist">
+              {upNext.map(it => <PlanRow key={it.id} it={it} onOpen={() => setStep(it)} compact />)}
+            </ul>
+          </Rise>
+        </div>
+
+        <aside className="home-side">
+          <Rise as="section" className="panel factor">
+            <div className="factor-top">
+              <div>
+                <small className="eyebrow">{t('home.factor')}</small>
+                <h2>{t(mine.p.labelKey)}</h2>
+                <p className="muted small">{t('home.factor.d')}</p>
+              </div>
+              <Ring value={mine.r.factor} label={t('home.factor')} size={84} />
+            </div>
+            <div className="factor-links">
+              <button id="see-gaps" className="link" onClick={() => setOpen(mine.p)}>{t('home.see')} <Icon name="chevron-right" size={14} /></button>
+              <button id="compare" className="link quiet" onClick={() => setCmp(true)}>{t('home.routes')} <Icon name="chevron-right" size={14} /></button>
+            </div>
+            {mine.r.verifiedShare < 1 && <p className="muted small">{t('home.self')}</p>}
+          </Rise>
+
+          <Rise as="section" className="panel side-links">
+            <button id="side-course" className="side-link" onClick={() => go('course')}>
+              <Tile icon="course" size={40} />
+              <span><b>{t('course.h')}</b><small>{t('course.home.d', { n: lessonsDone, m: LESSONS.length, x: l(nextLesson(me.course).title) })}</small></span>
+              <Icon name="chevron-right" size={16} />
+            </button>
+            <button id="side-docs" className="side-link" onClick={() => go('docs')}>
+              <Tile icon="file" size={40} />
+              <span><b>{t('docs.h')}</b><small>{t('docs.count', { n: done, m: need.length })}</small></span>
+              <Icon name="chevron-right" size={16} />
+            </button>
+          </Rise>
+        </aside>
+      </div>
+
+      <StepSheet it={shown} onClose={() => setStep(null)} />
+
+      <Sheet open={!!open} onClose={() => setOpen(null)}>
+        {open && <>
+          <small className="eyebrow">{t('home.factor')}</small>
+          <h2 className="sheet-h">{t(open.labelKey)}</h2>
+          <p className="muted small">{t('sheet.bench')}</p>
+          <Breakdown result={match(open.reqs, withStart(me), me.docs)} />
+          <Btn kind="ghost" onClick={() => setOpen(null)}>{t('sheet.close.btn')}</Btn>
+        </>}
+      </Sheet>
+
+      <Sheet open={cmp} onClose={() => setCmp(false)} label={t('home.routes')}>
+        <h2 className="sheet-h">{t('home.routes')}</h2>
+        <ul className="routes-list">
+          {others.map(({ p, r }) => (
+            <li key={p.id} className={`hue-${benchHue(p.id)}`}><button onClick={() => { setCmp(false); setOpen(p) }}>
+              <span><i className="rdot" />{t(p.labelKey)}</span><b>{r.factor}%</b><Bar value={r.factor} />
+            </button></li>
+          ))}
+        </ul>
+      </Sheet>
+
+      <Sheet open={langOpen} onClose={() => setLangOpen(false)}>
+        <h2 className="sheet-h">{t('lang')}</h2>
+        <LangSwitch group="home" />
+        <Btn kind="ghost" onClick={() => setLangOpen(false)}>{t('sheet.close.btn')}</Btn>
+      </Sheet>
+    </Screen>
+  )
+}

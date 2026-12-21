@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "name": "matches-locked",
+      "file": "matches-locked.png",
+      "mode": "built-in image_gen",
+      "prompt": "Use case: stylized-concept\nAsset type: square empty-state illustration for an app, 1:1 composition, 1024 by 1024 pixels.\nPrimary request: A closed paper envelope sealed with a small gold dot, resting on mist, calm.\nStyle/medium: Editorial digital illustration, layered paper-cut depth with soft atmospheric gradients, gentle grain, calm and hopeful dusk light. A single thin glowing gold line runs beneath and gently around the envelope.\nComposition: single centered envelope, generous empty space, simple readable shapes, background mist #E8F1EC.\nColor palette ONLY: deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A, and tonal blends of these.\nConstraints: no people, no text, no letters, no numerals, no logos, no flags, no religious symbols, no watermark. Not photorealistic, not 3D plastic, no purple. No UI, no label.",
+      "refinement": "Edit this empty-state app illustration. Remove all landscape hills, trees and scenery from the background; replace them with clean, nearly uniform pale mist #E8F1EC with very subtle atmospheric grain. Center the envelope vertically and horizontally. Preserve the single closed paper envelope, small gold dot seal, and one thin glowing gold thread. Make this a simple, isolated, elegant layered-paper editorial illustration with generous empty space. Preserve restricted green/gold/mist palette only. Square image. No people, no text, no letters, no numerals, no logos, no flags, no religious symbols, no watermark. Do not add any objects.",
+      "source": "/Users/arshad/.codex/generated_images/01a192dc-4e79-74b2-bc4b-78836e4c5fa4/exec-3154ac18-3b40-4d71-bc94-5c15d8b83567.png",
+      "width": 1254,
+      "height": 1254,
+      "background": "opaque",
+      "qa": "Reviewed image: no text, people, logos, flags, religious symbols, or purple. Requested restricted green/gold/mist palette retained visually."
+    },
+    {
+      "name": "no-internet",
+      "file": "no-internet.png",
+      "mode": "built-in image_gen",
+      "prompt": "Use case: stylized-concept\nAsset type: square empty-state illustration for an app, 1:1.\nPrimary request: A single paper boat waiting on a still lake under mist, a single thin glowing gold line slack on the water beside the boat.\nStyle/medium: Editorial digital illustration, layered paper-cut depth, soft atmospheric gradients, gentle grain, calm and hopeful dusk light. Simple layered shapes, not photorealistic, not 3D plastic.\nComposition: small single centered folded paper boat on still water, generous empty space, pale mist background #E8F1EC. Water and mist dissolve into background. No landscape hills, trees, buildings, or extra objects.\nColor palette ONLY: deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A, and tonal blends of these.\nConstraints: no people, no text, no letters, no numerals, no logos, no flags, no religious symbols, no watermark, no purple. No UI or label.",
+      "source": "/Users/arshad/.codex/generated_images/01a192dc-4e79-74b2-bc4b-78836e4c5fa4/exec-ea331760-be6b-428b-9b5a-1bebb82a93c7.png",
+      "width": 1254,
+      "height": 1254,
+      "background": "opaque",
+      "qa": "Reviewed image: no text, people, logos, flags, religious symbols, or purple. Requested restricted green/gold/mist palette retained visually."
+    },
+    {
+      "name": "all-passed",
+      "file": "all-passed.png",
+      "mode": "built-in image_gen",
+      "prompt": "Use case: stylized-concept\nAsset type: square empty-state illustration for an app, 1:1.\nPrimary request: A compass on a simple table with one thin glowing gold line pointing to a new direction.\nStyle/medium: Editorial digital illustration, layered paper-cut depth with soft atmospheric gradients, gentle grain, calm and hopeful dusk light. Simplified compass made from layered flat green and pale-gold paper rings with a clear needle; paper texture, not a realistic metal object.\nComposition: centered single compass viewed from slightly above on a barely defined tea-green table plane dissolving into pale mist #E8F1EC background, generous empty space. Minimal dial has only simple unlabeled radial ticks. One continuous thin glowing gold thread leaves the compass and leads toward a new direction. No other objects or scenery.\nColor palette ONLY: deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A, and tonal blends of these.\nConstraints: dial is completely free of letters or numbers. No N/S/E/W, no text, no letters, no numerals, no logos, no flags, no religious symbols, no watermark, no people, no purple. Not photorealistic, not 3D plastic. No UI or label.",
+      "source": "/Users/arshad/.codex/generated_images/01a192dc-4e79-74b2-bc4b-78836e4c5fa4/exec-315f3432-8b3b-429f-bd00-35b05b5c940a.png",
+      "width": 1254,
+      "height": 1254,
+      "background": "opaque",
+      "qa": "Reviewed image: no text, people, logos, flags, religious symbols, or purple. Requested restricted green/gold/mist palette retained visually."
+    }
+  ],
+  "notes": "Original square outputs retained at 1254x1254."
+}

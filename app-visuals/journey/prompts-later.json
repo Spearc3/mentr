@@ -1,0 +1,82 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "notes": [
+    "All landscapes are generated responsive reframes/outpaints of their selected portrait input; they are not literal pixel crops.",
+    "Tool-native portrait size941x1672 and landscape1672x941, close to requested9:16 and16:9. No programmatic image editing performed.",
+    "Requested1080x1920 and1920x1080 did not control actual output pixels.",
+    "Selected finals were visually inspected for subject, no people, no letters/logos and secular architecture."
+  ],
+  "assets": [
+    {
+      "name": "Visa",
+      "portrait": "06-visa-portrait.png",
+      "landscape": "06-visa-landscape.png",
+      "portrait_size": [
+        941,
+        1672
+      ],
+      "landscape_size": [
+        1672,
+        941
+      ],
+      "generation_prompt": "Use case: stylized-concept\nAsset type: App journey illustration, Visa stage, portrait 9:16 composition, 1080 by 1920 pixels requested.\nPrimary request: A plain closed booklet with absolutely no emblem on a table beside a neat folder, morning light, one thin glowing gold line wrapped once around the booklet like a ribbon.\nStyle/medium: Editorial digital illustration, layered paper-cut depth, soft atmospheric gradients, gentle fine grain, calm and hopeful. Beautiful restrained shapes with tactile layered-paper edges; not photorealistic and not plastic 3D.\nComposition/framing: Portrait 9:16 canvas. Simple still life, booklet and folder clearly readable, breathable surrounding space, no border.\nColor palette: ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and tonal mixtures of these colors.\nConstraints: Exactly one continuous thin gold thread. Show the goal, never the applicant. No people, faces, hands, text, letters, numbers, logos, emblems, flags, religious symbols, watermark or purple. Blank booklet and blank folder, no passport or government insignia.",
+      "portrait_revision_prompt": "Use case: style-transfer\nInput image: edit target. Preserve its plain closed booklet, blank folder, morning light, table, one thin gold thread around the booklet. Keep this same portrait9:16 composition and subject arrangement.\nPrimary request: Transform the rendering into visibly TWO-DIMENSIONAL editorial cut-paper illustration. Broad simplified geometric planes, obvious overlapping hand-cut paper silhouettes, matte flat colors, soft layer shadows ONLY, restrained fine grain. Simplify the far view into three abstract paper hill layers and flat sunrise. The booklet must look like a few flat paper shapes, NOT a real leather photograph; the table is a single flat green plane. All surface detail simplified. Retain one thin continuous glowing gold line.\nPalette ONLY #083B33 deep leaf green, #0E5A4C tea green, #E8F1EC mist, #F4A62A sunlit gold, #FFD98A pale gold and soft tonal mixtures.\nNo photographic depth of field, no realistic material rendering, no miniature, no model, no 3D, no intricate texture, no realistic reflections. No people/hands/faces, no text/letters/numbers/emblems/logos/flags/religious symbols, no watermark, no purple.\nOutput: portrait9:16 illustration, requested1080 by1920.",
+      "landscape_prompt": "Use case: precise-object-edit\nInput image: edit target, Visa journey portrait. Generate landscape16:9 responsive crop/reframe, requested1920 by1080.\nPreserve the exact plain closed green booklet, blank folder, morning light, table and one thin continuous gold thread wrapped once around booklet. Keep both booklet and folder fully visible in a wide composition; extend existing table and simplified landscape backdrop as needed without new objects.\nPreserve visibly TWO-DIMENSIONAL editorial cut-paper style: broad simplified geometric planes, overlapping hand-cut silhouettes, matte paper, soft layer shadows, fine grain. No photographic material or 3D realism.\nPalette ONLY #083B33 #0E5A4C #E8F1EC #F4A62A #FFD98A and tonal mixtures. Blank booklet and folder without emblem.\nNo people, hands, faces, text, letters, numbers, logos, emblems, flags, religious symbols, watermark, purple, borders, new narrative details.",
+      "qa": "Blank closed booklet, blank folder, one gold thread wrapped once. Revised to flat paper artwork."
+    },
+    {
+      "name": "Getting ready",
+      "portrait": "07-getting-ready-portrait.png",
+      "landscape": "07-getting-ready-landscape.png",
+      "portrait_size": [
+        941,
+        1672
+      ],
+      "landscape_size": [
+        1672,
+        941
+      ],
+      "generation_prompt": "Use case: stylized-concept\nAsset type: App journey illustration, Getting ready, portrait9:16, requested1080 by1920 pixels.\nScene: An empty airport departure hall at sunrise, tall glass windows looking toward a waiting plane. One single suitcase stands in the hall. One thin glowing gold line runs along the floor toward the waiting plane.\nStyle: Visibly TWO-DIMENSIONAL editorial hand-cut paper illustration, broad simplified geometric planes, obvious overlapping hand-cut silhouettes, matte flat colors, soft layer shadows ONLY, restrained fine grain. Soft atmospheric gradients and calm hopeful sunrise light. Layered cut-paper depth rather than realistic depth.\nComposition: Portrait9:16, tall glass gives vertical rhythm, suitcase clear in lower half, plane clearly recognizable outside. No extra luggage or objects. Breathable negative space.\nPalette ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and tonal mixtures.\nConstraints: No people, passengers, faces or hands anywhere, including windows. No signs, text, letters, numbers, logos, emblems, flags, religious symbols or watermark. Plane entirely unbranded with no insignia. Exactly one continuous thin gold thread.\nAvoid photographic depth of field, realistic material rendering, miniature/model/3D, intricate texture, purple, plastic, border.",
+      "landscape_prompt": "Use case: precise-object-edit\nInput image: edit target, Getting ready app journey portrait. Create its landscape16:9 responsive crop/reframe, requested1920 by1080.\nInvariants: Same empty airport hall, tall glass, single suitcase, sunrise and unbranded waiting plane. Same one thin glowing gold thread running on floor toward the plane. Keep suitcase and plane both clearly visible, extend the existing hall horizontally only as needed. Preserve scene, objects, light and palette.\nStyle must remain visibly TWO-DIMENSIONAL editorial hand-cut-paper: broad simplified flat geometric planes, overlapping silhouettes, matte paper texture, restrained fine grain and soft layer shadows only.\nPalette ONLY #083B33 #0E5A4C #E8F1EC #F4A62A #FFD98A plus tonal mixtures.\nConstraints: No added luggage or props. No people, faces, hands, signs, letters, numerals, logos, emblems, flags, religious symbols, watermark, purple or borders. No photorealism, plastic3D or miniature model.",
+      "qa": "Single suitcase, empty hall and unbranded plane; thin floor gold thread. No people or signs."
+    },
+    {
+      "name": "Arrival",
+      "portrait": "08-arrival-portrait.png",
+      "landscape": "08-arrival-landscape.png",
+      "portrait_size": [
+        941,
+        1672
+      ],
+      "landscape_size": [
+        1672,
+        941
+      ],
+      "generation_prompt": "Use case: stylized-concept\nAsset type: App journey illustration, Arrival, portrait9:16, requested1080 by1920 pixels.\nScene: A German town street in early autumn, cobblestones, yellow leaves, an empty tram approaching. One thin glowing gold line runs along the tram wire.\nStyle: Visibly TWO-DIMENSIONAL editorial hand-cut paper illustration, broad simplified geometric planes, obvious overlapping hand-cut silhouettes, matte flat colors, soft layer shadows ONLY, restrained fine grain. Soft atmospheric gradients, calm and hopeful early autumn dusk light. Layered cut-paper depth rather than realistic depth.\nComposition: Portrait9:16, human-scale German town houses, cobbled street leading to one approaching tram. Empty windows. No extra vehicles. Breathable layered streetscape. Houses use simplified half-timber forms without signs. Tram wire carries the SINGLE glowing gold thread.\nPalette ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and tonal mixtures. Autumn leaves GOLD, no red/orange/brown.\nConstraints: NO people, drivers, passengers, faces or hands anywhere, including tram and house windows. No text, letters, numbers, route labels, signs, logos, emblems, flags, religious symbols or watermark. No crosses on roofs. Unbranded tram.\nAvoid photographic depth of field, realistic material rendering, miniature/model/3D, intricate texture, purple, plastic, border.",
+      "portrait_revision_prompt": "Use case: style-transfer\nInput image: edit target. Keep portrait9:16 framing and the same empty German autumn tram street.\nPrimary request: Simplify this into visibly TWO-DIMENSIONAL editorial cut-paper illustration: broad flat overlapping paper silhouettes, simplified geometric house fronts, leaves in broad paper clusters, simplified cobblestone shapes. Remove realism and intricate material detail. Keep matte fine-grain paper and soft layer shadows only.\nSpecific corrections: Replace the distant bulb-topped steeple with a plain secular rectangular town/university tower with a flat roof, no spire or cross. Make tram rails dark tea green rather than gold, so the ONLY thin glowing gold line is the one overhead tram wire. All tram and house windows completely empty.\nPreserve approaching unbranded green tram, gold early-autumn leaves, cobbled street, half-timbered houses, calm hopeful dusk. Palette ONLY #083B33 #0E5A4C #E8F1EC #F4A62A #FFD98A and tonal mixtures.\nNo people, drivers, passengers, hands, faces, text, letters, numerals, signs, logos, flags, religious symbols, watermark, purple, border, photographic material, miniature/model/3D or extra objects. Portrait9:16 requested1080 by1920.",
+      "landscape_prompt": "Use case: precise-object-edit\nInput image: edit target, Arrival journey portrait. Create landscape16:9 responsive crop/reframe, requested1920 by1080.\nInvariants: Keep same empty early-autumn German cobbled street, one approaching unbranded green tram, gold leaves, half-timbered houses and plain secular rectangular flat-roof tower. Preserve single thin glowing gold overhead tram wire. Rails remain dark green, never gold. Keep tram and autumn street clearly visible; expand existing town forms horizontally only as needed.\nStyle: Visibly TWO-DIMENSIONAL editorial cut-paper, broad simplified geometric paper silhouettes, matte flat colors, fine grain, soft layer shadows and calm hopeful dusk gradient. No realistic material rendering, photography, miniature/model/3D.\nPalette ONLY #083B33 #0E5A4C #E8F1EC #F4A62A #FFD98A plus tonal mixtures.\nConstraints: All windows empty. No people, drivers/passengers, faces/hands, text, letters, numbers, logos, flags, religious symbols, crosses or church spires, watermark, purple or borders. No additional vehicles/objects/story details.",
+      "qa": "Empty unbranded tram and windows, gold leaves, single gold overhead wire. Removed church steeple/cross and gold rails in revision."
+    },
+    {
+      "name": "Fully ready",
+      "portrait": "09-fully-ready-portrait.png",
+      "landscape": "09-fully-ready-landscape.png",
+      "portrait_size": [
+        941,
+        1672
+      ],
+      "landscape_size": [
+        1672,
+        941
+      ],
+      "generation_prompt": "Use case: stylized-concept\nAsset type: App journey illustration, Fully ready, portrait9:16, requested1080 by1920 pixels.\nScene: A small German apartment at evening. A warm lamp, a desk bearing one plain blank work badge and a set of keys. The German town is lit outside the window. One thin glowing gold line rests in a calm circle on the windowsill.\nStyle: Visibly TWO-DIMENSIONAL editorial hand-cut paper illustration. Broad simplified geometric planes, obvious overlapping paper silhouettes, matte flat colors, soft layer shadows ONLY, restrained fine grain. Soft atmospheric gradients, calm hopeful evening light. Layered paper depth rather than realistic rendering.\nComposition: Cozy small first-home interior, desk, lamp, blank rectangular badge and keys clearly visible near window; town outside in simplified secular German house silhouettes. Gold circle is unmistakably on the windowsill. Breathable negative space, no extra props. Badge without photo, words, letters, logos, stripes or emblem.\nPalette ONLY deep leaf green #083B33, tea green #0E5A4C, mist #E8F1EC, sunlit gold #F4A62A, pale gold #FFD98A and tonal mixtures. Evening sky green/mist, never blue/purple.\nConstraints: NO people, reflections of people, faces, hands, photographs, text, letters, numbers, logos, flags, religious symbols, cross-topped buildings or watermark. One thin continuous glowing gold line forming a calm circle, no other decorative threads.\nAvoid photographic depth of field, realistic material rendering, miniature/model/3D, intricate texture, plastic, border.",
+      "portrait_revision_prompts": [
+        "Use case: precise-object-edit\nInput image: edit target, Fully ready app journey portrait.\nChange only the following details:\n1. Replace the prominent pointed church steeple outside with a plainly secular square flat-roof town tower, no spire, cross or religious architecture.\n2. Make the single gold thread a thin calm circle lying flat on the windowsill instead of standing upright like a rigid ring.\n3. Simplify objects into clearly TWO-DIMENSIONAL overlapping cut-paper shapes, broad flat planes, matte fine-grain paper, soft layer shadows only. No realistic material rendering.\nKeep the same portrait9:16 framing, cozy German apartment at evening, warm lamp, desk with blank work badge and set of keys, window and lit town outside. Preserve palette ONLY #083B33 #0E5A4C #E8F1EC #F4A62A #FFD98A and tonal mixtures.\nNo people, reflections of people, faces/hands, text, letters, numbers, logos, emblems, flags, religious symbols, watermark, purple or borders. Do not add objects. Requested1080 by1920.",
+        "Use case: precise-object-edit\nInput image: edit target.\nChange ONLY the gold circle lying on the windowsill: replace the thick solid ring/bracelet with a delicate thin softly glowing GOLD LIGHT THREAD in the same calm oval circle shape on the sill, fine line about one quarter of the current ring thickness, pale luminous core and soft warm halo. It is a strand of light, not jewelry or a solid object.\nEverything else must remain exactly the same: apartment, secular flat-roof town tower, blank work badge, keys, lamp, window, palette, portrait9:16 framing, flat cut-paper editorial style. No people/text/letters/numbers/logos/religious symbols or additional objects."
+      ],
+      "landscape_prompt": "Use case: precise-object-edit\nInput image: edit target, Fully ready journey portrait. Make a landscape16:9 responsive crop/reframe, requested1920 by1080.\nInvariants: Same small German apartment at evening, warm lamp, desk with blank work badge and keys, town lit outside window, single softly glowing gold light thread forming a calm thin oval circle resting flat on windowsill. Same plain secular flat-roof tower in background, no church steeples. Keep lamp, badge, keys and glowing thread visible. Expand existing desk and window horizontally only as needed.\nPreserve visibly TWO-DIMENSIONAL editorial hand-cut paper style, broad matte geometric planes, overlapping paper silhouettes, fine grain, soft layer shadows only.\nPalette ONLY #083B33 #0E5A4C #E8F1EC #F4A62A #FFD98A and tonal mixtures.\nNo new objects/narrative. No people, face/hands, reflections of people, badge photo, text, letters, numbers, logos, emblems, flags, religious symbols, watermark, purple, border, photographic material, miniature/model/3D.",
+      "qa": "Blank badge, keys, warm lamp, secular tower. Thin glowing circular motif resting on windowsill; light circle retains a slightly solid ring outline."
+    }
+  ]
+}
+

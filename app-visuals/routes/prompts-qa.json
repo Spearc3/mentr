@@ -1,0 +1,29 @@
+{
+  "tool": "built-in image_gen",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "background": "mist #E8F1EC",
+  "assets": [
+    {
+      "id": "study",
+      "name": "study-v2.png",
+      "qa": "Removed entire finial above distant tower dome. Smooth rounded dome, no cross visible.",
+      "source": "/Users/arshad/.codex/generated_images/01a192dc-4e79-74b2-bc4b-78836e4c5fa4/exec-f4f0d1de-f9b8-43fa-af1a-0cbe8d690d5b.png",
+      "exactPrompts": [
+        "Edit only one tiny detail in this image: remove the cross-shaped finial on top of the distant tower visible through the tall windows, and replace that finial with a plain small rounded cap, with no crossbars or religious symbol. Preserve EVERYTHING else exactly: empty lecture hall, rising rows of seats, windows, distant building architecture, light, colors, paper texture, glowing gold line, framing, mist vignette background, and square dimensions. Do not add or remove any other objects. No people, text, letters, numbers, logos, flags, religious symbols or watermark.",
+        "Edit the distant tower visible through the rightmost tall arched window. Its domed roof currently has a small vertical finial sticking up above its apex. Remove the ENTIRE finial/rod/spike above the dome. The dome must end in a clean smooth rounded silhouette, with absolutely nothing sticking out above it. Replace removed finial pixels with the surrounding gold sky. Do not change anything else. Preserve the entire empty lecture hall, rows of seats, window glass and mullions, buildings, glowing line, colors, paper texture, shadows and mist-background square composition. No people, text, letters, numbers, logos, flags, religious symbols, watermark or additional objects."
+      ]
+    },
+    {
+      "id": "short-term-work",
+      "name": "short-term-work-v2.png",
+      "qa": "Hotel balcony is plain blank bands and regular windows; no lettering-like marks.",
+      "source": "/Users/arshad/.codex/generated_images/01a192dc-4e79-74b2-bc4b-78836e4c5fa4/exec-abcdbf0d-2557-46ce-92c5-78bdc31b05ba.png",
+      "exactPrompts": [
+        "Edit only the small alpine hotel on the hill in the upper right of this orchard illustration. Remove all lettering-like marks or glyphs on the facade and balcony railings and replace them with clean, simple, blank plain surfaces and regular unlabeled rectangular window shapes. No marks that resemble words, letters, or numbers anywhere on the hotel. Preserve the hotel location, overall architecture, size, roof and warm light. Preserve EVERYTHING else exactly: orchard tree rows, ladder, gold apples and full crates, mountains, sun, single glowing gold thread, palette, layered paper texture, lighting, framing, and mist background. Do not add or remove any other objects. No people, text, letters, numerals, logos, flags, religious symbols or watermark. Keep square dimensions."
+      ]
+    }
+  ]
+}
