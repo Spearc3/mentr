@@ -78,7 +78,6 @@ export function Home() {
         <div className="hello">
           <span className="light">{t(greeting())}</span>
           <h1>{me.profile.name || 'Mentr'}</h1>
-          <p className="muted">{t('home.sub')}</p>
         </div>
         <div className="head-actions">
           <button id="lang-pill" className="pill-btn" onClick={() => setLangOpen(true)} aria-label={t('lang')}><Icon name="globe" size={16} /> {LANG_NAME[lang ?? 'en']}</button>

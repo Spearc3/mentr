@@ -10,8 +10,8 @@
   --bg: #EDF0EA;
   --surface: #FFFFFF;
   --surface-2: #F3F6F1;
-  --line: #D8DED5;
-  --line-2: #E4E9E1;
+  --line: #C7CFC3;
+  --line-2: #D3DACF;
   --ink: #0F1B17;
   --ink-2: #2D3B36;
   --muted: #62706A;
@@ -51,8 +51,8 @@
     --bg: #0E0F10;
     --surface: #17191B;
     --surface-2: #1F2124;
-    --line: #2B2E32;
-    --line-2: #24272A;
+    --line: #34383D;
+    --line-2: #2C3034;
     --ink: #F1F0EC;
     --ink-2: #C9C8C4;
     --muted: #8F9094;
@@ -542,24 +542,6 @@ input { font: inherit; color: inherit; }
 .fdot { background: var(--ph); margin-right: 7px; }
 .fchip.on .fdot { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ph) 35%, transparent); }
 
-/* A faint wash of colour behind the app, like light through a window */
-body {
-  background:
-    radial-gradient(900px 560px at 105% -8%, color-mix(in srgb, #6A4BD6 14%, transparent), transparent 70%),
-    radial-gradient(820px 520px at -8% 4%, color-mix(in srgb, #0E8A72 14%, transparent), transparent 70%),
-    radial-gradient(900px 600px at 50% 112%, color-mix(in srgb, #D9AE4A 12%, transparent), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
-}
-@media (prefers-color-scheme: dark) {
-  body {
-    background:
-      radial-gradient(900px 520px at 105% -8%, color-mix(in srgb, #7458CF 14%, transparent), transparent 70%),
-      radial-gradient(760px 460px at -8% 4%, color-mix(in srgb, #16927A 9%, transparent), transparent 70%),
-      var(--bg);
-  }
-}
-
 /* ---------- Start page: always one screen, never scrolls ----------
    The picture takes whatever height the text leaves free. */
 .welcome { height: 100%; min-height: 0; overflow: hidden; }
@@ -910,3 +892,11 @@ body {
   .wiz-progress i.on { background: var(--accent); }
   .tl-item.st-done .tl-rail::before { background: var(--line); }
 }
+
+/* Row dividers: one clear hairline, the same strength everywhere */
+.prow, .tl-card, .fact, .lesson-row, .side-link { border-bottom-color: var(--line); }
+.course-top, .panel.soft, .panel.side-links { border-color: var(--line); }
+
+/* ---------- Page background ----------
+   One plain colour: no gradient, no wash. */
+body { background: var(--bg); }
