@@ -48,7 +48,8 @@ export function Course() {
   // The language step in the plan sets the goal and the date.
   const plan = useMemo(() => buildPlan(me), [me])
   const step = plan.items.find(x => x.id === 'german' || (x.id === 'lang' && me.profile.path === 'job'))
-  const goal = me.profile.path === 'ausbildung' || me.profile.path === 'job' ? 'B1' : null
+  const spouse = me.profile.path === 'family' && step?.id === 'german'
+  const goal = me.profile.path === 'ausbildung' || me.profile.path === 'job' ? 'B1' : spouse ? 'A1' : null
   const level = me.profile.german && me.profile.german !== 'none' ? me.profile.german : null
 
   if (active) return <Player lesson={active} onClose={() => setActive(null)} />
@@ -64,7 +65,7 @@ export function Course() {
         <div className="course-goal">
           <Tile icon="course" size={44} />
           <div>
-            <b>{goal && step ? t('course.goal', { lvl: goal, x: day(step.due) }) : t(`course.aim.${me.profile.path === 'seasonal' ? 'seasonal' : 'study'}`)}</b>
+            <b>{goal && step ? t('course.goal', { lvl: goal, x: day(step.due) }) : t(`course.aim.${me.profile.path === 'seasonal' ? 'seasonal' : me.profile.path === 'visit' ? 'visit' : 'study'}`)}</b>
             <small>{level ? t('course.level', { lvl: level }) : t('course.nolevel')}</small>
           </div>
         </div>

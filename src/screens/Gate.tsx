@@ -5,7 +5,7 @@ import { Btn, Rise, list } from '../ui/kit'
 import { Scene } from '../ui/art'
 import { Icon } from '../ui/icons'
 import { EASE, haptic } from '../ui/motion'
-import { STAGES, arrival, currentStage, type StageId } from '../domain/journey'
+import { STAGES as ALL_STAGES, arrival, currentStage, stagesFor, type StageId } from '../domain/journey'
 
 /** Where "Continue" leads once a new stage has been shown. */
 const ONWARD: Partial<Record<StageId, string>> = {
@@ -21,11 +21,13 @@ export function Gate() {
   const t = useT()
   const { me, seen, markSeen, go, screen, browse, setBrowse, focusPlan } = useApp()
   const stage = currentStage(me)
+  const STAGES = stagesFor(me)
   const due = arrival(seen, stage)
   const shown = browse ?? due
   const now = STAGES.indexOf(stage)
   const at = shown ? STAGES.indexOf(shown) : 0
-  const was = STAGES.indexOf(seen)
+  // The last stage shown, counted along this route's own stages.
+  const was = Math.max(0, STAGES.filter(x => ALL_STAGES.indexOf(x) <= ALL_STAGES.indexOf(seen)).length - 1)
   const dialog = useRef<HTMLDivElement>(null)
   const [dir, setDir] = useState(1)
 

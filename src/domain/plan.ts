@@ -1,4 +1,5 @@
 import { professionOf } from './professions'
+import { PACK, WEATHER, climateOf } from './climate'
 import type { CEFR, Candidate, Lang, Path, Profile } from './types'
 import { CEFR_ORDER } from './types'
 
@@ -15,7 +16,7 @@ export const PLAN_CHECKED = '2026-12-21'
 
 type L = Record<Lang, string>
 export type PlanStage = 'profile' | 'apply' | 'visa' | 'prepare' | 'arrive'
-export type Owner = 'you' | 'employer' | 'university' | 'embassy'
+export type Owner = 'you' | 'employer' | 'university' | 'embassy' | 'family'
 
 export interface Source { name: string; url: string }
 
@@ -48,6 +49,12 @@ const SRC = {
   meldung: { name: '§ 17 Federal Registration Act', url: 'https://www.gesetze-im-internet.de/bmg/__17.html' },
   arrive: { name: 'Make it in Germany: getting started', url: 'https://www.make-it-in-germany.com/en/arriving-living/getting-started' },
   seasonal: { name: '§ 15d BeschV', url: 'https://www.gesetze-im-internet.de/beschv_2013/__15d.html' },
+  spouse: { name: 'German Embassy in Sri Lanka: family reunion to a spouse', url: 'https://colombo.diplo.de/lk-en/service/2703026-2703026' },
+  child: { name: 'German Embassy in Sri Lanka: family reunion of a child', url: 'https://colombo.diplo.de/lk-en/service/2703028-2703028' },
+  parent: { name: 'German Embassy in Sri Lanka: family reunion of a parent', url: 'https://colombo.diplo.de/lk-en/service/2703030-2703030' },
+  schengen: { name: 'German Embassy in Sri Lanka: Schengen visa', url: 'https://colombo.diplo.de/lk-en/service/schengen-visa-1437956' },
+  tourist: { name: 'German Embassy in Sri Lanka: visitor and tourist checklist', url: 'https://colombo.diplo.de/lk-en/service/2703038-2703038' },
+  climate: { name: 'Deutscher Wetterdienst, 1991–2020', url: 'https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/' },
 } satisfies Record<string, Source>
 
 const s = (id: string, stage: PlanStage, owner: Owner, due: number, span: number, title: L, body: L, src?: Source): StepDef =>
@@ -398,12 +405,151 @@ const seasonalSteps = (): StepDef[] => [
   startWork('start', { en: 'Start work', si: 'වැඩ ආරම්භ කරන්න', ta: 'வேலையைத் தொடங்குங்கள்' }),
 ]
 
+/* ---------- Family reunion ----------
+   German Embassy in Sri Lanka checklists (spouse, child, parent): A1 from the
+   Goethe-Institut for spouses unless joining an EU citizen, civil documents certified
+   by the Ministry of Foreign Relations with translations, fee €75 (none when joining
+   a German spouse), and about six months because Sri Lankan documents are verified. */
+const familySteps = (p: Profile): StepDef[] => {
+  const spouse = p.joinWho !== 'child' && p.joinWho !== 'parent'
+  const needsA1 = spouse && p.sponsor !== 'eu'
+  const src = p.joinWho === 'child' ? SRC.child : p.joinWho === 'parent' ? SRC.parent : SRC.spouse
+  return [
+    ...(needsA1 ? [s('german', 'profile', 'you', 40, langWeeks(p.german, 'A1'),
+      { en: 'Pass German A1 at the Goethe-Institut', si: 'ගොතේ ආයතනයේ ජර්මන් A1 සමත් වන්න', ta: 'கோதே நிறுவனத்தில் ஜெர்மன் A1 தேர்ச்சி பெறுங்கள்' },
+      {
+        en: 'Spouses need an A1 certificate from the Goethe-Institut with the application. It is not needed when joining an EU citizen who is not German.',
+        si: 'කලත්‍රයින්ට අයදුම්පත සමඟ ගොතේ ආයතනයේ A1 සහතිකයක් අවශ්‍යයි. ජර්මන් නොවන EU පුරවැසියෙකු සමඟ එක්වන විට එය අවශ්‍ය නොවේ.',
+        ta: 'துணைவர்களுக்கு விண்ணப்பத்துடன் கோதே நிறுவனத்தின் A1 சான்றிதழ் தேவை. ஜெர்மானியர் அல்லாத EU குடிமகனுடன் சேரும்போது இது தேவையில்லை.',
+      }, src)] : []),
+    s('civil', 'profile', 'you', 36, 6,
+      { en: 'Prepare your civil documents', si: 'ඔබේ සිවිල් ලේඛන සූදානම් කරන්න', ta: 'உங்கள் சிவில் ஆவணங்களைத் தயார் செய்யுங்கள்' },
+      {
+        en: 'Original Sinhala or Tamil marriage and birth certificates, a scanned copy certified by the Ministry of Foreign Relations, and translations. Bring originals with two sorted copies.',
+        si: 'මුල් සිංහල හෝ දෙමළ විවාහ සහ උප්පැන්න සහතික, විදේශ සබඳතා අමාත්‍යාංශය සහතික කළ ස්කෑන් පිටපතක් සහ පරිවර්තන. මුල් පිටපත් පිළිවෙළට සැකසූ පිටපත් දෙකක් සමඟ රැගෙන එන්න.',
+        ta: 'மூல சிங்கள அல்லது தமிழ் திருமண மற்றும் பிறப்புச் சான்றிதழ்கள், வெளிநாட்டு உறவுகள் அமைச்சு சான்றளித்த ஸ்கேன் நகல், மொழிபெயர்ப்புகள். மூலங்களை வரிசைப்படுத்திய இரண்டு நகல்களுடன் கொண்டு வாருங்கள்.',
+      }, src),
+    s('sponsor', 'profile', 'family', 34, 3,
+      { en: 'Your family in Germany sends their papers', si: 'ජර්මනියේ ඔබේ පවුලේ අය ඔවුන්ගේ ලේඛන එවයි', ta: 'ஜெர்மனியிலுள்ள உங்கள் குடும்பம் அவர்களின் ஆவணங்களை அனுப்பும்' },
+      {
+        en: 'An invitation letter, copies of their passport and residence permit, and their registration certificate (Meldebescheinigung), not older than six months.',
+        si: 'ආරාධනා ලිපියක්, ඔවුන්ගේ විදේශ ගමන් බලපත්‍රයේ සහ පදිංචි බලපත්‍රයේ පිටපත්, සහ මාස හයකට වඩා පැරණි නොවන ලියාපදිංචි සහතිකය (Meldebescheinigung).',
+        ta: 'அழைப்புக் கடிதம், அவர்களின் கடவுச்சீட்டு மற்றும் வதிவிட அனுமதியின் நகல்கள், ஆறு மாதங்களுக்கு மேற்படாத பதிவுச் சான்றிதழ் (Meldebescheinigung).',
+      }, src),
+    s('booking', 'visa', 'you', 30, 1,
+      { en: 'Book and attend your visa appointment', si: 'වීසා හමුව වෙන්කර සහභාගී වන්න', ta: 'விசா சந்திப்பை முன்பதிவு செய்து கலந்துகொள்ளுங்கள்' },
+      spouse ? {
+        en: 'At the embassy in Colombo, with every original and two sorted copies. The fee is €75, and nothing when joining a German spouse. It is not refunded after a refusal.',
+        si: 'කොළඹ තානාපති කාර්යාලයේදී, සියලු මුල් පිටපත් සහ පිළිවෙළට සැකසූ පිටපත් දෙකක් සමඟ. ගාස්තුව යුරෝ 75කි; ජර්මන් කලත්‍රයෙකු සමඟ එක්වන විට ගාස්තුවක් නැත. ප්‍රතික්ෂේප වුවහොත් ආපසු නොදේ.',
+        ta: 'கொழும்பு தூதரகத்தில், அனைத்து மூலங்களும் வரிசைப்படுத்திய இரண்டு நகல்களுடன். கட்டணம் €75; ஜெர்மன் துணைவருடன் சேரும்போது கட்டணம் இல்லை. மறுப்பு ஏற்பட்டால் திருப்பித் தரப்படாது.',
+      } : {
+        en: 'At the embassy in Colombo, with every original and two sorted copies. The fee is on the embassy checklist and is not refunded after a refusal.',
+        si: 'කොළඹ තානාපති කාර්යාලයේදී, සියලු මුල් පිටපත් සහ පිළිවෙළට සැකසූ පිටපත් දෙකක් සමඟ. ගාස්තුව තානාපති පිරික්සුම් ලැයිස්තුවේ ඇති අතර ප්‍රතික්ෂේප වුවහොත් ආපසු නොදේ.',
+        ta: 'கொழும்பு தூதரகத்தில், அனைத்து மூலங்களும் வரிசைப்படுத்திய இரண்டு நகல்களுடன். கட்டணம் தூதரகச் சரிபார்ப்புப் பட்டியலில் உள்ளது; மறுப்பு ஏற்பட்டால் திருப்பித் தரப்படாது.',
+      }, src),
+    s('decision', 'visa', 'embassy', 1, 26,
+      { en: 'Document check and visa decision', si: 'ලේඛන පරීක්ෂාව සහ වීසා තීරණය', ta: 'ஆவணச் சரிபார்ப்பும் விசா முடிவும்' },
+      {
+        en: 'Family reunion usually takes about six months, sometimes longer, because Sri Lankan documents are formally verified. The embassy answers no status questions meanwhile.',
+        si: 'ශ්‍රී ලාංකික ලේඛන විධිමත්ව සත්‍යාපනය කරන බැවින් පවුල් නැවත එක්වීම සාමාන්‍යයෙන් මාස හයක් පමණ, සමහරවිට ඊට වැඩි කාලයක් ගතවේ. ඒ අතරතුර තත්ත්ව විමසීම්වලට පිළිතුරු නොදෙයි.',
+        ta: 'இலங்கை ஆவணங்கள் முறையாகச் சரிபார்க்கப்படுவதால் குடும்ப மீள்இணைவு பொதுவாக சுமார் ஆறு மாதங்கள், சில நேரம் அதிகம் ஆகும். இடையில் நிலை விசாரணைகளுக்குப் பதில் இல்லை.',
+      }, src),
+    insure(2), flight, originals,
+    register, permit,
+  ]
+}
+
+/* ---------- Visit Germany (Schengen, up to 90 days) ----------
+   German Embassy in Sri Lanka: apply at VFS in Colombo up to 6 months ahead, decision
+   in 15 calendar days (up to 45), fee €90 (€45 aged 6 to 11, free under 6), travel
+   insurance of at least €30,000, and no paid tickets before the decision. */
+const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const visitSteps = (p: Profile): StepDef[] => {
+  const docs: L = p.work === 'self'
+    ? { en: 'Business registration and your company bank statements for the last three months, plus your own bank statements.', si: 'ව්‍යාපාර ලියාපදිංචිය සහ පසුගිය මාස තුනේ සමාගම් බැංකු ප්‍රකාශ, ඔබේම බැංකු ප්‍රකාශ ද සමඟ.', ta: 'வணிகப் பதிவும் கடந்த மூன்று மாத நிறுவன வங்கி அறிக்கைகளும், உங்கள் சொந்த வங்கி அறிக்கைகளும்.' }
+    : p.work === 'student'
+      ? { en: 'A letter from your school or university confirming your leave, plus bank statements showing how the trip is paid.', si: 'ඔබේ නිවාඩුව තහවුරු කරන පාසලේ හෝ විශ්වවිද්‍යාලයේ ලිපියක් සහ ගමන ගෙවන ආකාරය පෙන්වන බැංකු ප්‍රකාශ.', ta: 'உங்கள் விடுப்பை உறுதிப்படுத்தும் பள்ளி அல்லது பல்கலைக்கழகக் கடிதமும், பயணச் செலவைக் காட்டும் வங்கி அறிக்கைகளும்.' }
+      : p.work === 'employed'
+        ? { en: 'A letter from your employer confirming your start date and approved leave, salary slips for the last three months, EPF proof and your bank statements.', si: 'ඔබේ ආරම්භක දිනය සහ අනුමත නිවාඩුව තහවුරු කරන සේවායෝජක ලිපියක්, පසුගිය මාස තුනේ වැටුප් පත්‍රිකා, EPF සාක්ෂි සහ ඔබේ බැංකු ප්‍රකාශ.', ta: 'உங்கள் தொடக்கத் தேதியும் அனுமதிக்கப்பட்ட விடுப்பும் உறுதிப்படுத்தும் முதலாளி கடிதம், கடந்த மூன்று மாதச் சம்பளச் சீட்டுகள், EPF சான்று, வங்கி அறிக்கைகள்.' }
+        : { en: 'Bank statements showing how the trip is paid, and anything that shows your ties to Sri Lanka.', si: 'ගමන ගෙවන ආකාරය පෙන්වන බැංකු ප්‍රකාශ සහ ශ්‍රී ලංකාව සමඟ ඔබේ බැඳීම් පෙන්වන ඕනෑම දෙයක්.', ta: 'பயணச் செலவைக் காட்டும் வங்கி அறிக்கைகளும், இலங்கையுடனான உங்கள் தொடர்பைக் காட்டும் எதுவும்.' }
+  const c = climateOf(p.availableFrom)
+  const m = p.availableFrom ? Number(p.availableFrom.slice(5, 7)) - 1 : -1
+  const stayWeeks = Math.max(1, Math.ceil((p.tripDays ?? 14) / 7))
+  return [
+    s('docs', 'profile', 'you', 6, 2,
+      { en: 'Gather your visa documents', si: 'ඔබේ වීසා ලේඛන එකතු කරන්න', ta: 'உங்கள் விசா ஆவணங்களைச் சேகரியுங்கள்' }, docs, SRC.tourist),
+    ...(p.payer === 'host' ? [s('host', 'profile', 'family', 6, 3,
+      { en: 'Your host gets a formal obligation letter', si: 'ඔබේ ධාරකයා විධිමත් බැඳීම් ලිපියක් ලබාගනී', ta: 'உங்களை அழைப்பவர் முறையான பொறுப்புக் கடிதம் பெறுவார்' },
+      {
+        en: 'If your host in Germany pays for the stay, they get a Verpflichtungserklärung from their local foreigners authority and send you the original with a copy of their passport or residence permit.',
+        si: 'ජර්මනියේ ඔබේ ධාරකයා නවාතැන් වියදම් ගෙවන්නේ නම්, ඔවුන් ප්‍රාදේශීය විදේශිකයන් පිළිබඳ අධිකාරියෙන් Verpflichtungserklärung ලබාගෙන, එහි මුල් පිටපත ඔවුන්ගේ විදේශ ගමන් බලපත්‍රයේ හෝ පදිංචි බලපත්‍රයේ පිටපතක් සමඟ ඔබට එවයි.',
+        ta: 'ஜெர்மனியில் உங்களை அழைப்பவர் தங்கும் செலவை ஏற்றால், அவர் உள்ளூர் வெளிநாட்டவர் அலுவலகத்தில் Verpflichtungserklärung பெற்று, அதன் மூலத்தை அவரது கடவுச்சீட்டு அல்லது வதிவிட அனுமதி நகலுடன் அனுப்புவார்.',
+      }, SRC.tourist)] : []),
+    s('insure', 'visa', 'you', 5, 1,
+      { en: 'Buy travel health insurance', si: 'සංචාරක සෞඛ්‍ය රක්ෂණය මිලදී ගන්න', ta: 'பயணச் சுகாதாரக் காப்பீடு வாங்குங்கள்' },
+      {
+        en: 'Valid in all Schengen states for the whole stay, with at least €30,000 cover including medical repatriation. Credit card insurance is not accepted.',
+        si: 'සම්පූර්ණ රැඳී සිටීම සඳහා සියලු ෂෙන්ගන් රටවල වලංගු, වෛද්‍ය ආපසු යැවීම ඇතුළුව අවම වශයෙන් යුරෝ 30,000 ආවරණයක්. ක්‍රෙඩිට් කාඩ් රක්ෂණය පිළිගනු නොලැබේ.',
+        ta: 'முழுத் தங்குதலுக்கும் அனைத்து ஷெங்கன் நாடுகளிலும் செல்லுபடியாகும், மருத்துவத் திருப்பி அனுப்புதல் உட்பட குறைந்தது €30,000 காப்பு. கடன் அட்டைக் காப்பீடு ஏற்கப்படாது.',
+      }, SRC.tourist),
+    s('itinerary', 'visa', 'you', 5, 1,
+      { en: 'Reserve flights and a place to stay', si: 'ගුවන් ගමන් සහ නවාතැන් වෙන් කරන්න', ta: 'விமானங்களையும் தங்குமிடத்தையும் முன்பதிவு செய்யுங்கள்' },
+      {
+        en: 'The embassy needs your flight dates and, without a host, a hotel booking. Do not buy tickets yet: a refusal is not refunded. Choose bookings you can cancel.',
+        si: 'තානාපති කාර්යාලයට ඔබේ ගුවන් ගමන් දින සහ, ධාරකයෙකු නැතිනම්, හෝටල් වෙන්කිරීමක් අවශ්‍යයි. තවම ටිකට් මිලදී නොගන්න: ප්‍රතික්ෂේප වුවහොත් ආපසු නොලැබේ. අවලංගු කළ හැකි වෙන්කිරීම් තෝරන්න.',
+        ta: 'தூதரகத்துக்கு உங்கள் விமானத் தேதிகளும், அழைப்பவர் இல்லையெனில் ஹோட்டல் முன்பதிவும் தேவை. இப்போதே டிக்கெட் வாங்காதீர்கள்: மறுப்பு ஏற்பட்டால் பணம் திரும்பாது. ரத்து செய்யக்கூடிய முன்பதிவுகளைத் தேர்ந்தெடுங்கள்.',
+      }, SRC.tourist),
+    s('booking', 'visa', 'you', 4, 1,
+      { en: 'Apply at the VFS centre in Colombo', si: 'කොළඹ VFS මධ්‍යස්ථානයේ අයදුම් කරන්න', ta: 'கொழும்பு VFS மையத்தில் விண்ணப்பியுங்கள்' },
+      {
+        en: 'Book on the VFS website, up to six months before the trip. Fingerprints and a photo are taken in person. The visa fee is €90, €45 for children aged 6 to 11, and free under 6. You never need an agent.',
+        si: 'ගමනට මාස හයකට පෙර දක්වා VFS වෙබ් අඩවියෙන් වෙන් කරන්න. ඇඟිලි සලකුණු සහ ඡායාරූපය පුද්ගලිකව ලබාගනී. වීසා ගාස්තුව යුරෝ 90, වයස 6 සිට 11 දක්වා දරුවන්ට යුරෝ 45, අවුරුදු 6ට අඩු අයට නොමිලේ. නියෝජිතයෙකු කිසිසේත් අවශ්‍ය නැත.',
+        ta: 'பயணத்துக்கு ஆறு மாதங்கள் முன்பு வரை VFS இணையதளத்தில் முன்பதிவு செய்யுங்கள். கைரேகையும் புகைப்படமும் நேரில் எடுக்கப்படும். விசா கட்டணம் €90; 6 முதல் 11 வயது குழந்தைகளுக்கு €45; 6 வயதுக்குக் கீழ் இலவசம். முகவர் தேவையே இல்லை.',
+      }, SRC.schengen),
+    s('decision', 'visa', 'embassy', 1, 3,
+      { en: 'Visa decision', si: 'වීසා තීරණය', ta: 'விசா முடிவு' },
+      {
+        en: 'Usually 15 calendar days, up to 45 when a case needs a closer look. Please do not ask about the status meanwhile.',
+        si: 'සාමාන්‍යයෙන් දින දර්ශන දින 15ක්, වැඩි පරීක්ෂාවක් අවශ්‍ය නම් දින 45ක් දක්වා. ඒ අතරතුර තත්ත්වය ගැන නොවිමසන්න.',
+        ta: 'பொதுவாக 15 நாட்காட்டி நாட்கள், கூடுதல் பரிசீலனை தேவைப்பட்டால் 45 நாட்கள் வரை. இடையில் நிலை பற்றிக் கேட்க வேண்டாம்.',
+      }, SRC.schengen),
+    s('flight', 'prepare', 'you', 1, 1,
+      { en: 'Buy your flights', si: 'ඔබේ ගුවන් ටිකට් මිලදී ගන්න', ta: 'உங்கள் விமான டிக்கெட்டுகளை வாங்குங்கள்' },
+      {
+        en: 'Once the visa is in your passport. Check the dates match the visa.',
+        si: 'වීසාව ඔබේ විදේශ ගමන් බලපත්‍රයේ ඇතුළත් වූ පසු. දින වීසාවට ගැළපේදැයි පරීක්ෂා කරන්න.',
+        ta: 'விசா உங்கள் கடவுச்சீட்டில் வந்த பிறகு. தேதிகள் விசாவுடன் பொருந்துகிறதா எனச் சரிபாருங்கள்.',
+      }, SRC.tourist),
+    s('pack', 'prepare', 'you', 1, 1,
+      m >= 0
+        ? { en: `Pack for ${MONTH_EN[m]}`, si: `${m + 1} වන මාසය සඳහා ඇසුරුම් කරන්න`, ta: `${m + 1}-ஆம் மாதத்துக்குப் பொதிகளைத் தயாரியுங்கள்` }
+        : { en: 'Pack for the weather', si: 'කාලගුණයට ඇසුරුම් කරන්න', ta: 'வானிலைக்கேற்பப் பொதிகளைத் தயாரியுங்கள்' },
+      c
+        ? {
+          en: `${WEATHER[c.kind].en}: about ${c.temp} °C and ${c.sun} hours of sun a day. ${PACK[c.kind].en}`,
+          si: `${WEATHER[c.kind].si}: ${c.temp} °C පමණ, දිනකට හිරු එළිය පැය ${c.sun}. ${PACK[c.kind].si}`,
+          ta: `${WEATHER[c.kind].ta}: சுமார் ${c.temp} °C, நாளொன்றுக்கு ${c.sun} மணி நேர வெயில். ${PACK[c.kind].ta}`,
+        }
+        : { en: 'Check the month you travel in Mentr for typical weather.', si: 'සාමාන්‍ය කාලගුණය සඳහා Mentr හි ඔබ ගමන් කරන මාසය බලන්න.', ta: 'வழக்கமான வானிலைக்கு Mentr-இல் உங்கள் பயண மாதத்தைப் பாருங்கள்.' },
+      SRC.climate),
+    s('return', 'arrive', 'you', -stayWeeks, 1,
+      { en: 'Leave before your visa ends', si: 'වීසාව අවසන් වීමට පෙර පිටත් වන්න', ta: 'விசா முடிவதற்கு முன் புறப்படுங்கள்' },
+      {
+        en: 'A Schengen visa allows up to 90 days in any 180. Keep to the dates on your visa: overstaying makes the next visa much harder.',
+        si: 'ෂෙන්ගන් වීසාවක් ඕනෑම දින 180ක් තුළ දින 90ක් දක්වා ඉඩ දෙයි. ඔබේ වීසාවේ දින පිළිපදින්න: වැඩිපුර රැඳීම ඊළඟ වීසාව බෙහෙවින් දුෂ්කර කරයි.',
+        ta: 'ஷெங்கன் விசா எந்த 180 நாட்களிலும் 90 நாட்கள் வரை அனுமதிக்கும். விசாவிலுள்ள தேதிகளைக் கடைப்பிடியுங்கள்: அதிகம் தங்குவது அடுத்த விசாவை மிகக் கடினமாக்கும்.',
+      }, SRC.schengen),
+  ]
+}
+
 export function planSteps(p: Profile): StepDef[] {
   switch (p.path) {
     case 'study': return studySteps(p)
     case 'ausbildung': return ausbildungSteps(p)
     case 'job': return jobSteps(p)
     case 'seasonal': return seasonalSteps()
+    case 'family': return familySteps(p)
+    case 'visit': return visitSteps(p)
     default: return []
   }
 }
@@ -482,6 +628,8 @@ export const INTAKE: Record<Path, number[]> = {
   ausbildung: [8, 9],
   job: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   seasonal: [3, 4, 5, 6, 7, 8, 9, 10],
+  family: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  visit: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
 }
 
 /** The name of an intake, as a string key, or null for routes that start any month. */
@@ -490,6 +638,7 @@ export function intakeKey(path: Path | null, month: string): string | null {
   if (path === 'study') return m === 4 ? 'intake.summer' : 'intake.winter'
   if (path === 'ausbildung') return 'intake.training'
   if (path === 'seasonal') return 'intake.season'
+  if (path === 'visit') return 'intake.trip'
   return null
 }
 

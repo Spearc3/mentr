@@ -1,5 +1,5 @@
 export type Lang = 'en' | 'si' | 'ta'
-export type Path = 'study' | 'ausbildung' | 'job' | 'seasonal'
+export type Path = 'study' | 'ausbildung' | 'job' | 'seasonal' | 'family' | 'visit'
 export type Field = 'health' | 'engineering' | 'it' | 'science' | 'trades' | 'transport' | 'hospitality' | 'education' | 'business' | 'agri' | 'other'
 export type EduLevel = 'ol' | 'al' | 'diploma' | 'bachelor' | 'master'
 export type CEFR = 'none' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
@@ -35,6 +35,14 @@ export interface Profile {
   qual?: string | null
   certs?: string[]
   skills?: string[]
+  /** Family reunion: who the applicant joins, and that person's status in Germany. */
+  joinWho?: 'spouse' | 'child' | 'parent' | null
+  sponsor?: 'german' | 'resident' | 'eu' | 'protected' | null
+  /** Visit: why, how long, who pays, and the applicant's work at home. */
+  purpose?: 'tourism' | 'family' | 'business' | null
+  tripDays?: number | null
+  payer?: 'self' | 'host' | null
+  work?: 'employed' | 'self' | 'student' | 'other' | null
   availableFrom: string | null // YYYY-MM
   funds: Funds | null
 }

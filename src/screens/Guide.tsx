@@ -8,14 +8,14 @@ import { CHECKED, FACTS } from '../domain/facts'
 
 const FACT_ICON: Record<string, string> = {
   blocked: 'euro', ausbildung: 'wrench', shortterm: 'sun', fees: 'info', anabin: 'cap',
-  embassy: 'stamp', goethe: 'language', bluecard: 'briefcase', slbfe: 'plane',
+  embassy: 'stamp', goethe: 'language', bluecard: 'briefcase', slbfe: 'plane', family: 'family', schengen: 'globe',
 }
 
 /** Which routes each entry matters to; entries for the user's route come first. */
 const FACT_PATHS: Record<string, string[]> = {
   blocked: ['study'], anabin: ['study'], ausbildung: ['ausbildung'], shortterm: ['seasonal'], bluecard: ['job'],
-  fees: ['ausbildung', 'job'], slbfe: ['ausbildung', 'job', 'seasonal'], embassy: ['study', 'ausbildung', 'job', 'seasonal'],
-  goethe: ['study', 'ausbildung', 'job'],
+  fees: ['ausbildung', 'job'], slbfe: ['ausbildung', 'job', 'seasonal'], embassy: ['study', 'ausbildung', 'job', 'seasonal', 'family'],
+  goethe: ['study', 'ausbildung', 'job', 'family'], family: ['family'], schengen: ['visit'],
 }
 
 function FactBody({ f }: { f: (typeof FACTS)[number] }) {

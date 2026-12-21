@@ -18,6 +18,7 @@ const STEP_ICON: Record<string, string> = {
   jobs: 'briefcase', lang: 'cert', originals: 'layers', papers: 'file', permit: 'card', places: 'search',
   portal: 'upload', recognition: 'scale', register: 'pin', shortlist: 'list', slbfe: 'flag', start: 'sun',
   uniassist: 'send',
+  civil: 'cert', sponsor: 'family', docs: 'file', host: 'family', itinerary: 'globe', pack: 'bag', return: 'home',
 }
 export const stepIcon = (it: { id: string; stage: Scheduled['stage'] }) => STEP_ICON[it.id] ?? STAGE_ICON[it.stage]
 

@@ -9,8 +9,9 @@ import { Breakdown, LANG_NAME, useDates } from './shared'
 import { PlanRow, StepSheet } from './planui'
 import { match } from '../domain/match'
 import { PATHWAYS, type Pathway } from '../domain/pathways'
-import { STAGES, currentStage } from '../domain/journey'
-import { buildPlan, withStart, type Scheduled } from '../domain/plan'
+import { currentStage, hasOptions, stagesFor } from '../domain/journey'
+import { WEATHER, WEATHER_ICON, climateOf } from '../domain/climate'
+import { buildPlan, withStart, ymd, type Scheduled } from '../domain/plan'
 import { LESSONS, nextLesson } from '../domain/course'
 
 const greeting = () => {
@@ -29,8 +30,11 @@ export function Home() {
   const [langOpen, setLangOpen] = useState(false)
   const [cmp, setCmp] = useState(false)
   const stage = currentStage(me)
+  const STAGES = stagesFor(me)
+  const options = hasOptions(me.profile.path)
 
   const plan = useMemo(() => buildPlan(me), [me])
+  const trip = me.profile.path === 'visit' ? climateOf(ymd(plan.target).slice(0, 7)) : null
   const shown = step ? plan.items.find(x => x.id === step.id) ?? null : null
   const scored = useMemo(() => PATHWAYS.map(p => ({ p, r: match(p.reqs, withStart(me), me.docs) })), [me.profile, me.docs])
   const mine = scored.filter(x => x.p.path === me.profile.path).sort((a, b) => b.r.factor - a.r.factor)[0] ?? scored[0]
@@ -100,10 +104,10 @@ export function Home() {
                 <span className="hero-sub">{plan.done === 0 ? t('home.ready') : plan.done === 1 ? t('home.firstdone') : t('home.stepsdone', { n: plan.done })}</span>
                 <small className="hero-stats">{t('home.stages', { n: STAGES.indexOf(stage) + 1, m: STAGES.length, x: t(`stage.${stage}`) })} <Icon name="chevron-right" size={14} /></small>
               </span>
-              <span className="hero-ring">
+              {options && <span className="hero-ring">
                 <Ring value={mine.r.factor} label={t('home.factor')} size={72} />
                 <small>{t('home.factor')}</small>
-              </span>
+              </span>}
               <span className="hero-bar"><motion.i initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></span>
             </button>
           </Rise>
@@ -133,6 +137,14 @@ export function Home() {
 
         <aside className="home-side">
           <Rise as="section" className="panel side-links">
+            {trip && (
+              <button id="side-weather" className="side-link" onClick={() => go('journey')}>
+                <Tile icon={WEATHER_ICON[trip.kind]} size={40} />
+                <span><b>{t('visit.weather', { x: monthOf(plan.target) })}</b><small>{l(WEATHER[trip.kind])} · {t('visit.temp', { c: Math.round(trip.temp) })}</small></span>
+                <Icon name="chevron-right" size={16} />
+              </button>
+            )}
+            {options && <>
             <button id="see-gaps" className="side-link" onClick={() => setOpen(mine.p)}>
               <Tile icon="target" size={40} />
               <span><b>{t('home.see')}</b><small>{t('home.factor.pct', { p: mine.r.factor })}</small></span>
@@ -143,6 +155,7 @@ export function Home() {
               <span><b>{t('home.routes')}</b><small>{t('home.routes.d', { n: PATHWAYS.length - 1 })}</small></span>
               <Icon name="chevron-right" size={16} />
             </button>
+            </>}
             <button id="side-course" className="side-link" onClick={() => go('course')}>
               <Tile icon="course" size={40} />
               <span><b>{t('course.h')}</b><small>{lessonsDone === 0 ? t('course.home.start', { x: l(nextLesson(me.course).title) }) : t('course.home.d', { n: lessonsDone, x: l(nextLesson(me.course).title) })}</small></span>
@@ -150,7 +163,7 @@ export function Home() {
             </button>
             <button id="side-docs" className="side-link" onClick={() => go('docs')}>
               <Tile icon="file" size={40} />
-              <span><b>{t('docs.h')}</b><small>{done === 0 ? t('docs.toadd', { m: need.length }) : t('docs.count', { n: done, m: need.length })}</small></span>
+              <span><b>{t('docs.h')}</b><small>{done === 0 ? t(need.length === 1 ? 'docs.toadd1' : 'docs.toadd', { m: need.length }) : t('docs.count', { n: done, m: need.length })}</small></span>
               <Icon name="chevron-right" size={16} />
             </button>
           </Rise>

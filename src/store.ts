@@ -5,6 +5,7 @@ import type { Candidate, DocId, Lang, Path, Profile } from './domain/types'
 import { rankListings, requiredDocs } from './domain/match'
 import { LISTINGS } from './domain/listings'
 import { currentStage, type StageId } from './domain/journey'
+import { startOptions } from './domain/plan'
 import { navKind, type Nav } from './domain/nav'
 
 const blank = (): Profile => ({
@@ -121,6 +122,8 @@ export const useApp = create<State>()(persist((set) => ({
         ausbildung: { name: 'Kavindu', field: 'trades', edu: 'ol', german: 'A2', english: 'B1', funds: 'none' },
         job: { name: 'Nimal', field: 'engineering', profession: 'automation', qual: 'bachelor', certs: ['iesl'], skills: ['e1', 'e4'], edu: 'bachelor', expYears: 4, german: 'A2', english: 'B2' },
         seasonal: { name: 'Suresh', field: 'agri', edu: 'ol', expYears: 3, german: 'none', english: 'A2' },
+        family: { name: 'Dilini', joinWho: 'spouse', sponsor: 'resident', german: 'none', english: 'B1' },
+        visit: { name: 'Ruwan', purpose: 'tourism', availableFrom: startOptions(s.me, new Date(), 6)[5], tripDays: 14, payer: 'self', work: 'employed' },
       }[path] as Partial<Profile>,
     }
     return { me: { ...s.me, profile } }

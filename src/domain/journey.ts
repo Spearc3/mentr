@@ -1,4 +1,4 @@
-import type { Candidate } from './types'
+import type { Candidate, Path } from './types'
 import { stepsIn, type Owner } from './plan'
 
 export type StageId = 'profile' | 'matches' | 'apply' | 'visa' | 'prepare' | 'arrive' | 'ready'
@@ -15,10 +15,18 @@ export function stageTasks(c: Candidate, s: StageId): Task[] {
   return c.profile.path && isTaskStage(s) ? stepsIn(c.profile, s).map(x => ({ id: x.id, owner: x.owner })) : []
 }
 
+/** Routes with openings to choose from. Family reunion and visits have none. */
+export const hasOptions = (p: Path | null | undefined) => p !== 'family' && p !== 'visit'
+
+/** The stages this person goes through: no options stage, and no empty step stages, where they do not apply. */
+export function stagesFor(c: Candidate): StageId[] {
+  return STAGES.filter(s => (s === 'matches' ? hasOptions(c.profile.path) : !isTaskStage(s) || stageTasks(c, s).length > 0))
+}
+
 /** Single source of truth for "where is this person". */
 export function currentStage(c: Candidate): StageId {
   if (c.status === 'draft' || c.status === 'changes') return 'profile'
-  if (!c.chosen) return 'matches'
+  if (!c.chosen && hasOptions(c.profile.path)) return 'matches'
   for (const s of ['apply', 'visa', 'prepare', 'arrive'] as const) {
     if (stageTasks(c, s).some(x => !c.tasks[x.id])) return s
   }
@@ -26,7 +34,8 @@ export function currentStage(c: Candidate): StageId {
 }
 
 export function journeyProgress(c: Candidate): number {
-  return STAGES.indexOf(currentStage(c)) / (STAGES.length - 1)
+  const all = stagesFor(c)
+  return all.indexOf(currentStage(c)) / (all.length - 1)
 }
 
 /**

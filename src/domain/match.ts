@@ -38,6 +38,8 @@ export const REQUIRED_DOCS: Record<Path, DocId[]> = {
   ausbildung: ['passport', 'schoolCert', 'langCert', 'cv', 'motivation'],
   job: ['passport', 'degreeCert', 'langCert', 'cv', 'expLetters'],
   seasonal: ['passport', 'cv'],
+  family: ['passport', 'langCert'],
+  visit: ['passport'],
 }
 
 export function requiredDocs(p: Profile): DocId[] {

@@ -103,4 +103,24 @@ export const FACTS: Fact[] = [
     },
     source: 'SLBFE', url: 'https://www.slbfe.lk/new-renew-registration/', checked: PLAN_CHECKED,
   },
+  {
+    id: 'family',
+    title: { en: 'Joining family in Germany', si: 'ජර්මනියේ පවුල සමඟ එක්වීම', ta: 'ஜெர்மனியில் குடும்பத்துடன் சேருதல்' },
+    body: {
+      en: 'Spouses need German A1 from the Goethe-Institut, except when joining an EU citizen who is not German. Marriage and birth certificates need a copy certified by the Ministry of Foreign Relations and a translation. The fee is €75, nothing when joining a German spouse. Expect about six months, because Sri Lankan documents are verified.',
+      si: 'ජර්මන් නොවන EU පුරවැසියෙකු සමඟ එක්වීම හැර, කලත්‍රයින්ට ගොතේ ආයතනයෙන් ජර්මන් A1 අවශ්‍යයි. විවාහ සහ උප්පැන්න සහතිකවලට විදේශ සබඳතා අමාත්‍යාංශය සහතික කළ පිටපතක් සහ පරිවර්තනයක් අවශ්‍යයි. ගාස්තුව යුරෝ 75; ජර්මන් කලත්‍රයෙකු සමඟ එක්වන විට කිසිවක් නැත. ශ්‍රී ලාංකික ලේඛන සත්‍යාපනය කරන බැවින් මාස හයක් පමණ ගතවේ.',
+      ta: 'ஜெர்மானியர் அல்லாத EU குடிமகனுடன் சேருவது தவிர, துணைவர்களுக்கு கோதே நிறுவனத்தின் ஜெர்மன் A1 தேவை. திருமண மற்றும் பிறப்புச் சான்றிதழ்களுக்கு வெளிநாட்டு உறவுகள் அமைச்சு சான்றளித்த நகலும் மொழிபெயர்ப்பும் தேவை. கட்டணம் €75; ஜெர்மன் துணைவருடன் சேரும்போது இல்லை. இலங்கை ஆவணங்கள் சரிபார்க்கப்படுவதால் சுமார் ஆறு மாதங்கள் ஆகும்.',
+    },
+    source: 'German Embassy in Sri Lanka', url: 'https://colombo.diplo.de/lk-en/service/2703026-2703026', checked: '2026-12-21',
+  },
+  {
+    id: 'schengen',
+    title: { en: 'Visiting Germany', si: 'ජර්මනියට සංචාරය', ta: 'ஜெர்மனிக்கு வருகை' },
+    body: {
+      en: 'A Schengen visa allows up to 90 days in any 180. Apply at the VFS centre in Colombo up to six months ahead; a decision usually takes 15 days, up to 45. The fee is €90, €45 for children aged 6 to 11, free under 6. Travel insurance must cover at least €30,000. Do not buy tickets before the visa is granted. You never need an agent.',
+      si: 'ෂෙන්ගන් වීසාවක් ඕනෑම දින 180ක් තුළ දින 90ක් දක්වා ඉඩ දෙයි. මාස හයකට පෙර දක්වා කොළඹ VFS මධ්‍යස්ථානයේ අයදුම් කරන්න; තීරණයට සාමාන්‍යයෙන් දින 15ක්, දින 45ක් දක්වා ගතවේ. ගාස්තුව යුරෝ 90; වයස 6 සිට 11 දක්වා යුරෝ 45; 6ට අඩු අයට නොමිලේ. සංචාරක රක්ෂණය අවම වශයෙන් යුරෝ 30,000ක් ආවරණය කළ යුතුය. වීසාව ලැබීමට පෙර ටිකට් මිලදී නොගන්න. නියෝජිතයෙකු කිසිසේත් අවශ්‍ය නැත.',
+      ta: 'ஷெங்கன் விசா எந்த 180 நாட்களிலும் 90 நாட்கள் வரை அனுமதிக்கும். ஆறு மாதங்கள் முன்பு வரை கொழும்பு VFS மையத்தில் விண்ணப்பியுங்கள்; முடிவுக்கு பொதுவாக 15 நாட்கள், 45 வரை ஆகும். கட்டணம் €90; 6 முதல் 11 வயதுக்கு €45; 6 வயதுக்குக் கீழ் இலவசம். பயணக் காப்பீடு குறைந்தது €30,000 காப்பளிக்க வேண்டும். விசா கிடைக்கும் முன் டிக்கெட் வாங்காதீர்கள். முகவர் தேவையே இல்லை.',
+    },
+    source: 'German Embassy in Sri Lanka', url: 'https://colombo.diplo.de/lk-en/service/schengen-visa-1437956', checked: '2026-12-21',
+  },
 ]

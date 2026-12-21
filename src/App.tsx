@@ -1,6 +1,7 @@
 import { AnimatePresence, MotionConfig, motion, useIsPresent } from 'motion/react'
 import { Suspense, lazy, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { useApp, useT } from './store'
+import { hasOptions } from './domain/journey'
 import { EASE, spring } from './ui/motion'
 import { Icon } from './ui/icons'
 import { PathPick, Welcome, Wizard } from './screens/Onboarding'
@@ -62,7 +63,7 @@ function Tabs() {
   return (
     <nav className="tabs" aria-label="Main">
       <div className="nav-brand"><span className="wordmark">Mentr</span><small>{t('brand.tag')}</small></div>
-      {TABS.map(tab => {
+      {TABS.filter(tab => tab.id !== 'matches' || hasOptions(me.profile.path)).map(tab => {
         const on = screen === tab.id || (screen === 'docs' && tab.id === 'home')
         return (
           <button key={tab.id} id={`tab-${tab.id}`} aria-current={on ? 'page' : undefined} className={on ? 'on' : ''} onClick={() => go(tab.id)}>

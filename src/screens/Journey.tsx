@@ -7,6 +7,7 @@ import { haptic } from '../ui/motion'
 import { StatePill, StepSheet, stepIcon } from './planui'
 import { useDates } from './shared'
 import { PLAN_CHECKED, buildPlan, intakeKey, missedIntake, ymd, type PlanStage, type Scheduled } from '../domain/plan'
+import { WEATHER, climateOf } from '../domain/climate'
 
 type Filter = 'all' | PlanStage | 'custom'
 const FILTERS: Filter[] = ['all', 'profile', 'apply', 'visa', 'prepare', 'arrive', 'custom']
@@ -62,7 +63,7 @@ export function Journey() {
         <button className="target" id="target" onClick={() => setPicking(true)}>
           <span className="target-ico"><Icon name="flag" size={26} stroke={1.6} /></span>
           <span className="target-t">
-            <small>{t(plan.chosen ? 'plan.target' : 'plan.realistic')}</small>
+            <small>{t(me.profile.path === 'visit' ? 'plan.trip' : plan.chosen ? 'plan.target' : 'plan.realistic')}</small>
             <b>{monthOf(plan.target)}</b>
             {intakeKey(me.profile.path, ymd(plan.target).slice(0, 7)) && <em>{t(intakeKey(me.profile.path, ymd(plan.target).slice(0, 7))!)}</em>}
           </span>
@@ -102,7 +103,7 @@ export function Journey() {
 
       <Rise className="filters" >
         <div className="chips scroll" role="tablist" aria-label={t('j.h')}>
-          {FILTERS.map(f => (
+          {FILTERS.filter(f => f === 'all' || f === 'custom' || plan.items.some(x => x.stage === f)).map(f => (
             <button key={f} role="tab" aria-selected={filter === f} className={`fchip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)} id={`filter-${f}`}>
               {f !== 'all' && <i className={`fdot ph-${f}`} />}{f === 'all' ? t('plan.all') : t(`ph.${f}`)}
             </button>
@@ -172,7 +173,9 @@ export function Journey() {
             return (
               <button key={m} id={`intake-${m}`} role="radio" aria-checked={on} className={`opt ${on ? 'on' : ''}`}
                 onClick={() => { haptic(); patch({ availableFrom: k === 0 ? null : m }); setPicking(false) }}>
-                <span className="opt-t"><b>{month(m)}</b>{name && <small>{t(name)}</small>}</span>
+                <span className="opt-t"><b>{month(m)}</b>{me.profile.path === 'visit' && climateOf(m)
+                  ? <small>{l(WEATHER[climateOf(m)!.kind])} · {t('visit.temp', { c: Math.round(climateOf(m)!.temp) })}</small>
+                  : name && <small>{t(name)}</small>}</span>
                 {k === 0 && <span className="pill pill-ok">{t('plan.soonest')}</span>}
                 <Check on={on} size={22} />
               </button>

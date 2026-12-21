@@ -5,7 +5,10 @@ import { Btn, Check, DemoNote, IconBtn, Rise, Screen, list, spring } from '../ui
 import { Scene } from '../ui/art'
 import { Icon, Tile } from '../ui/icons'
 import { EASE, haptic } from '../ui/motion'
-import type { CEFR, EduLevel, Field, Funds, Lang, Path, School } from '../domain/types'
+import type { CEFR, EduLevel, Field, Funds, Lang, Path, Profile, School } from '../domain/types'
+import { startOptions } from '../domain/plan'
+import { WEATHER, WEATHER_ICON, climateOf } from '../domain/climate'
+import { useDates } from './shared'
 import { PROFESSIONS, professionOf, professionsIn } from '../domain/professions'
 import { CEFR_ORDER, EDU_ORDER } from '../domain/types'
 
@@ -62,7 +65,7 @@ export function Welcome() {
   )
 }
 
-const PATHS: Path[] = ['study', 'ausbildung', 'job', 'seasonal']
+const PATHS: Path[] = ['study', 'ausbildung', 'job', 'seasonal', 'family', 'visit']
 
 export function PathPick() {
   const t = useT()
@@ -95,7 +98,7 @@ export function PathPick() {
 type Opt = { v: string; label: string; icon?: string }
 type Q =
   | { id: 'name' }
-  | { id: 'field' | 'edu' | 'school' | 'german' | 'english' | 'funds' | 'profession' | 'qual'; opts: Opt[] }
+  | { id: 'field' | 'edu' | 'school' | 'german' | 'english' | 'funds' | 'profession' | 'qual' | 'join' | 'sponsor' | 'purpose' | 'when' | 'days' | 'payer' | 'work'; opts: Opt[] }
   | { id: 'certs' | 'skills'; opts: Opt[]; multi: true }
   | { id: 'exp' }
 
@@ -110,6 +113,7 @@ export function Wizard() {
   const l = useL()
   const { me, patch, go, sampleProfile, submit } = useApp()
   const p = me.profile
+  const { monthOf } = useDates()
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
   const [why, setWhy] = useState(false)
@@ -142,6 +146,21 @@ export function Wizard() {
   const english: Q = { id: 'english', opts: CEFR_ORDER.map(v => ({ v, label: t(`cefr.${v}`) })) }
   const funds: Q = { id: 'funds', opts: FUNDS.map(v => ({ v, label: t(`funds.${v}`) })) }
   const exp: Q = { id: 'exp' }
+  // Family reunion: who you join and their status decide the papers and the German needed.
+  const join: Q = { id: 'join', opts: (['spouse', 'child', 'parent'] as const).map(v => ({ v, label: t(`join.${v}`) })) }
+  const sponsor: Q = { id: 'sponsor', opts: (['german', 'resident', 'eu', 'protected'] as const).map(v => ({ v, label: t(`sponsor.${v}`) })) }
+  // Visit: the month comes with Germany's typical weather, so the season is part of the choice.
+  const when: Q = {
+    id: 'when',
+    opts: startOptions(me, new Date(), 12).map(m => {
+      const c = climateOf(m)!
+      return { v: m, label: `${monthOf(new Date(`${m}-01T00:00:00Z`))} · ${l(WEATHER[c.kind])} · ${t('visit.temp', { c: Math.round(c.temp) })}`, icon: WEATHER_ICON[c.kind] }
+    }),
+  }
+  const days: Q = { id: 'days', opts: [7, 14, 30, 60, 90].map(n => ({ v: String(n), label: t('q.days.n', { n }) })) }
+  const purpose: Q = { id: 'purpose', opts: (['tourism', 'family', 'business'] as const).map(v => ({ v, label: t(`purpose.${v}`) })) }
+  const payer: Q = { id: 'payer', opts: (['self', 'host'] as const).map(v => ({ v, label: t(`payer.${v}`) })) }
+  const work: Q = { id: 'work', opts: (['employed', 'self', 'student', 'other'] as const).map(v => ({ v, label: t(`work.${v}`) })) }
   const qs: Q[] = [{ id: 'name' }, ...{
     // School leaver or graduate heading to university: results, exam board, subject, English, money.
     study: [edu, ...(p.edu === null || p.edu === 'al' ? [school] : []), field, english, german, funds],
@@ -151,6 +170,10 @@ export function Wizard() {
     job: [...jobQs, exp, german, english],
     // Seasonal worker: the kind of work and experience; no school or money questions.
     seasonal: [field, exp, german, english],
+    // Joining family: who, their status, and German (spouses need A1).
+    family: [join, sponsor, german],
+    // Visiting: why, when (with the weather), how long, who pays, and your work at home.
+    visit: [purpose, when, days, payer, work],
   }[p.path ?? 'study']]
   const q = qs[Math.min(i, qs.length - 1)]
 
@@ -158,6 +181,8 @@ export function Wizard() {
     name: p.name.trim() || null, field: p.field, edu: p.edu, school: p.school ?? null, german: p.german, english: p.english,
     funds: p.funds, exp: p.expYears, profession: p.profession ?? null, qual: p.qual ?? null,
     certs: p.certs ?? [], skills: p.skills ?? [],
+    join: p.joinWho ?? null, sponsor: p.sponsor ?? null, purpose: p.purpose ?? null, when: p.availableFrom,
+    days: p.tripDays ? String(p.tripDays) : null, payer: p.payer ?? null, work: p.work ?? null,
   }[q.id]
   const multi = 'multi' in q
   const canNext = multi || (value !== null && value !== undefined)
@@ -186,6 +211,13 @@ export function Wizard() {
     if (q.id === 'german') patch({ german: v as CEFR })
     if (q.id === 'english') patch({ english: v as CEFR })
     if (q.id === 'funds') patch({ funds: v as Funds })
+    if (q.id === 'join') patch({ joinWho: v as Profile['joinWho'] })
+    if (q.id === 'sponsor') patch({ sponsor: v as Profile['sponsor'] })
+    if (q.id === 'purpose') patch({ purpose: v as Profile['purpose'], ...(v === 'family' ? { payer: 'host' as const } : {}) })
+    if (q.id === 'when') patch({ availableFrom: v })
+    if (q.id === 'days') patch({ tripDays: Number(v) })
+    if (q.id === 'payer') patch({ payer: v as Profile['payer'] })
+    if (q.id === 'work') patch({ work: v as Profile['work'] })
   }
 
   return (
@@ -229,11 +261,15 @@ export function Wizard() {
             {'opts' in q && (
               <div className={`opts ${q.id === 'field' || multi ? 'opts-grid' : ''}`} role={multi ? 'group' : 'radiogroup'} aria-labelledby="q-title">
                 {q.opts.map(o => {
-                  const [head, tail] = o.label.split(' · ')
+                  // Split at the first dot only: the tail may hold dots of its own (weather, tags).
+                  const cut = o.label.indexOf(' · ')
+                  const head = cut < 0 ? o.label : o.label.slice(0, cut)
+                  const tail = cut < 0 ? '' : o.label.slice(cut + 3)
                   const on = multi ? (value as string[]).includes(o.v) : value === o.v
                   return (
                     <button key={o.v} id={`opt-${o.v}`} type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={on} className={`opt ${on ? 'on' : ''}`} onClick={() => pick(o.v)}>
                       {q.id === 'field' && <Tile icon={`field-${o.v}`} size={36} />}
+                      {o.icon && <Tile icon={o.icon} size={36} />}
                       <span className="opt-t"><b>{head}</b>{tail && <small>{tail}</small>}</span>
                       <Check on={on} size={22} />
                     </button>
