@@ -10,6 +10,17 @@ export const STAGE_ICON: Record<Scheduled['stage'], string> = {
   profile: 's-profile', apply: 's-apply', visa: 's-visa', prepare: 's-prepare', arrive: 's-arrive', custom: 's-custom',
 }
 
+/** Every kind of task has its own symbol; the phase still shows in its colour. */
+const STEP_ICON: Record<string, string> = {
+  access: 'key', admission: 'cap', appointment: 'calendar', bank: 'bank', blocked: 'lock', booking: 'ticket',
+  contract: 'pen', cv: 'cv', decision: 'stamp', eligible: 'badge', enrol: 'book', fasttrack: 'bolt',
+  flight: 'plane', gap: 'clock', german: 'language', home: 'home', insure: 'shield', interview: 'chat',
+  jobs: 'briefcase', lang: 'cert', originals: 'layers', papers: 'file', permit: 'card', places: 'search',
+  portal: 'upload', recognition: 'scale', register: 'pin', shortlist: 'list', slbfe: 'flag', start: 'sun',
+  uniassist: 'send',
+}
+export const stepIcon = (it: { id: string; stage: Scheduled['stage'] }) => STEP_ICON[it.id] ?? STAGE_ICON[it.stage]
+
 const TONE: Record<StepState, 'ok' | 'bad' | 'info' | 'warn' | 'plain'> = {
   done: 'ok', overdue: 'bad', now: 'info', next: 'warn', later: 'plain',
 }
@@ -29,7 +40,7 @@ export function PlanRow({ it, onOpen, compact = false }: { it: Scheduled; onOpen
   return (
     <motion.li layout="position" className={`prow st-${it.state} ph-${it.stage}`}>
       <button className="prow-main" onClick={onOpen} id={`step-${it.id}`}>
-        <Tile icon={STAGE_ICON[it.stage]} size={40} hue="inherit" />
+        <Tile icon={stepIcon(it)} size={40} hue="inherit" />
         <span className="prow-t">
           <b>{l(it.title)}</b>
           <small>{t(`own.${it.owner}`)} · {t('plan.by', { x: day(it.due) })}</small>
@@ -57,7 +68,7 @@ export function StepSheet({ it, onClose }: { it: Scheduled | null; onClose: () =
     <Sheet open={!!it} onClose={onClose} label={it ? l(it.title) : undefined}>
       {it && <>
         <div className="sheet-head">
-          <span className={`ph-${it.stage}`}><Tile icon={STAGE_ICON[it.stage]} size={52} hue="inherit" /></span>
+          <span className={`ph-${it.stage}`}><Tile icon={stepIcon(it)} size={52} hue="inherit" /></span>
           <div>
             <small className="eyebrow">{t(`ph.${it.stage}`)}</small>
             <h2 className="sheet-h">{l(it.title)}</h2>

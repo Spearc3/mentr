@@ -38,6 +38,14 @@ interface State {
   seen: StageId
   /** How the latest screen change should move. Not saved. */
   nav: Nav
+  /** The stage open in the stage browser, or null. Not saved. */
+  browse: StageId | null
+  /** The plan phase to show when the Plan opens. Not saved. */
+  planFocus: string | null
+  setBrowse(stage: StageId | null): void
+  focusPlan(phase: string | null): void
+  undecide(listingId: string): void
+  redecideAll(): void
   markSeen(stage: StageId): void
   setLang(l: Lang): void
   go(screen: string): void
@@ -45,7 +53,7 @@ interface State {
   setDoc(id: DocId, fileName: string): void
   submit(): void
   decide(listingId: string, d: 'interested' | 'passed'): void
-  choose(listingId: string): void
+  choose(listingId: string | undefined): void
   switchPath(path: Path): void
   toggleTask(id: string, value?: boolean): void
   addStep(title: string, due: string): void
@@ -61,6 +69,15 @@ export const useApp = create<State>()(persist((set) => ({
   me: newMe(),
   seen: 'profile',
   nav: { kind: 'fade', dir: 1 },
+  browse: null,
+  planFocus: null,
+  setBrowse: browse => set({ browse }),
+  focusPlan: planFocus => set({ planFocus }),
+  undecide: id => set(s => {
+    const decisions = { ...s.me.decisions }; delete decisions[id]
+    return { me: { ...s.me, decisions, chosen: s.me.chosen === id ? undefined : s.me.chosen } }
+  }),
+  redecideAll: () => set(s => ({ me: { ...s.me, decisions: {}, chosen: undefined } })),
   markSeen: seen => set({ seen }),
   setLang: lang => set({ lang }),
   go: screen => set(s => (s.screen === screen ? s : { screen, nav: navKind(s.screen, screen) })),

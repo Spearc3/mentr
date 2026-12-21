@@ -124,11 +124,14 @@ function Empty({ icon, h, p, children }: { icon: string; h: string; p: string; c
 
 export function Matches() {
   const t = useT()
-  const { me, decide, choose, go, lang } = useApp()
+  const { me, decide, choose, go, lang, undecide, redecideAll } = useApp()
   const released = me.releases.map(r => ({ ...r, l: LISTINGS.find(x => x.id === r.listingId) })).filter(r => r.l) as ({ l: Listing; listingId: string })[]
   const pending = released.filter(r => !me.decisions[r.listingId])
   const liked = released.filter(r => me.decisions[r.listingId] === 'interested')
   const locked = me.status !== 'approved'
+  // Cards are decided in order, so the one to bring back is the last decided one.
+  const last = [...released].reverse().find(r => me.decisions[r.listingId])
+  const back = () => { if (last) { haptic(6); undecide(last.listingId) } }
 
   if (locked) {
     return (
@@ -143,7 +146,10 @@ export function Matches() {
       <Screen className="narrow deck-screen">
         <Rise as="header" className="page-h row">
           <h1 className="title">{t('match.h')}</h1>
-          <span className="count">{t('match.left', { n: released.length - pending.length + 1, m: released.length })}</span>
+          <span className="deck-nav">
+            <button className="deck-back" id="deck-back" onClick={back} disabled={!last}><Icon name="arrow-left" size={16} /> {t('match.back')}</button>
+            <span className="count">{t('match.left', { n: released.length - pending.length + 1, m: released.length })}</span>
+          </span>
         </Rise>
         <div className="deck">
           <AnimatePresence>
@@ -163,12 +169,16 @@ export function Matches() {
       <Empty icon={c ? listingIcon(c.l) : 'spark'} h={c?.l.title[lang ?? 'en'] ?? ''} p={`${c?.l.org} · ${c?.l.city}`}>
         <small className="eyebrow">{t('match.chosen')}</small>
         <Btn onClick={() => go('journey')}>{t('nav.journey')} <Icon name="arrow-right" size={18} /></Btn>
+        <button className="link quiet" id="change-choice" onClick={() => choose(undefined)}>{t('match.change')}</button>
         <Alternatives />
       </Empty>
     )
   }
 
-  if (liked.length === 0) return <Empty icon="search" h={t('match.h')} p={t('match.none')}><Alternatives /></Empty>
+  if (liked.length === 0) return <Empty icon="search" h={t('match.h')} p={t('match.none')}>
+    <button className="link quiet" id="deck-again" onClick={() => redecideAll()}>{t('match.again')}</button>
+    <Alternatives />
+  </Empty>
 
   return (
     <Screen className="narrow picks">
@@ -193,6 +203,10 @@ export function Matches() {
           </Rise>
         ))}
       </motion.ul>
+      <div className="pick-foot">
+        <button className="link quiet" id="deck-undo" onClick={back}><Icon name="arrow-left" size={14} /> {t('match.back')}</button>
+        <button className="link quiet" id="deck-again" onClick={() => { haptic(6); redecideAll() }}>{t('match.again')}</button>
+      </div>
       <Alternatives />
     </Screen>
   )

@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useApp, useL, useT } from '../store'
 import { Bar, Btn, Check, Rise, Screen, Sheet } from '../ui/kit'
 import { Icon, Tile } from '../ui/icons'
 import { haptic } from '../ui/motion'
-import { StatePill, STAGE_ICON, StepSheet } from './planui'
+import { StatePill, StepSheet, stepIcon } from './planui'
 import { useDates } from './shared'
 import { PLAN_CHECKED, buildPlan, intakeKey, missedIntake, ymd, type PlanStage, type Scheduled } from '../domain/plan'
 
@@ -19,7 +19,10 @@ export function Journey() {
   const l = useL()
   const { me, patch, toggleTask, addStep } = useApp()
   const { month, monthOf, weekday } = useDates()
-  const [filter, setFilter] = useState<Filter>('all')
+  const focus = useApp(s => s.planFocus)
+  const focusPlan = useApp(s => s.focusPlan)
+  const [filter, setFilter] = useState<Filter>(() => (FILTERS.includes(focus as Filter) ? focus as Filter : 'all'))
+  useEffect(() => { if (focus) focusPlan(null) }, [focus, focusPlan])
   const [open, setOpen] = useState<string | null>(null)
   const [picking, setPicking] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -61,7 +64,7 @@ export function Journey() {
           <span className="target-t">
             <small>{t(plan.chosen ? 'plan.target' : 'plan.realistic')}</small>
             <b>{monthOf(plan.target)}</b>
-            <em>{intakeKey(me.profile.path, ymd(plan.target).slice(0, 7)) ? `${t(intakeKey(me.profile.path, ymd(plan.target).slice(0, 7))!)} · ` : ''}{t('plan.basis')}</em>
+            {intakeKey(me.profile.path, ymd(plan.target).slice(0, 7)) && <em>{t(intakeKey(me.profile.path, ymd(plan.target).slice(0, 7))!)}</em>}
           </span>
           <span className="link">{t('plan.change')} <Icon name="chevron-down" size={14} /></span>
         </button>
@@ -119,7 +122,7 @@ export function Journey() {
                       <div className="tl-rail"><i /></div>
                       <div className="tl-card">
                         <button className="tl-main" onClick={() => setOpen(x.id)} id={`step-${x.id}`}>
-                          <Tile icon={STAGE_ICON[x.stage]} size={36} hue="inherit" />
+                          <Tile icon={stepIcon(x)} size={36} hue="inherit" />
                           <span className="tl-t">
                             <b>{l(x.title)}</b>
                             <small>

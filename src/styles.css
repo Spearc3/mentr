@@ -80,7 +80,7 @@ a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .icon { flex: none; display: block; }
 
 /* ---------- Type ---------- */
@@ -687,7 +687,7 @@ body {
 .side-links { display: flex; flex-direction: column; padding: 6px 12px; }
 .side-link { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 4px; text-align: left; border-bottom: 1px solid var(--line-2); }
 .side-link:last-child { border-bottom: 0; }
-.side-link span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.side-link > span:not(.tile) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .side-link b { font-size: 15px; font-weight: 600; }
 .side-link small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .side-link > svg { color: var(--muted); }
@@ -702,3 +702,131 @@ body {
 .alts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; text-align: left; width: 100%; }
 .alts h2 { font-size: 17px; font-weight: 620; }
 .deck-screen .alts { margin-top: 20px; }
+
+/* ---------- Text on pictures: always readable ----------
+   The paintings are bright and golden, so a thin fade was not enough. Each picture
+   gets a deep, tall fade under the text, and the text itself carries a soft shadow
+   so it holds up on any part of any image. */
+.welcome-art::after {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / .12) 22%, transparent 34%),
+    linear-gradient(0deg, rgb(6 8 7 / .94), rgb(6 8 7 / .82) 30%, rgb(6 8 7 / .45) 58%, transparent 80%);
+}
+.gate-shade {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / .45), transparent 26%),
+    linear-gradient(0deg, rgb(6 8 7 / .96), rgb(6 8 7 / .85) 28%, rgb(6 8 7 / .5) 52%, transparent 74%);
+}
+.hero-shade {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / .45), transparent 32%),
+    linear-gradient(0deg, rgb(6 8 7 / .95), rgb(6 8 7 / .8) 38%, rgb(6 8 7 / .35) 70%, transparent);
+}
+.welcome-caption, .gate-body, .hero-text, .hero-chips, .welcome-top {
+  text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 2px 18px rgb(0 0 0 / .45);
+}
+/* Faint white text was the hardest to read: lift it */
+.welcome-caption p, .gate-body .lead { color: rgb(255 255 255 / .92); }
+.welcome-caption .display .light { color: rgb(255 255 255 / .86); }
+.gate-prev { color: rgb(255 255 255 / .9); }
+.gate-n { color: rgb(255 255 255 / .8); }
+.hero-sub { color: rgb(255 255 255 / .8); }
+.hero-stats { color: rgb(255 255 255 / .9); }
+/* Pills on pictures get a solid dark glass so their text never sits on bright sky */
+.welcome-caption .chip, .hero-chips .chip, .welcome-top .chip, .welcome-top [role="radiogroup"] {
+  background: rgb(10 12 11 / .55); color: #fff; border-color: rgb(255 255 255 / .18);
+  backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);
+}
+.gate .btn, .welcome-caption .btn, .hero-card .btn { text-shadow: none; }
+
+/* ---------- Taps and focus keep each element's own shape ----------
+   No grey tap rectangle from the phone; the focus ring follows the element's own
+   corners (outlines trace border-radius), and only appears for keyboard focus. */
+* { -webkit-tap-highlight-color: transparent; }
+:focus:not(:focus-visible) { outline: none; }
+.gate :focus-visible, .hero-card:focus-visible, .welcome-art :focus-visible { outline-color: #fff; }
+
+/* ---------- Stage browser ---------- */
+.gate-scene { position: absolute; inset: 0; }
+.gate-body { touch-action: pan-y; cursor: grab; }
+.gate-body:active { cursor: grabbing; }
+.gate-close { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top)); right: 16px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgb(10 12 11 / .5); border: 1px solid rgb(255 255 255 / .18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.gate-steps button { flex: 1; height: 24px; display: flex; align-items: center; padding: 0; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.gate-steps button i { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .22); transition: background .2s, height .2s; }
+.gate-steps button.past i { background: rgb(255 255 255 / .6); }
+.gate-steps button.here i { background: #C7B8FF; }
+.gate-steps button.now i { background: #fff; height: 5px; }
+.gate-steps button:hover i { background: rgb(255 255 255 / .8); }
+.gate-steps { gap: 4px; margin-bottom: 4px; }
+.gate-copy { display: flex; flex-direction: column; gap: 10px; }
+.gate-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 560; color: rgb(255 255 255 / .9); }
+.gate-status.here { color: #E2DAFF; }
+.gate-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.gate-actions .btn { margin-top: 0; }
+.gate-arrow { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgb(10 12 11 / .45); border: 1px solid rgb(255 255 255 / .22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, opacity .2s; }
+.gate-arrow:hover:not(:disabled) { background: rgb(255 255 255 / .16); }
+.gate-arrow:disabled { opacity: .3; cursor: default; }
+.gate-hint { font-size: 12.5px; color: rgb(255 255 255 / .7); }
+.hero-stats { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- Option cards: back and review ---------- */
+.deck-nav { display: flex; align-items: center; gap: 12px; }
+.deck-back { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 560; color: var(--ink); }
+.deck-back:disabled { opacity: .35; }
+.pick-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin-top: 6px; }
+
+/* ---------- Less clutter ----------
+   Lists are flat rows on the page, divided by hairlines: no box, fill or shadow per
+   item. One emphasis card per screen (the hero or the next step) keeps its surface. */
+.prow, .tl-card, .fact, .lesson-row {
+  background: transparent; box-shadow: none; border-radius: 12px;
+  border-bottom: 1px solid var(--line-2);
+}
+.prow { border-radius: 0; padding: 2px 4px 2px 0; }
+.tl-card { margin: 0; border-radius: 0; padding: 4px 4px 4px 0; }
+.fact { border-radius: 0; padding: 14px 4px 14px 0; }
+.lesson-row { border-radius: 0; padding: 14px 4px 14px 0; }
+.prow:hover, .tl-card:hover, .fact:hover, .lesson-row:hover { box-shadow: none; background: transparent; }
+.prow-main:hover b, .tl-main:hover b, .fact:hover b, .lesson-row:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.fact.on { box-shadow: none; background: transparent; }
+.fact.on b { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.tl-item.st-done .tl-card { box-shadow: none; }
+.tl-item.st-done .tl-t b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.tl-item.st-overdue .tl-card { box-shadow: none; }
+.tl-item.st-overdue .tl-t small { color: var(--bad); }
+.timeline, .lessons, .facts { gap: 0; }
+.cards.plain { gap: 0; }
+
+/* Lesson numbers: plain figures, no rings */
+.lesson-n { width: 22px; height: auto; box-shadow: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lesson-row.is-done .lesson-n { box-shadow: none; }
+
+/* Course summary: one quiet line instead of two boxes */
+.course-goal, .course-progress { background: transparent; box-shadow: none; padding: 4px 0; border-radius: 0; }
+.course-top { gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+
+/* Secondary panels become plain sections with a heading */
+.panel.soft, .panel.side-links { background: transparent; box-shadow: none; padding: 16px 0 0; border-top: 1px solid var(--line-2); border-radius: 0; }
+.side-links { padding: 4px 0 0; }
+
+/* Status messages: text with an icon, no coloured block */
+.notice.ok, .notice.warn { background: transparent; padding: 2px 0; }
+
+/* Filters: text tabs, only the selected one is filled */
+.fchip { box-shadow: none; background: transparent; color: var(--muted); padding: 0 12px; }
+.fchip:hover { box-shadow: none; color: var(--ink); }
+.fchip.on { background: var(--accent); color: var(--on-accent); }
+.plist, .flist { gap: 0; }
+/* Status inside a row is coloured text, not a filled pill */
+.prow .pill, .tl-card .pill, .lesson-row .pill, .fact .pill { background: none; box-shadow: none; padding: 0; height: auto; }
+.prow .pill:not([class*="pill-"]), .tl-card .pill:not([class*="pill-"]), .lesson-row .pill:not([class*="pill-"]) { color: var(--muted); font-weight: 500; }
+/* Plan: progress is a plain line under the start card; Home: the score is a plain section */
+.plan-progress { background: transparent; box-shadow: none; padding: 4px 2px; border-radius: 0; }
+.panel.factor { background: transparent; box-shadow: none; padding: 18px 0 0; border-top: 1px solid var(--line-2); border-radius: 0; }
+.panel.factor .side-links { padding: 0; margin-top: 4px; border-top: 1px solid var(--line-2); }
+.panel.factor .side-link:last-child { border-bottom: 1px solid var(--line-2); }
+/* Plan month headers: plain labels, no band */
+.tl-mh { position: static; background: none; padding: 18px 0 6px; }
+/* One divider between sections, never two */
+.panel.factor, .panel.side-links, .panel.soft { border-top: 0; padding-top: 22px; }
+.panel.factor .side-link:last-child { border-bottom: 0; }

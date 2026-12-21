@@ -9,7 +9,7 @@ import { Breakdown, LANG_NAME, useDates } from './shared'
 import { PlanRow, StepSheet } from './planui'
 import { match } from '../domain/match'
 import { PATHWAYS, type Pathway } from '../domain/pathways'
-import { currentStage } from '../domain/journey'
+import { STAGES, currentStage } from '../domain/journey'
 import { buildPlan, withStart, type Scheduled } from '../domain/plan'
 import { LESSONS, nextLesson } from '../domain/course'
 
@@ -21,7 +21,7 @@ const greeting = () => {
 export function Home() {
   const t = useT()
   const l = useL()
-  const { me, go, lang } = useApp()
+  const { me, go, lang, setBrowse } = useApp()
   const lessonsDone = LESSONS.filter(x => x.id in (me.course ?? {})).length
   const { monthOf } = useDates()
   const [open, setOpen] = useState<Pathway | null>(null)
@@ -71,7 +71,7 @@ export function Home() {
       <div className="home-grid">
         <div className="home-main">
           <Rise>
-            <button className="hero-card" onClick={() => go('journey')} id="hero-card">
+            <button className="hero-card" onClick={() => setBrowse(stage)} id="hero-card" aria-label={t('home.stages', { n: STAGES.indexOf(stage) + 1, m: STAGES.length, x: t(`stage.${stage}`) })}>
               <Scene id={stage === 'ready' ? 'ready' : stage} className="toned" sizes="(max-width: 600px) 100vw, 720px" eager />
               <span className="hero-shade" />
               <span className="hero-chips">
@@ -81,7 +81,7 @@ export function Home() {
               <span className="hero-text">
                 <b>{t(`path.${me.profile.path ?? 'study'}`)}</b>
                 <span className="hero-sub">{t('home.stepsdone', { n: plan.done, m: plan.total })}</span>
-                <small className="hero-stats">{t('home.month', { n: thisMonth })}</small>
+                <small className="hero-stats">{t('home.stages', { n: STAGES.indexOf(stage) + 1, m: STAGES.length, x: t(`stage.${stage}`) })} <Icon name="chevron-right" size={14} /></small>
               </span>
               <span className="hero-bar"><motion.i initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></span>
             </button>
@@ -120,11 +120,18 @@ export function Home() {
               </div>
               <Ring value={mine.r.factor} label={t('home.factor')} size={84} />
             </div>
-            <div className="factor-links">
-              <button id="see-gaps" className="link" onClick={() => setOpen(mine.p)}>{t('home.see')} <Icon name="chevron-right" size={14} /></button>
-              <button id="compare" className="link quiet" onClick={() => setCmp(true)}>{t('home.routes')} <Icon name="chevron-right" size={14} /></button>
+            <div className="side-links">
+              <button id="see-gaps" className="side-link" onClick={() => setOpen(mine.p)}>
+                <Tile icon="target" size={40} />
+                <span><b>{t('home.see')}</b>{mine.r.verifiedShare < 1 && <small>{t('home.self')}</small>}</span>
+                <Icon name="chevron-right" size={16} />
+              </button>
+              <button id="compare" className="side-link" onClick={() => setCmp(true)}>
+                <Tile icon="layers" size={40} />
+                <span><b>{t('home.routes')}</b><small>{t('home.routes.d', { n: PATHWAYS.length - 1 })}</small></span>
+                <Icon name="chevron-right" size={16} />
+              </button>
             </div>
-            {mine.r.verifiedShare < 1 && <p className="muted small">{t('home.self')}</p>}
           </Rise>
 
           <Rise as="section" className="panel side-links">
