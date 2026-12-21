@@ -95,7 +95,7 @@ export function Journey() {
           : (
             <div className="notice ok" role="status">
               <Icon name="check" size={18} />
-              <p>{t('plan.ontrack', { n: plan.haveWeeks - plan.needWeeks })}</p>
+              <p>{plan.haveWeeks - plan.needWeeks === 1 ? t('plan.ontrack1') : t('plan.ontrack', { n: plan.haveWeeks - plan.needWeeks })}</p>
             </div>
           )}
       </Rise>

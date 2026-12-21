@@ -360,6 +360,7 @@ export const STRINGS = {
   'plan.change': ['Change', 'වෙනස් කරන්න', 'மாற்று'],
   'plan.tight': ['Needs about {n} weeks, {m} left. Earliest: {x}.', 'සති {n}ක් පමණ අවශ්‍යයි, {m}ක් ඉතිරියි. ඉක්මනින්ම: {x}.', 'சுமார் {n} வாரங்கள் தேவை, {m} மீதம். விரைவில்: {x}.'],
   'plan.use': ['Move start to {x}', 'ආරම්භය {x} ට ගෙන යන්න', 'தொடக்கத்தை {x}க்கு மாற்று'],
+  'plan.ontrack1': ['On track · 1 week spare', 'නියමිත පරිදි · සතියක් ඉතිරි', 'சரியான பாதையில் · 1 வாரம் மீதம்'],
   'plan.ontrack': ['On track · {n} weeks spare', 'නියමිත පරිදි · සති {n}ක් ඉතිරි', 'சரியான பாதையில் · {n} வாரங்கள் மீதம்'],
   'plan.all': ['All', 'සියල්ල', 'அனைத்தும்'],
   'ph.profile': ['Before you apply', 'අයදුම් කිරීමට පෙර', 'விண்ணப்பிக்கும் முன்'],

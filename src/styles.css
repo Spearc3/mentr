@@ -5,29 +5,31 @@
  */
 
 :root {
-  --bg: #F3F1EC;
+  /* Light mode: sage paper, green-black ink and the brand's deep teal, so it carries
+     the same richness as dark mode instead of neutral beige and grey. */
+  --bg: #EDF0EA;
   --surface: #FFFFFF;
-  --surface-2: #F7F5F1;
-  --line: #E4E0D8;
-  --line-2: #EEEBE5;
-  --ink: #16171A;
-  --ink-2: #3D3F43;
-  --muted: #77777A;
-  --accent: #1C2621;
+  --surface-2: #F3F6F1;
+  --line: #D8DED5;
+  --line-2: #E4E9E1;
+  --ink: #0F1B17;
+  --ink-2: #2D3B36;
+  --muted: #62706A;
+  --accent: #0B4A40;
   --on-accent: #FFFFFF;
-  --hero: #111412;
+  --hero: #0C1613;
 
-  --ok: #2F7A4F;   --ok-bg: #E5F0E8;
-  --warn: #8F6310; --warn-bg: #F5ECD8;
-  --bad: #B0413A;  --bad-bg: #F7E3E0;
-  --info: #2D5B99; --info-bg: #E4EBF5;
-  --gold: #E3C06A;
-  --spec-a: #7458CF; --spec-b: #2F74E0; --spec-c: #16927A;
+  --ok: #1F7A4C;   --ok-bg: #DDEFE3;
+  --warn: #8A5A06; --warn-bg: #F6E8C9;
+  --bad: #B23A32;  --bad-bg: #F8DEDA;
+  --info: #2457A8; --info-bg: #DCE7F7;
+  --gold: #D9AE4A;
+  --spec-a: #6A4BD6; --spec-b: #2667E0; --spec-c: #0E8A72;
 
   --r-lg: 24px;
   --r-md: 18px;
   --r-sm: 14px;
-  --shadow: 0 1px 2px rgb(20 20 20 / .04), 0 10px 28px -16px rgb(20 20 20 / .18);
+  --shadow: 0 1px 2px rgb(12 40 32 / .05), 0 10px 28px -16px rgb(12 40 32 / .22);
   --shadow-lg: 0 24px 60px -24px rgb(10 10 10 / .35);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --tabbar: 66px;
@@ -543,8 +545,9 @@ input { font: inherit; color: inherit; }
 /* A faint wash of colour behind the app, like light through a window */
 body {
   background:
-    radial-gradient(900px 520px at 105% -8%, color-mix(in srgb, #7458CF 8%, transparent), transparent 70%),
-    radial-gradient(760px 460px at -8% 4%, color-mix(in srgb, #16927A 6%, transparent), transparent 70%),
+    radial-gradient(900px 560px at 105% -8%, color-mix(in srgb, #6A4BD6 14%, transparent), transparent 70%),
+    radial-gradient(820px 520px at -8% 4%, color-mix(in srgb, #0E8A72 14%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 50% 112%, color-mix(in srgb, #D9AE4A 12%, transparent), transparent 70%),
     var(--bg);
   background-attachment: fixed;
 }
