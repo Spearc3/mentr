@@ -83,6 +83,10 @@ export function Home() {
                 <span className="hero-sub">{plan.done === 0 ? t('home.ready') : plan.done === 1 ? t('home.firstdone') : t('home.stepsdone', { n: plan.done })}</span>
                 <small className="hero-stats">{t('home.stages', { n: STAGES.indexOf(stage) + 1, m: STAGES.length, x: t(`stage.${stage}`) })} <Icon name="chevron-right" size={14} /></small>
               </span>
+              <span className="hero-ring">
+                <Ring value={mine.r.factor} label={t('home.factor')} size={72} />
+                <small>{t('home.factor')}</small>
+              </span>
               <span className="hero-bar"><motion.i initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></span>
             </button>
           </Rise>
@@ -111,38 +115,25 @@ export function Home() {
         </div>
 
         <aside className="home-side">
-          <Rise as="section" className="panel factor">
-            <div className="factor-top">
-              <div>
-                <small className="eyebrow">{t('home.factor')}</small>
-                <h2>{t(mine.p.labelKey)}</h2>
-                <p className="muted small">{t('home.factor.d')}</p>
-              </div>
-              <Ring value={mine.r.factor} label={t('home.factor')} size={84} />
-            </div>
-            <div className="side-links">
-              <button id="see-gaps" className="side-link" onClick={() => setOpen(mine.p)}>
-                <Tile icon="target" size={40} />
-                <span><b>{t('home.see')}</b>{mine.r.verifiedShare < 1 && <small>{t('home.self')}</small>}</span>
-                <Icon name="chevron-right" size={16} />
-              </button>
-              <button id="compare" className="side-link" onClick={() => setCmp(true)}>
-                <Tile icon="layers" size={40} />
-                <span><b>{t('home.routes')}</b><small>{t('home.routes.d', { n: PATHWAYS.length - 1 })}</small></span>
-                <Icon name="chevron-right" size={16} />
-              </button>
-            </div>
-          </Rise>
-
           <Rise as="section" className="panel side-links">
+            <button id="see-gaps" className="side-link" onClick={() => setOpen(mine.p)}>
+              <Tile icon="target" size={40} />
+              <span><b>{t('home.see')}</b><small>{t('home.factor.pct', { p: mine.r.factor })}</small></span>
+              <Icon name="chevron-right" size={16} />
+            </button>
+            <button id="compare" className="side-link" onClick={() => setCmp(true)}>
+              <Tile icon="layers" size={40} />
+              <span><b>{t('home.routes')}</b><small>{t('home.routes.d', { n: PATHWAYS.length - 1 })}</small></span>
+              <Icon name="chevron-right" size={16} />
+            </button>
             <button id="side-course" className="side-link" onClick={() => go('course')}>
               <Tile icon="course" size={40} />
-              <span><b>{t('course.h')}</b><small>{t('course.home.d', { n: lessonsDone, m: LESSONS.length, x: l(nextLesson(me.course).title) })}</small></span>
+              <span><b>{t('course.h')}</b><small>{lessonsDone === 0 ? t('course.home.start', { x: l(nextLesson(me.course).title) }) : t('course.home.d', { n: lessonsDone, x: l(nextLesson(me.course).title) })}</small></span>
               <Icon name="chevron-right" size={16} />
             </button>
             <button id="side-docs" className="side-link" onClick={() => go('docs')}>
               <Tile icon="file" size={40} />
-              <span><b>{t('docs.h')}</b><small>{t('docs.count', { n: done, m: need.length })}</small></span>
+              <span><b>{t('docs.h')}</b><small>{done === 0 ? t('docs.toadd', { m: need.length }) : t('docs.count', { n: done, m: need.length })}</small></span>
               <Icon name="chevron-right" size={16} />
             </button>
           </Rise>

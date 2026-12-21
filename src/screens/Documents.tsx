@@ -28,7 +28,7 @@ export function Documents() {
       </Rise>
 
       <Rise className="docs-progress">
-        <span>{t('docs.count', { n: done, m: need.length })}</span>
+        <span>{done === 0 ? t('docs.toadd', { m: need.length }) : t('docs.count', { n: done, m: need.length })}</span>
         <Bar value={need.length ? (done / need.length) * 100 : 0} />
       </Rise>
 
