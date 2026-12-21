@@ -7,6 +7,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registered in main.tsx, so the app can check for updates and reload into them.
+      injectRegister: false,
       includeAssets: ['icon-64.png', 'icon-192.png', 'icon-512.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,png,woff2}', 'art/ic/*.webp', 'art/sq/state-offline-*.webp'],
         // Paintings are fetched when a screen needs them, then kept for offline use. Icons and the
@@ -15,7 +17,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 6_000_000 },
       manifest: {
         name: 'Mentr', short_name: 'Mentr',
-        description: 'From Sri Lanka to Germany, with one advisor all the way.',
+        description: 'Your professional guide from Sri Lanka to Germany.',
         theme_color: '#083B33', background_color: '#083B33', display: 'standalone', orientation: 'any', start_url: '.',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

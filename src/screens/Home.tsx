@@ -40,6 +40,24 @@ export function Home() {
 
   const today = new Date()
   const days = Math.max(0, Math.ceil((plan.target.getTime() - today.getTime()) / 86_400_000))
+  // "9 months 10 days to go": whole calendar months first, then the days left over.
+  const togo = () => {
+    const from = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    const to = new Date(plan.target.getUTCFullYear(), plan.target.getUTCMonth(), plan.target.getUTCDate())
+    let m = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth())
+    if (to.getDate() < from.getDate()) m -= 1
+    m = Math.max(0, m)
+    const anchor = new Date(from.getFullYear(), from.getMonth() + m, from.getDate())
+    const d = Math.max(0, Math.round((to.getTime() - anchor.getTime()) / 86_400_000))
+    const mm = m === 1 ? t('u.month') : t('u.months', { n: m })
+    const dd = d === 1 ? t('u.day') : t('u.days', { n: d })
+    // From a year on, years and months read better than a long count of months.
+    const y = Math.floor(m / 12), rm = m % 12
+    const yy = y === 1 ? t('u.year') : t('u.years', { n: y })
+    const rmm = rm === 1 ? t('u.month') : t('u.months', { n: rm })
+    const x = y > 0 ? (rm === 0 ? yy : `${yy} ${rmm}`) : m === 0 ? dd : d === 0 ? mm : `${mm} ${dd}`
+    return days === 0 ? t('home.today') : t('home.togo', { x })
+  }
   const pct = plan.total ? Math.round((plan.done / plan.total) * 100) : 0
   const thisMonth = plan.items.filter(x => x.state !== 'done' && x.due.getUTCFullYear() === today.getFullYear() && x.due.getUTCMonth() === today.getMonth()).length
   const upNext = plan.items.filter(x => x.state !== 'done').slice(0, 4)
@@ -76,7 +94,7 @@ export function Home() {
               <span className="hero-shade" />
               <span className="hero-chips">
                 <span className="chip-glass"><Icon name="calendar" size={14} /> {monthOf(plan.target)}</span>
-                <span className="chip-glass"><i className="dot-live" /> {t('home.days', { n: days })}</span>
+                <span className="chip-glass"><i className="dot-live" /> {togo()}</span>
               </span>
               <span className="hero-text">
                 <b>{t(`path.${me.profile.path ?? 'study'}`)}</b>

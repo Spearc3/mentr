@@ -854,3 +854,20 @@ body {
   .prow-main:hover b, .tl-main:hover b, .fact:hover b, .lesson-row:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .fchip:hover { box-shadow: none; color: var(--ink); }
 }
+
+/* ---------- The next step stands out ----------
+   The one action card on a screen carries the brand colour, so the eye lands on it
+   first; everything around it stays quiet. Same in light and dark. */
+.nextcard {
+  background: linear-gradient(120deg, #4B33C8 0%, #3D4FD6 55%, #2F6FD0 100%);
+  color: #fff; box-shadow: 0 10px 28px -12px rgb(61 79 214 / .6), inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+.nextcard .next-t small { color: rgb(255 255 255 / .75); }
+.nextcard .next-t b { color: #fff; }
+.nextcard .next-t > span { color: rgb(255 255 255 / .82); }
+.nextcard .tile { color: #fff; }
+.nextcard .next-go { background: #fff; color: #3D4FD6; }
+.nextcard:disabled { opacity: .7; }
+@media (hover: hover) and (pointer: fine) {
+  .nextcard:not(:disabled):hover { box-shadow: 0 14px 32px -12px rgb(61 79 214 / .75), inset 0 0 0 1px rgb(255 255 255 / .14); }
+}

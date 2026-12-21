@@ -79,7 +79,7 @@ export function Course() {
         <button id="course-continue" className="nextcard course-next" onClick={() => { haptic(); setActive(next) }}>
           <Tile icon="volume" size={48} />
           <span className="next-t">
-            <small>{t('course.continue')}</small>
+            <small>{t(finished === 0 ? 'course.begin' : 'course.continue')}</small>
             <b>{l(next.title)}</b>
             <span>{t('course.minutes', { n: next.words.length })}</span>
           </span>
