@@ -68,10 +68,19 @@ export function Journey() {
           </span>
           <span className="link">{t('plan.change')} <Icon name="chevron-down" size={14} /></span>
         </button>
-        <div className="plan-progress">
-          <div className="pp-row"><b>{plan.done}</b><span>/ {plan.total}</span><small>{t('home.pct', { p: plan.total ? Math.round((plan.done / plan.total) * 100) : 0 })}</small></div>
-          <Bar value={plan.total ? (plan.done / plan.total) * 100 : 0} />
-        </div>
+        {/* Before anything is done, point at the first step instead of counting zeros. */}
+        {plan.done === 0
+          ? (
+            <div className="plan-progress first">
+              <small>{t('plan.first')}</small>
+              <b>{(() => { const f = plan.items.find(x => x.state !== 'done'); return f ? l(f.title) : '' })()}</b>
+            </div>
+          ) : (
+            <div className="plan-progress">
+              <div className="pp-row"><b>{plan.done}</b><span>{t(plan.done === 1 ? 'plan.doneword1' : 'plan.doneword')}</span></div>
+              <Bar value={plan.total ? (plan.done / plan.total) * 100 : 0} />
+            </div>
+          )}
       </Rise>
 
       <Rise>

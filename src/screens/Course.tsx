@@ -69,8 +69,9 @@ export function Course() {
           </div>
         </div>
         <div className="course-progress">
-          <small>{t('course.lessons', { n: finished, m: LESSONS.length })}</small>
-          <Bar value={(finished / LESSONS.length) * 100} />
+          {finished === 0
+            ? <small>{t('course.count', { m: LESSONS.length })}</small>
+            : <><small>{finished === 1 ? t('course.firstdone') : t('course.lessons', { n: finished })}</small><Bar value={(finished / LESSONS.length) * 100} /></>}
         </div>
       </Rise>
 

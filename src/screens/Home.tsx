@@ -80,7 +80,7 @@ export function Home() {
               </span>
               <span className="hero-text">
                 <b>{t(`path.${me.profile.path ?? 'study'}`)}</b>
-                <span className="hero-sub">{t('home.stepsdone', { n: plan.done, m: plan.total })}</span>
+                <span className="hero-sub">{plan.done === 0 ? t('home.ready') : plan.done === 1 ? t('home.firstdone') : t('home.stepsdone', { n: plan.done })}</span>
                 <small className="hero-stats">{t('home.stages', { n: STAGES.indexOf(stage) + 1, m: STAGES.length, x: t(`stage.${stage}`) })} <Icon name="chevron-right" size={14} /></small>
               </span>
               <span className="hero-bar"><motion.i initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></span>
