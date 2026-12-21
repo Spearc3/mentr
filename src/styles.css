@@ -842,3 +842,8 @@ body {
 .hero-ring small { font-size: 11px; font-weight: 600; color: rgb(255 255 255 / .85); letter-spacing: .01em; }
 .hero-text { right: 110px; }
 @media (min-width: 900px) { .hero-ring { right: 24px; bottom: 36px; } }
+
+/* Stage navigation sits with the step bars; the action button stands alone */
+.gate-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.gate-nav .gate-steps { flex: 1; margin: 0; }
+.gate-nav .gate-arrow { width: 36px; height: 36px; }

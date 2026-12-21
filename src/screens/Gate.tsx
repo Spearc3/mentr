@@ -103,11 +103,16 @@ export function Gate() {
           <motion.div className="gate-body" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={onDragEnd}
             variants={list} initial="hidden" animate="show">
             <Rise>
-              <div className="gate-steps" role="tablist" aria-label={t('stage.n', { n: at + 1, m: STAGES.length })}>
-                {STAGES.map((s, i) => (
-                  <button key={s} role="tab" aria-selected={i === at} aria-label={t(`stage.${s}`)} id={`stage-${s}`}
-                    className={`${i < now ? 'past' : ''} ${i === now ? 'here' : ''} ${i === at ? 'now' : ''}`} onClick={() => to(i)}><i /></button>
-                ))}
+              {/* Moving between stages: chevrons beside the step bars, apart from the action below. */}
+              <div className="gate-nav">
+                <button className="gate-arrow" id="gate-prev" onClick={() => to(at - 1)} disabled={at === 0} aria-label={t('gate.prevstage')}><Icon name="chevron-left" size={18} /></button>
+                <div className="gate-steps" role="tablist" aria-label={t('stage.n', { n: at + 1, m: STAGES.length })}>
+                  {STAGES.map((s, i) => (
+                    <button key={s} role="tab" aria-selected={i === at} aria-label={t(`stage.${s}`)} id={`stage-${s}`}
+                      className={`${i < now ? 'past' : ''} ${i === now ? 'here' : ''} ${i === at ? 'now' : ''}`} onClick={() => to(i)}><i /></button>
+                  ))}
+                </div>
+                <button className="gate-arrow" id="gate-next" onClick={() => to(at + 1)} disabled={at === STAGES.length - 1} aria-label={t('gate.nextstage')}><Icon name="chevron-right" size={18} /></button>
               </div>
             </Rise>
             <motion.div key={shown} className="gate-copy" initial={{ opacity: 0, x: dir * 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: EASE }}>
@@ -121,9 +126,7 @@ export function Gate() {
             </motion.div>
             <Rise>
               <div className="gate-actions">
-                <button className="gate-arrow" id="gate-prev" onClick={() => to(at - 1)} disabled={at === 0} aria-label={t('gate.prevstage')}><Icon name="arrow-left" size={20} /></button>
                 <Btn id="gate-go" kind="light" onClick={main.run}>{main.label} <Icon name="arrow-right" size={18} /></Btn>
-                <button className="gate-arrow" id="gate-next" onClick={() => to(at + 1)} disabled={at === STAGES.length - 1} aria-label={t('gate.nextstage')}><Icon name="arrow-right" size={20} /></button>
               </div>
             </Rise>
             <Rise><small className="gate-hint">{t('gate.hint')}</small></Rise>
