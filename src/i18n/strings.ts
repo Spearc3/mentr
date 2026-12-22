@@ -16,7 +16,7 @@ export const STRINGS = {
   'demo.reset': ['Start over', 'නැවත අරඹන්න', 'மீண்டும் தொடங்கு'],
 
   // Path
-  'path.h': ['Where do you want to go?', 'ඔබට යාමට අවශ්‍ය කොහේද?', 'நீங்கள் எங்கே செல்ல விரும்புகிறீர்கள்?'],
+  'path.h': ['What brings you to Germany?', 'ඔබ ජර්මනියට යන්නේ කුමකටද?', 'நீங்கள் ஜெர்மனிக்கு எதற்காகச் செல்கிறீர்கள்?'],
   'path.p': ['You can change this later.', 'පසුව මෙය වෙනස් කළ හැක.', 'இதைப் பின்னர் மாற்றலாம்.'],
   'path.study': ['Study', 'අධ්‍යාපනය', 'கல்வி'],
   'path.study.d': ['Bachelor or Master', 'බැචලර් හෝ මාස්ටර්', 'இளநிலை அல்லது முதுநிலை'],
