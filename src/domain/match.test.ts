@@ -70,10 +70,29 @@ describe('rankListings', () => {
     expect(r.length).toBeGreaterThan(0)
     expect(r.every(x => x.listing.path === 'ausbildung' && x.listing.seats > 0)).toBe(true)
   })
-  it('places eligible listings before ineligible ones', () => {
+  it('places the chosen field first, then eligible before ineligible', () => {
     const r = rankListings(cand(), LISTINGS)
-    const firstBlocked = r.findIndex(x => !x.result.eligible)
-    if (firstBlocked >= 0) expect(r.slice(firstBlocked).every(x => !x.result.eligible)).toBe(true)
+    const mine = r.filter(x => x.listing.fields.includes('engineering'))
+    expect(r.slice(0, mine.length)).toEqual(mine)
+    for (const group of [mine, r.slice(mine.length)]) {
+      const firstBlocked = group.findIndex(x => !x.result.eligible)
+      if (firstBlocked >= 0) expect(group.slice(firstBlocked).every(x => !x.result.eligible)).toBe(true)
+    }
+  })
+  it('never leads with another field: health training for health, a nursing job for a nurse', () => {
+    const care = rankListings(cand({ field: 'health', german: 'B2' }), LISTINGS)
+    expect(care[0].listing.id).toBe('l-care')
+    expect(care[0].result.factor).toBeGreaterThan(care.find(x => x.listing.id === 'l-hotel')!.result.factor)
+    const nurse = rankListings(cand({ path: 'job', field: 'health', edu: 'diploma', german: 'B2', expYears: 5 }), LISTINGS)
+    expect(nurse[0].listing.id).toBe('l-nurse')
+    expect(nurse.filter(x => x.result.eligible).map(x => x.listing.id)).toEqual(['l-nurse'])
+  })
+  it('asks family for a language certificate only when their plan needs one', () => {
+    const docs = (x: Partial<Profile>) => requiredDocs({ ...base, path: 'family', ...x })
+    expect(docs({ joinWho: 'spouse', sponsor: 'resident' })).toContain('langCert')
+    expect(docs({ joinWho: 'spouse', sponsor: 'eu' })).not.toContain('langCert')
+    expect(docs({ joinWho: 'child', sponsor: 'german' })).not.toContain('langCert')
+    expect(docs({ joinWho: 'parent', sponsor: 'german' })).not.toContain('langCert')
   })
   it('skips full listings', () => {
     const full = LISTINGS.map(l => ({ ...l, seats: 0 }))

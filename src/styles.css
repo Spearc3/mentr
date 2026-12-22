@@ -246,19 +246,48 @@ input { font: inherit; color: inherit; }
 .opts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .opts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .opts-grid .opt { min-width: 0; }
-@media (max-width: 440px) { .opts-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 440px) { .opts-grid .opt { gap: 8px; padding-inline: 12px 10px; overflow-wrap: anywhere; } .opts-grid .opt-t b { font-size: 14px; line-height: 1.3; } .opts-grid .opt-t small { font-size: 12px; line-height: 1.3; } .opts-grid .opt:not(.on) .check { display: none; } }
+@media (max-width: 340px) { .opts-grid { grid-template-columns: minmax(0, 1fr); } }
 .opt { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; min-height: 60px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); transition: box-shadow .2s; }
 .opt.on { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .opts-grid .opt { flex-direction: row; }
 .opt-t { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .opt-t b { font-size: 15px; font-weight: 600; }
 .opt-t small { font-size: 13px; color: var(--muted); }
-.months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.month { height: 48px; border-radius: var(--r-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; font-weight: 600; transition: background .2s, color .2s; }
-.month.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.cal { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.cal-year { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.cal-m { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px; border-radius: var(--r-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 12px; font-weight: 600; line-height: 1.3; text-align: center; }
+.cal-m small { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 340px) { .cal-year { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .cal-year { gap: 4px; } .cal-m { font-size: 11px; padding-inline: 0; } }
+.cal-m.on { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cal-card { padding: 12px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-head h2 { font-size: 17px; font-weight: 640; }
+.cal-head .off { opacity: .3; pointer-events: none; }
+.cal-wx { margin: 12px 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: 13px; }
+.cal-wx b { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.cal-wx ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; color: var(--ink-2); }
+.cal-wx li { display: inline-flex; align-items: center; gap: 5px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.cal-dow { font-size: 11px; color: var(--muted); padding-bottom: 4px; }
+.cal-dow span { overflow: hidden; }
+/* Always six weeks tall, so the page holds still from month to month; days shrink with the window. */
+.cal { --day: clamp(33px, calc((100dvh - 604px) / 6), 42px); }
+.cal-days { grid-template-rows: repeat(6, var(--day)); justify-items: center; }
+.cal-d { width: 100%; max-width: var(--day); height: var(--day); border-radius: 50%; text-align: center; font-size: 15px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.cal-d:disabled { color: var(--muted); opacity: .5; font-weight: 400; }
+.cal-d.on { background: var(--accent); color: var(--on-accent); opacity: 1; }
 .stepper { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 10px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); }
-.stepper button { width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); font-size: 22px; }
+.stepper button { text-align: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); font-size: 22px; }
 .stepper b { font-size: 20px; font-weight: 600; }
+.stay-n { display: flex; align-items: baseline; gap: 6px; font-size: 20px; font-weight: 600; }
+.stay-n input { width: 2.6em; padding: 4px 0; border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; background: none; text-align: center; font-size: 26px; font-weight: 640; font-variant-numeric: tabular-nums; }
+.stepper button:disabled { opacity: .35; }
+.stay-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.stay-presets button { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 14px; font-weight: 600; }
+.stay-presets button.on { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.stay-dates { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 15px; }
 .wiz-foot { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 6px; }
 .wiz-foot .btn-primary { width: 100%; }
 .saved { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--muted); height: 40px; }
@@ -824,7 +853,8 @@ input { font: inherit; color: inherit; }
   .route:hover { box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow); }
   .why:hover { color: var(--ink); }
   .opt:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
-  .month:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .cal-m:not(.on):hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .cal-d:not(:disabled):not(.on):hover { background: var(--surface-2); }
   .nextcard:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--ink-2), var(--shadow); }
   .fchip:hover { box-shadow: inset 0 0 0 1px var(--ink-2); }
   .tl-card:hover { box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
@@ -928,3 +958,110 @@ body { background: var(--bg); }
 .dgroup .seg button.on { background: var(--accent); color: var(--on-accent); }
 .answers, .answers li, .form-head, .answers-toggle { text-align: left; }
 .answers-toggle { display: inline-flex; align-items: center; gap: 4px; margin: 14px 0 2px; font-weight: 600; color: var(--accent); }
+
+/* ---------- One-page fit ----------
+   A page whose content fits the window must not scroll by a sliver. Spacing gives way
+   first, in two steps by window height; tall windows keep the airy layout. */
+.paths { padding-bottom: 24px; }
+.wizard { padding-bottom: 20px; }
+.wizard .demo { margin-top: 12px; }
+@media (min-width: 900px) {
+  .cal { flex-direction: row; align-items: flex-start; }
+  .cal-year { flex: none; width: 206px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cal-card { flex: 1; min-width: 0; }
+}
+@media (max-height: 900px) {
+  .screen { gap: 12px; padding-top: 16px; padding-bottom: calc(var(--tabbar) + 20px); }
+  .paths { padding-bottom: 14px; }
+  .demo { margin-top: 10px; }
+  .page-h { margin-top: 0; gap: 2px; }
+  .wizard { padding-top: 14px; padding-bottom: 14px; }
+  .wiz-q { margin-top: 18px; gap: 8px; }
+  .opts { gap: 7px; margin-top: 8px; }
+  .opt { min-height: 54px; padding-block: 8px; }
+  .cal { margin-top: 6px; gap: 8px; }
+  .cal-m { padding-block: 5px; gap: 1px; }
+  .cal-card { padding: 8px 10px; }
+  .cal-wx { margin: 6px 0; padding: 7px 10px; }
+  .cal-wx ul { margin-top: 3px; }
+  .wiz-foot { padding-top: 10px; gap: 0; }
+  .route { padding-block: 13px; }
+  .fact { padding-block: 9px; }
+}
+@media (max-height: 900px) and (min-width: 900px) {
+  .screen { padding: 24px 48px 20px; gap: 14px; }
+  .home .hero-card { height: 268px; }
+}
+@media (max-height: 760px) {
+  .paths .lead, .guide .page-h .lead, .docs .page-h .lead { display: none; }
+  .wizard .saved { display: none; }
+  .wizard .demo { margin-top: 8px; }
+  .wiz-q { margin-top: 12px; gap: 5px; }
+  .wiz-q .title { font-size: 24px; }
+  .opts { gap: 6px; }
+  .opt { min-height: 48px; padding-block: 5px; }
+  .opt-t { line-height: 1.3; }
+  .cal-m { padding-block: 3px; }
+  .cal-wx { padding-block: 4px; font-size: 12px; }
+  .cal-wx ul { margin-top: 0; gap: 2px 12px; justify-content: space-between; }
+  .cal-head .iconbtn { width: 34px; height: 34px; }
+  .cards { gap: 7px; }
+  .route { padding-block: 8px; }
+  .fact { padding-block: 5px; }
+  .doc { padding-block: 7px; }
+  .doclist { gap: 7px; }
+  .docs-send { margin-top: 0; gap: 4px; }
+}
+@media (max-height: 760px) and (max-width: 899px) { .cal-m small, .cal-wx b { display: none; } }
+/* Sinhala and Tamil run longer and wrap more: smaller type and tighter lines on short windows. */
+@media (max-height: 900px) {
+  :is([data-lang='si'], [data-lang='ta']) .cal { --day: clamp(32px, calc((100dvh - 650px) / 6), 42px); }
+  :is([data-lang='si'], [data-lang='ta']) .cal-wx { font-size: 12px; }
+  :is([data-lang='si'], [data-lang='ta']) .cal-wx b { font-size: 13px; line-height: 1.35; }
+  :is([data-lang='si'], [data-lang='ta']) .cal-wx ul { gap: 2px 10px; }
+  :is([data-lang='si'], [data-lang='ta']) .cal-m { font-size: 11px; }
+  :is([data-lang='si'], [data-lang='ta']) :is(.wiz-q, .page-h) .title { font-size: 22px; line-height: 1.25; }
+  :is([data-lang='si'], [data-lang='ta']) :is(.fact, .opt-t, .route-t, .doc-t) b { font-size: 14px; line-height: 1.3; }
+  :is([data-lang='si'], [data-lang='ta']) .route-t small { font-size: 13px; line-height: 1.35; }
+  :is([data-lang='si'], [data-lang='ta']) :is(.guide, .docs) .page-h .lead { font-size: 14px; line-height: 1.4; }
+  :is([data-lang='si'], [data-lang='ta']) .fact { padding-block: 6px; }
+}
+@media (max-height: 760px) {
+  :is([data-lang='si'], [data-lang='ta']) :is(.wiz-q, .page-h) .title { font-size: 20px; }
+  :is([data-lang='si'], [data-lang='ta']) :is(.fact, .opt-t, .route-t, .doc-t) b { font-size: 13px; line-height: 1.25; }
+  :is([data-lang='si'], [data-lang='ta']) :is(.opt-t, .route-t) small { font-size: 12px; line-height: 1.25; }
+  :is([data-lang='si'], [data-lang='ta']) .fact { padding-block: 3px; }
+  :is([data-lang='si'], [data-lang='ta']) .route { padding-block: 5px; }
+  :is([data-lang='si'], [data-lang='ta']) .demo { font-size: 11px; line-height: 1.35; margin-top: 4px; }
+  :is([data-lang='si'], [data-lang='ta']) .docs-send .small { font-size: 12px; line-height: 1.35; }
+  :is([data-lang='si'], [data-lang='ta']) .doc { padding-block: 5px; }
+  :is([data-lang='si'], [data-lang='ta']) .opts-grid { gap: 4px; }
+  :is([data-lang='si'], [data-lang='ta']) .cal { gap: 6px; }
+}
+@media (max-height: 900px) and (max-width: 899px) {
+  :is([data-lang='si'], [data-lang='ta']) .cal-m small { display: none; }
+  :is([data-lang='si'], [data-lang='ta']) .wizard .saved { display: none; }
+}
+@media (max-height: 700px) and (max-width: 899px) {
+  :is([data-lang='si'], [data-lang='ta']) .cal { --day: 29.5px; }
+  :is([data-lang='si'], [data-lang='ta']) .cal-dow { line-height: 1.2; padding-bottom: 2px; }
+  :is([data-lang='si'], [data-lang='ta']) .wiz-q .title { font-size: 18px; }
+  :is([data-lang='si'], [data-lang='ta']) .wizard .btn { height: 46px; }
+}
+/* The smallest phones */
+@media (max-height: 600px) and (max-width: 899px) {
+  .wizard, .screen { padding-top: 10px; }
+  .wiz-q .title, .page-h .title { font-size: 21px; }
+  .wizard .btn { height: 46px; }
+  .opts { gap: 5px; }
+  .opt { min-height: 44px; padding-block: 3px; }
+  .route { padding-block: 5px; }
+  .route-t small { font-size: 12.5px; line-height: 1.3; }
+  .cards { gap: 5px; }
+  .guide, .docs { gap: 6px; padding-bottom: calc(var(--tabbar) + 14px); }
+  .fact { padding-block: 2px; }
+  .fact b { font-size: 14px; line-height: 1.25; }
+  .doclist { gap: 3px; }
+  .doc { padding-block: 3px; }
+  .docs .demo { margin-top: 2px; }
+}

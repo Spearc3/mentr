@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { INTAKE, buildPlan, langWeeks, planSteps, startOptions } from './plan'
+import { INTAKE, blockers, buildPlan, langWeeks, planSteps, startOptions } from './plan'
 import { currentStage, stageTasks } from './journey'
 import type { Candidate, Path, Profile } from './types'
 
@@ -61,6 +61,36 @@ describe('buildPlan', () => {
     const mine = plan.items.find(x => x.id === 'my-1')!
     expect(mine.custom).toBe(true)
     expect(plan.total).toBe(planSteps(profile('job')).length)
+  })
+})
+
+describe('advice does not contradict itself', () => {
+  it('never books a flight before the visa decision, on any route', () => {
+    for (const path of ['study', 'ausbildung', 'job', 'seasonal', 'family', 'visit'] as Path[]) {
+      const items = buildPlan(cand(profile(path)), TODAY).items
+      const at = (id: string) => items.find(x => x.id === id)!
+      expect(at('flight').start.getTime(), path).toBeGreaterThanOrEqual(at('decision').due.getTime())
+    }
+  })
+  it('asks for the certificate, not the level, once German is good enough', () => {
+    const title = (german: Profile['german']) => planSteps(profile('ausbildung', { german })).find(s => s.id === 'german')!.title.en
+    expect(title('B2')).toBe('Get your German certificate')
+    expect(title('A2')).toBe('Reach German B1')
+  })
+  it('names what blocks a study plan', () => {
+    expect(blockers(profile('study', { edu: 'ol', funds: 'none' }))).toEqual(['edu', 'funds'])
+    expect(blockers(profile('study'))).toEqual([])
+    expect(blockers(profile('ausbildung', { edu: 'ol', funds: 'none' }))).toEqual([])
+    expect(planSteps(profile('study', { edu: 'ol' })).find(s => s.id === 'access')!.body.en).toMatch(/O\/Levels alone/)
+  })
+  it('gives family of EU citizens a free visa and a residence card', () => {
+    const steps = (sponsor: Profile['sponsor']) => planSteps(profile('family', { joinWho: 'spouse', sponsor }))
+    const body = (x: Profile['sponsor'], id: string) => steps(x).find(s => s.id === id)!.body.en
+    expect(body('eu', 'booking')).toMatch(/free of charge/)
+    expect(body('german', 'booking')).toMatch(/free of charge/)
+    expect(body('resident', 'booking')).toMatch(/€75/)
+    expect(body('eu', 'permit')).toMatch(/residence card/)
+    expect(body('eu', 'sponsor')).toMatch(/tenancy agreement/)
   })
 })
 

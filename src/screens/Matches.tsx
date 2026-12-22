@@ -6,7 +6,7 @@ import { Bar, Btn, Ring, Rise, Screen, Sheet, list } from '../ui/kit'
 import { Icon, Tile, benchHue } from '../ui/icons'
 import { haptic } from '../ui/motion'
 import { Breakdown, listingIcon } from './shared'
-import { match } from '../domain/match'
+import { match, matchListing } from '../domain/match'
 import { LISTINGS } from '../domain/listings'
 import { PATHWAYS, type Pathway } from '../domain/pathways'
 import type { Listing } from '../domain/types'
@@ -56,7 +56,7 @@ function SwipeCard({ l, onDecide, depth }: { l: Listing; onDecide: (d: Decision)
   const rotate = useTransform(x, [-260, 260], [-4, 4])
   const yes = useTransform(x, [24, 130], [0, 1])
   const no = useTransform(x, [-130, -24], [1, 0])
-  const r = match(l.reqs, withStart(me), me.docs)
+  const r = matchListing(l, me)
   const top = depth === 0
 
   const fling = (d: Decision) => {
@@ -195,7 +195,7 @@ export function Matches() {
                 <h2>{r.l.title[lang ?? 'en']}</h2>
                 <p className="muted small">{r.l.org} · {r.l.city}</p>
               </div>
-              <Ring value={match(r.l.reqs, withStart(me), me.docs).factor} size={52} label={t('home.factor')} />
+              <Ring value={matchListing(r.l, me).factor} size={52} label={t('home.factor')} />
               <Btn id={`pick-${r.listingId}`} onClick={() => { haptic([10, 40, 14]); choose(r.listingId); go('journey') }}>
                 {t('match.pick')} <Icon name="arrow-right" size={18} />
               </Btn>

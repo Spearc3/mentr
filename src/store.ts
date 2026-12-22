@@ -133,7 +133,7 @@ export const useApp = create<State>()(persist((set) => ({
   reset: () => set(s => ({ me: newMe(), screen: 'welcome', lang: null, seen: 'profile', nav: navKind(s.screen, 'welcome') })),
 }), {
   name: 'disa-demo-v1',
-  version: 4,
+  version: 5,
   partialize: s => ({ lang: s.lang, screen: s.screen, me: s.me, seen: s.seen }),
   migrate: (saved, version) => {
     const s = saved as { me?: Candidate; seen?: string; screen?: string }
@@ -143,6 +143,8 @@ export const useApp = create<State>()(persist((set) => ({
       s.me.custom ??= []
       // The start month is now offered from the plan, not asked; drop the old answer.
       if (version < 4) s.me.profile.availableFrom = null
+      // Openings are now ranked by field, and there are more of them.
+      if (version < 5 && s.me.status === 'approved') s.me = withMatches(s.me)
       if (version < 2 || s.seen === 'review') s.seen = currentStage(s.me)
     }
     if (s.screen === 'chat' || s.screen === 'advisor') s.screen = 'home'

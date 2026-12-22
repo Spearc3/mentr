@@ -1,4 +1,5 @@
 import type { Candidate, Lang, Path, Profile } from './types'
+import { startDay } from './plan'
 
 type L = Record<Lang, string>
 
@@ -261,7 +262,7 @@ export function answersFor(form: FormId, c: Candidate): Answer[] {
 
 function tripDates(p: Profile): string {
   if (!p.availableFrom) return ''
-  const start = new Date(`${p.availableFrom}-01T00:00:00Z`)
+  const start = new Date(`${startDay(p, p.availableFrom)}T00:00:00Z`)
   const end = new Date(start.getTime() + Math.max(0, (p.tripDays ?? 14) - 1) * 86_400_000)
   const iso = (x: Date) => dmy(x.toISOString().slice(0, 10))
   return `${iso(start)} – ${iso(end)}`

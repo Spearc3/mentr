@@ -107,9 +107,9 @@ export const FACTS: Fact[] = [
     id: 'family',
     title: { en: 'Joining family in Germany', si: 'ජර්මනියේ පවුල සමඟ එක්වීම', ta: 'ஜெர்மனியில் குடும்பத்துடன் சேருதல்' },
     body: {
-      en: 'Spouses need German A1 from the Goethe-Institut, except when joining an EU citizen who is not German. Marriage and birth certificates need a copy certified by the Ministry of Foreign Relations and a translation. The fee is €75, nothing when joining a German spouse. Expect about six months, because Sri Lankan documents are verified.',
-      si: 'ජර්මන් නොවන EU පුරවැසියෙකු සමඟ එක්වීම හැර, කලත්‍රයින්ට ගොතේ ආයතනයෙන් ජර්මන් A1 අවශ්‍යයි. විවාහ සහ උප්පැන්න සහතිකවලට විදේශ සබඳතා අමාත්‍යාංශය සහතික කළ පිටපතක් සහ පරිවර්තනයක් අවශ්‍යයි. ගාස්තුව යුරෝ 75; ජර්මන් කලත්‍රයෙකු සමඟ එක්වන විට කිසිවක් නැත. ශ්‍රී ලාංකික ලේඛන සත්‍යාපනය කරන බැවින් මාස හයක් පමණ ගතවේ.',
-      ta: 'ஜெர்மானியர் அல்லாத EU குடிமகனுடன் சேருவது தவிர, துணைவர்களுக்கு கோதே நிறுவனத்தின் ஜெர்மன் A1 தேவை. திருமண மற்றும் பிறப்புச் சான்றிதழ்களுக்கு வெளிநாட்டு உறவுகள் அமைச்சு சான்றளித்த நகலும் மொழிபெயர்ப்பும் தேவை. கட்டணம் €75; ஜெர்மன் துணைவருடன் சேரும்போது இல்லை. இலங்கை ஆவணங்கள் சரிபார்க்கப்படுவதால் சுமார் ஆறு மாதங்கள் ஆகும்.',
+      en: 'Spouses need German A1 from the Goethe-Institut, except when joining an EU citizen who is not German. Marriage and birth certificates need a copy certified by the Ministry of Foreign Relations and a translation. The fee is €75, nothing for family of German or EU citizens. Expect about six months, because Sri Lankan documents are verified.',
+      si: 'ජර්මන් නොවන EU පුරවැසියෙකු සමඟ එක්වීම හැර, කලත්‍රයින්ට ගොතේ ආයතනයෙන් ජර්මන් A1 අවශ්‍යයි. විවාහ සහ උප්පැන්න සහතිකවලට විදේශ සබඳතා අමාත්‍යාංශය සහතික කළ පිටපතක් සහ පරිවර්තනයක් අවශ්‍යයි. ගාස්තුව යුරෝ 75; ජර්මන් හෝ EU පුරවැසියන්ගේ පවුලට නොමිලේ. ශ්‍රී ලාංකික ලේඛන සත්‍යාපනය කරන බැවින් මාස හයක් පමණ ගතවේ.',
+      ta: 'ஜெர்மானியர் அல்லாத EU குடிமகனுடன் சேருவது தவிர, துணைவர்களுக்கு கோதே நிறுவனத்தின் ஜெர்மன் A1 தேவை. திருமண மற்றும் பிறப்புச் சான்றிதழ்களுக்கு வெளிநாட்டு உறவுகள் அமைச்சு சான்றளித்த நகலும் மொழிபெயர்ப்பும் தேவை. கட்டணம் €75; ஜெர்மன் அல்லது EU குடிமக்களின் குடும்பத்துக்கு இல்லை. இலங்கை ஆவணங்கள் சரிபார்க்கப்படுவதால் சுமார் ஆறு மாதங்கள் ஆகும்.',
     },
     source: 'German Embassy in Sri Lanka', url: 'https://colombo.diplo.de/lk-en/service/2703026-2703026', checked: '2026-12-21',
   },

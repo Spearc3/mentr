@@ -5,9 +5,9 @@ import { Bar, Btn, Check, Rise, Screen, Sheet } from '../ui/kit'
 import { Icon, Tile } from '../ui/icons'
 import { haptic } from '../ui/motion'
 import { StatePill, StepSheet, stepIcon } from './planui'
-import { useDates } from './shared'
-import { PLAN_CHECKED, buildPlan, intakeKey, missedIntake, ymd, type PlanStage, type Scheduled } from '../domain/plan'
-import { WEATHER, climateOf } from '../domain/climate'
+import { RouteBlock, useDates } from './shared'
+import { PLAN_CHECKED, blockers, buildPlan, intakeKey, missedIntake, tripDay, ymd, type PlanStage, type Scheduled } from '../domain/plan'
+import { TripCalendar } from './TripCalendar'
 
 type Filter = 'all' | PlanStage | 'custom'
 const FILTERS: Filter[] = ['all', 'profile', 'apply', 'visa', 'prepare', 'arrive', 'custom']
@@ -19,7 +19,7 @@ export function Journey() {
   const t = useT()
   const l = useL()
   const { me, patch, toggleTask, addStep } = useApp()
-  const { month, monthOf, weekday } = useDates()
+  const { month, monthOf, fullDay, weekday } = useDates()
   const focus = useApp(s => s.planFocus)
   const focusPlan = useApp(s => s.focusPlan)
   const [filter, setFilter] = useState<Filter>(() => (FILTERS.includes(focus as Filter) ? focus as Filter : 'all'))
@@ -34,7 +34,8 @@ export function Journey() {
   const missed = useMemo(() => missedIntake(me), [me])
   const shown = plan.items.filter(x => filter === 'all' || x.stage === filter)
   const it = open ? plan.items.find(x => x.id === open) ?? null : null
-  const tight = plan.needWeeks > plan.haveWeeks
+  const spare = plan.haveWeeks - plan.needWeeks
+  const tight = spare < 0
   const todayKey = ymd(new Date())
 
   // Group by the month each step is due, and find where today falls.
@@ -64,7 +65,7 @@ export function Journey() {
           <span className="target-ico"><Icon name="flag" size={26} stroke={1.6} /></span>
           <span className="target-t">
             <small>{t(me.profile.path === 'visit' ? 'plan.trip' : plan.chosen ? 'plan.target' : 'plan.realistic')}</small>
-            <b>{monthOf(plan.target)}</b>
+            <b>{tripDay(me.profile) ? fullDay(plan.target) : monthOf(plan.target)}</b>
             {intakeKey(me.profile.path, ymd(plan.target).slice(0, 7)) && <em>{t(intakeKey(me.profile.path, ymd(plan.target).slice(0, 7))!)}</em>}
           </span>
           <span className="link">{t('plan.change')} <Icon name="chevron-down" size={14} /></span>
@@ -93,10 +94,17 @@ export function Journey() {
               <Btn kind="light" id="use-earliest" onClick={() => patch({ availableFrom: null })}>{t('plan.use', { x: month(plan.earliest, true) })}</Btn>
             </div>
           )
+          : blockers(me.profile).length ? <RouteBlock />
+          : spare < 4 ? (
+            <div className="notice warn" role="status">
+              <Icon name="clock" size={18} />
+              <p>{spare === 0 ? t('plan.close0') : t('plan.close', { n: spare })}</p>
+            </div>
+          )
           : (
             <div className="notice ok" role="status">
               <Icon name="check" size={18} />
-              <p>{plan.haveWeeks - plan.needWeeks === 1 ? t('plan.ontrack1') : t('plan.ontrack', { n: plan.haveWeeks - plan.needWeeks })}</p>
+              <p>{t('plan.ontrack', { n: spare })}</p>
             </div>
           )}
       </Rise>
@@ -162,7 +170,12 @@ export function Journey() {
       <StepSheet it={it} onClose={() => setOpen(null)} />
 
       <Sheet open={picking} onClose={() => setPicking(false)} label={t('plan.target')}>
-        <small className="eyebrow">{t('plan.target')}</small>
+        <small className="eyebrow">{t(me.profile.path === 'visit' ? 'plan.trip' : 'plan.target')}</small>
+        {me.profile.path === 'visit' ? <>
+          <h2 className="sheet-h">{t('q.when')}</h2>
+          <TripCalendar me={me} value={ymd(plan.target)}
+            onPick={d => { haptic(); patch({ availableFrom: d.slice(0, 7), travelDate: d }); setPicking(false) }} />
+        </> : <>
         <h2 className="sheet-h">{t('plan.options.h')}</h2>
         <p className="sheet-body">{t('plan.options.p', { n: plan.needWeeks })}</p>
         {missed && <p className="notice-line"><Icon name="info" size={16} /> {t('plan.missed', { x: month(missed) })}</p>}
@@ -173,15 +186,14 @@ export function Journey() {
             return (
               <button key={m} id={`intake-${m}`} role="radio" aria-checked={on} className={`opt ${on ? 'on' : ''}`}
                 onClick={() => { haptic(); patch({ availableFrom: k === 0 ? null : m }); setPicking(false) }}>
-                <span className="opt-t"><b>{month(m)}</b>{me.profile.path === 'visit' && climateOf(m)
-                  ? <small>{l(WEATHER[climateOf(m)!.kind])} · {t('visit.temp', { c: Math.round(climateOf(m)!.temp) })}</small>
-                  : name && <small>{t(name)}</small>}</span>
+                <span className="opt-t"><b>{month(m)}</b>{name && <small>{t(name)}</small>}</span>
                 {k === 0 && <span className="pill pill-ok">{t('plan.soonest')}</span>}
                 <Check on={on} size={22} />
               </button>
             )
           })}
         </div>
+        </>}
       </Sheet>
 
       <Sheet open={adding} onClose={() => setAdding(false)} label={t('plan.add')}>

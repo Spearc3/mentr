@@ -5,14 +5,14 @@ import { Bar, Btn, Ring, Rise, Screen, Sheet } from '../ui/kit'
 import { Scene } from '../ui/art'
 import { Icon, Tile, benchHue } from '../ui/icons'
 import { LangSwitch } from './Onboarding'
-import { Breakdown, LANG_NAME, useDates } from './shared'
+import { Breakdown, LANG_NAME, RouteBlock, useDates } from './shared'
 import { PlanRow, StepSheet } from './planui'
 import { match } from '../domain/match'
 import { PATHWAYS, type Pathway } from '../domain/pathways'
 import { currentStage, hasOptions, stagesFor } from '../domain/journey'
 import { WEATHER, WEATHER_ICON, climateOf } from '../domain/climate'
 import { detailsDone } from '../domain/details'
-import { buildPlan, withStart, ymd, type Scheduled } from '../domain/plan'
+import { blockers, buildPlan, tripDay, withStart, ymd, type Scheduled } from '../domain/plan'
 import { LESSONS, nextLesson } from '../domain/course'
 
 const greeting = () => {
@@ -25,7 +25,7 @@ export function Home() {
   const l = useL()
   const { me, go, lang, setBrowse } = useApp()
   const lessonsDone = LESSONS.filter(x => x.id in (me.course ?? {})).length
-  const { monthOf } = useDates()
+  const { monthOf, fullDay } = useDates()
   const [open, setOpen] = useState<Pathway | null>(null)
   const [step, setStep] = useState<Scheduled | null>(null)
   const [langOpen, setLangOpen] = useState(false)
@@ -91,6 +91,8 @@ export function Home() {
         </div>
       </Rise>
 
+      {blockers(me.profile).length > 0 && <Rise><RouteBlock /></Rise>}
+
       <div className="home-grid">
         <div className="home-main">
           <Rise>
@@ -98,7 +100,7 @@ export function Home() {
               <Scene id={stage === 'ready' ? 'ready' : stage} className="toned" sizes="(max-width: 600px) 100vw, 720px" eager />
               <span className="hero-shade" />
               <span className="hero-chips">
-                <span className="chip-glass"><Icon name="calendar" size={14} /> {monthOf(plan.target)}</span>
+                <span className="chip-glass"><Icon name="calendar" size={14} /> {tripDay(me.profile) ? fullDay(plan.target) : monthOf(plan.target)}</span>
                 <span className="chip-glass"><i className="dot-live" /> {togo()}</span>
               </span>
               <span className="hero-text">

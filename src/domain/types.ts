@@ -44,6 +44,8 @@ export interface Profile {
   payer?: 'self' | 'host' | null
   work?: 'employed' | 'self' | 'student' | 'other' | null
   availableFrom: string | null // YYYY-MM
+  /** Visit: the exact travel day, YYYY-MM-DD. Read it through `startDay`, which drops it once the month changes. */
+  travelDate?: string | null
   funds: Funds | null
 }
 
@@ -52,6 +54,7 @@ export type Req =
   | { kind: 'education'; min: EduLevel; fields?: Field[]; must: boolean }
   | { kind: 'experience'; years: number; must: boolean }
   | { kind: 'funds'; must: boolean }
+  | { kind: 'field'; fields: Field[]; must: boolean }
   | { kind: 'start'; by: string; must: boolean } // YYYY-MM
   | { kind: 'documents'; must: boolean }
 

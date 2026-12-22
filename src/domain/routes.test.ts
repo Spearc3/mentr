@@ -46,6 +46,21 @@ describe('visit', () => {
     // The return comes after the trip starts.
     expect(plan.items.find(x => x.id === 'return')!.due.getTime()).toBeGreaterThan(plan.target.getTime())
   })
+  it('plans to the exact travel day, and drops it when the month or route changes', () => {
+    const p = profile('visit', { availableFrom: '2027-07', travelDate: '2027-07-19', tripDays: 14 })
+    const day = (x: Profile) => buildPlan(cand(x), TODAY).target.toISOString().slice(0, 10)
+    expect(day(p)).toBe('2027-07-19')
+    expect(day({ ...p, availableFrom: '2027-08' })).toBe('2027-08-01')
+    expect(day({ ...p, path: 'job' })).toBe('2027-07-01')
+  })
+  it('ends the trip on the last day of any length of stay', () => {
+    const last = (tripDays: number) => buildPlan(cand(profile('visit', { availableFrom: '2027-07', travelDate: '2027-07-19', tripDays })), TODAY)
+      .items.find(x => x.id === 'return')!
+    expect(last(1).due.toISOString().slice(0, 10)).toBe('2027-07-19')
+    expect(last(3).due.toISOString().slice(0, 10)).toBe('2027-07-21')
+    expect(last(23).due.toISOString().slice(0, 10)).toBe('2027-08-10')
+    expect(last(3).start.toISOString().slice(0, 10)).toBe('2027-07-19')
+  })
   it('asks a paying host for the formal letter, and matches papers to the job at home', () => {
     expect(ids(profile('visit', { payer: 'host' }))).toContain('host')
     expect(ids(profile('visit', { payer: 'self' }))).not.toContain('host')

@@ -6,9 +6,10 @@ import { Scene } from '../ui/art'
 import { Icon, Tile } from '../ui/icons'
 import { EASE, haptic } from '../ui/motion'
 import type { CEFR, EduLevel, Field, Funds, Lang, Path, Profile, School } from '../domain/types'
-import { startOptions } from '../domain/plan'
-import { WEATHER, WEATHER_ICON, climateOf } from '../domain/climate'
-import { useDates } from './shared'
+import { CLIMATE_SOURCE } from '../domain/climate'
+import { needsA1, tripDay } from '../domain/plan'
+import { TripCalendar } from './TripCalendar'
+import { STAY, StayLength } from './StayLength'
 import { PROFESSIONS, professionOf, professionsIn } from '../domain/professions'
 import { CEFR_ORDER, EDU_ORDER } from '../domain/types'
 
@@ -70,7 +71,7 @@ const PATHS: Path[] = ['study', 'ausbildung', 'job', 'seasonal', 'family', 'visi
 export function PathPick() {
   const t = useT()
   const { me, patch, go } = useApp()
-  const choose = (p: Path) => { haptic(); patch({ path: p }); go('wizard') }
+  const choose = (p: Path) => { haptic(); patch({ path: p, ...(p !== me.profile.path ? { availableFrom: null, travelDate: null } : {}) }); go('wizard') }
   return (
     <Screen className="narrow paths">
       <Rise className="topbar">
@@ -95,12 +96,12 @@ export function PathPick() {
   )
 }
 
-type Opt = { v: string; label: string; icon?: string }
+type Opt = { v: string; label: string }
 type Q =
   | { id: 'name' }
-  | { id: 'field' | 'edu' | 'school' | 'german' | 'english' | 'funds' | 'profession' | 'qual' | 'join' | 'sponsor' | 'purpose' | 'when' | 'days' | 'payer' | 'work'; opts: Opt[] }
+  | { id: 'field' | 'edu' | 'school' | 'german' | 'english' | 'funds' | 'profession' | 'qual' | 'join' | 'sponsor' | 'purpose' | 'payer' | 'work'; opts: Opt[] }
   | { id: 'certs' | 'skills'; opts: Opt[]; multi: true }
-  | { id: 'exp' }
+  | { id: 'exp' | 'when' | 'days' }
 
 // In-demand fields first (Make it in Germany), then the rest.
 const FIELDS: Field[] = ['health', 'engineering', 'it', 'science', 'trades', 'transport', 'hospitality', 'education', 'business', 'agri', 'other']
@@ -113,7 +114,6 @@ export function Wizard() {
   const l = useL()
   const { me, patch, go, sampleProfile, submit } = useApp()
   const p = me.profile
-  const { monthOf } = useDates()
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
   const [why, setWhy] = useState(false)
@@ -149,15 +149,9 @@ export function Wizard() {
   // Family reunion: who you join and their status decide the papers and the German needed.
   const join: Q = { id: 'join', opts: (['spouse', 'child', 'parent'] as const).map(v => ({ v, label: t(`join.${v}`) })) }
   const sponsor: Q = { id: 'sponsor', opts: (['german', 'resident', 'eu', 'protected'] as const).map(v => ({ v, label: t(`sponsor.${v}`) })) }
-  // Visit: the month comes with Germany's typical weather, so the season is part of the choice.
-  const when: Q = {
-    id: 'when',
-    opts: startOptions(me, new Date(), 12).map(m => {
-      const c = climateOf(m)!
-      return { v: m, label: `${monthOf(new Date(`${m}-01T00:00:00Z`))} · ${l(WEATHER[c.kind])} · ${t('visit.temp', { c: Math.round(c.temp) })}`, icon: WEATHER_ICON[c.kind] }
-    }),
-  }
-  const days: Q = { id: 'days', opts: [7, 14, 30, 60, 90].map(n => ({ v: String(n), label: t('q.days.n', { n }) })) }
+  // Visit: a calendar, with Germany's typical weather, so the season is part of the choice.
+  const when: Q = { id: 'when' }
+  const days: Q = { id: 'days' }
   const purpose: Q = { id: 'purpose', opts: (['tourism', 'family', 'business'] as const).map(v => ({ v, label: t(`purpose.${v}`) })) }
   const payer: Q = { id: 'payer', opts: (['self', 'host'] as const).map(v => ({ v, label: t(`payer.${v}`) })) }
   const work: Q = { id: 'work', opts: (['employed', 'self', 'student', 'other'] as const).map(v => ({ v, label: t(`work.${v}`) })) }
@@ -171,9 +165,9 @@ export function Wizard() {
     // Seasonal worker: the kind of work and experience; no school or money questions.
     seasonal: [field, exp, german, english],
     // Joining family: who, their status, and German (spouses need A1).
-    family: [join, sponsor, german],
-    // Visiting: why, when (with the weather), how long, who pays, and your work at home.
-    visit: [purpose, when, days, payer, work],
+    family: [join, sponsor, ...(needsA1(p) ? [german] : [])],
+    // Visiting: why, who pays (a host's letter takes longer, which moves the first open day), when, how long, and your work at home.
+    visit: [purpose, payer, when, days, work],
   }[p.path ?? 'study']]
   const q = qs[Math.min(i, qs.length - 1)]
 
@@ -181,8 +175,8 @@ export function Wizard() {
     name: p.name.trim() || null, field: p.field, edu: p.edu, school: p.school ?? null, german: p.german, english: p.english,
     funds: p.funds, exp: p.expYears, profession: p.profession ?? null, qual: p.qual ?? null,
     certs: p.certs ?? [], skills: p.skills ?? [],
-    join: p.joinWho ?? null, sponsor: p.sponsor ?? null, purpose: p.purpose ?? null, when: p.availableFrom,
-    days: p.tripDays ? String(p.tripDays) : null, payer: p.payer ?? null, work: p.work ?? null,
+    join: p.joinWho ?? null, sponsor: p.sponsor ?? null, purpose: p.purpose ?? null, when: tripDay(p),
+    days: p.tripDays ?? STAY.usual, payer: p.payer ?? null, work: p.work ?? null,
   }[q.id]
   const multi = 'multi' in q
   const canNext = multi || (value !== null && value !== undefined)
@@ -214,8 +208,7 @@ export function Wizard() {
     if (q.id === 'join') patch({ joinWho: v as Profile['joinWho'] })
     if (q.id === 'sponsor') patch({ sponsor: v as Profile['sponsor'] })
     if (q.id === 'purpose') patch({ purpose: v as Profile['purpose'], ...(v === 'family' ? { payer: 'host' as const } : {}) })
-    if (q.id === 'when') patch({ availableFrom: v })
-    if (q.id === 'days') patch({ tripDays: Number(v) })
+    if (q.id === 'when') patch({ availableFrom: v.slice(0, 7), travelDate: v })
     if (q.id === 'payer') patch({ payer: v as Profile['payer'] })
     if (q.id === 'work') patch({ work: v as Profile['work'] })
   }
@@ -248,7 +241,7 @@ export function Wizard() {
             <AnimatePresence initial={false}>
               {why && (
                 <motion.p className="why-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-                  {t(`q.${q.id}.w`)}
+                  {t(`q.${q.id}.w`)}{q.id === 'when' && ` ${t('cal.source', { x: CLIMATE_SOURCE })}`}
                 </motion.p>
               )}
             </AnimatePresence>
@@ -259,7 +252,7 @@ export function Wizard() {
             )}
 
             {'opts' in q && (
-              <div className={`opts ${q.id === 'field' || multi ? 'opts-grid' : ''}`} role={multi ? 'group' : 'radiogroup'} aria-labelledby="q-title">
+              <div className={`opts ${q.id === 'field' || multi || q.opts.length > 6 ? 'opts-grid' : ''}`} role={multi ? 'group' : 'radiogroup'} aria-labelledby="q-title">
                 {q.opts.map(o => {
                   // Split at the first dot only: the tail may hold dots of its own (weather, tags).
                   const cut = o.label.indexOf(' · ')
@@ -269,7 +262,6 @@ export function Wizard() {
                   return (
                     <button key={o.v} id={`opt-${o.v}`} type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={on} className={`opt ${on ? 'on' : ''}`} onClick={() => pick(o.v)}>
                       {q.id === 'field' && <Tile icon={`field-${o.v}`} size={36} />}
-                      {o.icon && <Tile icon={o.icon} size={36} />}
                       <span className="opt-t"><b>{head}</b>{tail && <small>{tail}</small>}</span>
                       <Check on={on} size={22} />
                     </button>
@@ -277,6 +269,10 @@ export function Wizard() {
                 })}
               </div>
             )}
+
+            {q.id === 'when' && <TripCalendar me={me} value={tripDay(p)} onPick={pick} />}
+
+            {q.id === 'days' && <StayLength days={p.tripDays ?? STAY.usual} from={tripDay(p)} onChange={n => patch({ tripDays: n })} />}
 
             {q.id === 'exp' && (
               <div className="stepper">
@@ -291,7 +287,7 @@ export function Wizard() {
 
         <div className="wiz-foot">
           <Btn id="next" disabled={q.id === 'exp' ? false : !canNext}
-            onClick={() => { if (q.id === 'exp' && p.expYears === null) patch({ expYears: 0 }); step(1) }}>
+            onClick={() => { if (q.id === 'exp' && p.expYears === null) patch({ expYears: 0 }); if (q.id === 'days' && !p.tripDays) patch({ tripDays: STAY.usual }); step(1) }}>
             {t('wiz.next')} <Icon name="arrow-right" size={18} />
           </Btn>
           {i === 0

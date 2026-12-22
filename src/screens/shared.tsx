@@ -2,7 +2,8 @@ import { motion } from 'motion/react'
 import { useApp, useT } from '../store'
 import { Icon } from '../ui/icons'
 import { useMedia } from '../ui/motion'
-import { Pill } from '../ui/kit'
+import { Btn, Pill } from '../ui/kit'
+import { blockers } from '../domain/plan'
 import type { MatchResult } from '../domain/match'
 import type { Lang, Listing, Req } from '../domain/types'
 
@@ -24,8 +25,25 @@ export const useDates = () => {
     month: (ym: string, short = false) => monthLabel(ym, lang, short),
     day: (d: Date) => dayLabel(d, lang),
     monthOf: (d: Date) => new Intl.DateTimeFormat(locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d),
+    monthShort: (d: Date) => new Intl.DateTimeFormat(locale(lang), { month: 'short', timeZone: 'UTC' }).format(d),
+    fullDay: (d: Date) => new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d),
     weekday: (d: Date) => new Intl.DateTimeFormat(locale(lang), { weekday: 'short', timeZone: 'UTC' }).format(d),
   }
+}
+
+/** Says plainly when time alone will not make a route work, and offers the one that would. */
+export function RouteBlock() {
+  const t = useT()
+  const { me, switchPath, go } = useApp()
+  const why = blockers(me.profile)
+  if (!why.length) return null
+  return (
+    <div className="notice warn" role="status" id="route-block">
+      <Icon name="alert" size={18} />
+      <p>{why.map(k => t(`block.${k}`)).join(' ')} {t('block.alt')}</p>
+      <Btn kind="light" id="block-switch" onClick={() => { switchPath('ausbildung'); go('wizard') }}>{t('block.switch')}</Btn>
+    </div>
+  )
 }
 
 /** The icon that stands for a listing: the first field it belongs to. */

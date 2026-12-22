@@ -68,6 +68,10 @@ describe('forms by route', () => {
     expect(ans.find(x => x.no === '32')!.value).toBe('Myself')
     expect(ans.some(x => x.value === '01.07.2027 – 14.07.2027')).toBe(true)
   })
+  it('puts the chosen travel day on the Schengen form', () => {
+    const c = cand(profile({ path: 'visit', availableFrom: '2027-07', travelDate: '2027-07-19', tripDays: 14 }), D)
+    expect(answersFor('schengen', c).some(x => x.value === '19.07.2027 – 01.08.2027')).toBe(true)
+  })
   it('counts details and formats dates', () => {
     expect(dmy('2027-07-01')).toBe('01.07.2027')
     const { done, total } = detailsDone(cand(profile(), D))

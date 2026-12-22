@@ -1,4 +1,4 @@
-import { withStart } from './plan'
+import { needsA1, withStart } from './plan'
 import type { Candidate, Doc, DocId, Listing, Path, Profile, Req } from './types'
 import { CEFR_ORDER, EDU_ORDER } from './types'
 
@@ -21,7 +21,7 @@ export interface MatchResult {
 }
 
 const WEIGHTS: Record<Req['kind'], number> = {
-  education: 30, german: 25, english: 10, experience: 15, funds: 10, start: 5, documents: 5,
+  education: 30, german: 25, english: 10, experience: 15, funds: 10, start: 5, documents: 5, field: 20,
 }
 
 /** A candidate with a blocking gap must never look like a near-perfect match. */
@@ -45,6 +45,7 @@ export const REQUIRED_DOCS: Record<Path, DocId[]> = {
 export function requiredDocs(p: Profile): DocId[] {
   if (!p.path) return []
   const base = REQUIRED_DOCS[p.path]
+  if (p.path === 'family' && !needsA1(p)) return base.filter(d => d !== 'langCert')
   const hasDegree = p.edu === 'bachelor' || p.edu === 'master'
   return p.path === 'study' && hasDegree ? [...base, 'degreeCert'] : base
 }
@@ -80,6 +81,8 @@ export function scoreReq(req: Req, p: Profile, docs: Candidate['docs']): number 
       const late = monthsBetween(req.by, p.availableFrom)
       return late <= 0 ? 1 : late <= 3 ? 0.5 : 0
     }
+    case 'field':
+      return p.field !== null && req.fields.includes(p.field) ? 1 : 0
     case 'documents':
       return docScore(p, docs)
   }
@@ -103,16 +106,30 @@ export function match(reqs: Req[], p: Profile, docs: Candidate['docs'] = {}): Ma
   }
 }
 
+/**
+ * A listing's own requirements plus how it fits the field the candidate chose. A job needs
+ * the matching profession; training and study only lose points. "Something else" is no preference.
+ */
+export function matchListing(l: Listing, c: Candidate): MatchResult {
+  const p = withStart(c)
+  const reqs: Req[] = p.field && p.field !== 'other' ? [{ kind: 'field', fields: l.fields, must: l.path === 'job' }, ...l.reqs] : l.reqs
+  return match(reqs, p, c.docs)
+}
+
+const inField = (l: Listing, p: Profile) => p.field !== null && l.fields.includes(p.field)
+
 export interface Ranked { listing: Listing; result: MatchResult }
 
 /**
- * The automated step: every open listing on the candidate's path, ranked.
+ * The automated step: every open listing on the candidate's path,
+ * ranked: their own field first, then what they are eligible for.
  * Advisors decide what is released, so no one is rejected by this function alone.
  */
 export function rankListings(c: Candidate, listings: Listing[]): Ranked[] {
   return listings
     .filter(l => l.path === c.profile.path && l.seats > 0)
-    .map(listing => ({ listing, result: match(listing.reqs, withStart(c), c.docs) }))
+    .map(listing => ({ listing, result: matchListing(listing, c) }))
     .sort((a, b) =>
+      Number(inField(b.listing, c.profile)) - Number(inField(a.listing, c.profile)) ||
       Number(b.result.eligible) - Number(a.result.eligible) || b.result.factor - a.result.factor)
 }
