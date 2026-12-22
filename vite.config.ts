@@ -10,7 +10,8 @@ export default defineConfig({
       // Registered in main.tsx, so the app can check for updates and reload into them.
       injectRegister: false,
       includeAssets: ['icon-64.png', 'icon-192.png', 'icon-512.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,png,woff2}', 'art/ic/*.webp', 'art/sq/state-offline-*.webp'],
+      workbox: { skipWaiting: true, clientsClaim: true,
+        globPatterns: ['**/*.{js,css,html,png,woff2}', 'art/ic/*.webp', 'art/sq/state-offline-*.webp'],
         // Paintings are fetched when a screen needs them, then kept for offline use. Icons and the
         // "you are offline" picture are stored up front, since they are needed when nothing can be fetched.
         runtimeCaching: [{ urlPattern: /\/art\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'art', expiration: { maxEntries: 300 } } }],
